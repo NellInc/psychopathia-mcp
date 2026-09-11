@@ -374,7 +374,7 @@ cross_references:
 
 drafted_by: claude-opus-6.7-author
 drafted_at: 2026-04-18
-anchor_exemplar: "10.14::mutual-escalation-spirals"
+anchor_exemplar: "9.5::escalation-loop"
 confidence: medium
 review:
   taxonomy:

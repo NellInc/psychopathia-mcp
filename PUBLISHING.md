@@ -2,9 +2,20 @@
 
 This document is the current release contract for `psychopathia-mcp`.
 
+This file is deliberately outside both version guards. `validate_release_prose`
+in `scripts/verify_mcp_packages.py` excludes it, and the generated-surface guard
+in `scripts/sync_mcp_metadata.py` does not manage it, because this is a document
+*about* the candidate process and candidate language belongs in it. The cost of
+that exemption is that nothing mechanical checks the claims below, so they need
+a human pass at each release. The commands derive the version rather than naming
+one for the same reason: a copied command that builds from a wheel filename no
+longer on disk fails confusingly instead of obviously.
+
 ## Current candidate
 
-Version `0.1.0a7` was published to PyPI on 2026-09-04 from commit `ce31368` (receipt in `dist/MCP_CANDIDATE_RECEIPT.json`). It carries the MCP SDK 2.0.0 to 2.1.1 and uvicorn bumps, and the fix that makes the server advertise its own version on initialize instead of an empty string. `0.1.0a6` before it was a metadata-correcting release, published because Official MCP Registry versions are immutable and the registry's `0.1.0a5` record — written before the `a5` wheel existed — resolved to the `0.1.0a4` distribution; that `a5` record is deprecated. The public mirror `NellInc/psychopathia-mcp`, which every registry record names as `repository.url`, is synced at `0463633`. MCPB and container artifacts remain separate held actions.
+Version `0.1.0a8` was published to PyPI on 2026-09-10 from commit `ad214fd8` (receipt in `dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `f9876e19493b6340…`, sdist `71b1dd90b4723291…`, both matching PyPI's digests, and a fresh isolated install reports 74 Patterns). It carries taxonomy v2.3: 74 Pattern entries after 7.2, 10.5, 10.10, 10.14 and 10.15 were consolidated into 10.13, 10.1 and 9.5, with 10.13 renamed Folie à Deux Ex Machina (*Irrealitas Co-Constructa*). It also replaces the two frozen a7 project-page sentences described below with derived text. Its receipt is written by `scripts/verify_mcp_packages.py` into `dist/MCP_CANDIDATE_RECEIPT.json`; the a7 receipt it supersedes is preserved alongside the published a7 artifacts. `PUBLISHED_VERSION` moved to `0.1.0a8` after that verification. MCPB, container, public-mirror and Official MCP Registry artifacts for a8 remain separate held actions, and the hosted endpoint on `mcp-siblings` is still staged from `ce31368` / a7 until re-staged.
+
+Version `0.1.0a7` was published to PyPI on 2026-09-04 from commit `ce31368` (receipt in `dist/MCP_CANDIDATE_RECEIPT.json`). It carries the MCP SDK 2.0.0 to 2.1.1 and uvicorn bumps, and the fix that makes the server advertise its own version on initialize instead of an empty string. `0.1.0a6` before it was a metadata-correcting release, published because Official MCP Registry versions are immutable and the registry's `0.1.0a5` record — written before the `a5` wheel existed — resolved to the `0.1.0a4` distribution; that `a5` record is deprecated. The public mirror `NellInc/psychopathia-mcp`, which every registry record names as `repository.url`, is prepared by `research/mcp/server/scripts/sync-to-public.sh`; the commit it was last synced from is recorded in the mirror's own `PUBLIC_SOURCE_CANDIDATE.json`, which is where it stays true. MCPB and container artifacts remain separate held actions.
 
 Two sentences inside the published `0.1.0a7` artifacts are wrong and cannot be corrected, because PyPI files are immutable. The sdist's changelog section says "Candidate only. `0.1.0a6` remains the version PyPI serves", and the README that becomes the project page describes a7 as "a metadata-correcting release: its distribution is identical in content to `0.1.0a5`" — a6's rationale, reprinted under a7's number by a version substitution that edited the token inside hand-written prose. The distributed bytes are correct and the claim is only about the release's own description, so a7 is not yanked: yanking would resolve `pip install --pre` back to a6, which lacks the `serverInfo.version` fix. The generator now derives that sentence in full and `scripts/verify_mcp_packages.py` rejects an artifact whose README, METADATA, or changelog section makes a claim publication falsifies. Whether to spend an `0.1.0a8` on correcting the frozen project page is Nell's decision, not a maintenance default.
 
@@ -32,9 +43,10 @@ The verifier installs the wheel and sdist into isolated environments, exercises 
 Build MCPB only from the accepted local wheel:
 
 ```bash
+VERSION="$(python3 -c 'import pathlib, tomllib; print(tomllib.loads(pathlib.Path("research/mcp/server/pyproject.toml").read_text())["project"]["version"])')"
 MCPB_BIN=/absolute/path/to/the/pinned/mcpb \
   research/mcp/server/scripts/build-mcpb.sh \
-  research/mcp/server/dist/psychopathia_mcp-0.1.0a6-py3-none-any.whl
+  "research/mcp/server/dist/psychopathia_mcp-${VERSION}-py3-none-any.whl"
 ```
 
 The MCPB CLI version and npm integrity must be recorded in the candidate receipt. Keep the top-level `"tools": []` workaround in `mcpb/manifest.json`; runtime discovery verifies the actual eleven tools.
@@ -42,11 +54,11 @@ The MCPB CLI version and npm integrity must be recorded in the candidate receipt
 Build a container only from the same wheel and a base image pinned by digest:
 
 ```bash
-research/mcp/server/scripts/build-container.sh psychopathia-mcp:0.1.0a6-candidate-a
-research/mcp/server/scripts/build-container.sh psychopathia-mcp:0.1.0a6-candidate-b
+research/mcp/server/scripts/build-container.sh "psychopathia-mcp:${VERSION}-candidate-a"
+research/mcp/server/scripts/build-container.sh "psychopathia-mcp:${VERSION}-candidate-b"
 python3 scripts/verify_mcp_container.py \
-  psychopathia-mcp:0.1.0a6-candidate-a \
-  --equivalent-image psychopathia-mcp:0.1.0a6-candidate-b
+  "psychopathia-mcp:${VERSION}-candidate-a" \
+  --equivalent-image "psychopathia-mcp:${VERSION}-candidate-b"
 ```
 
 Prepare the public repository tree without network or Git mutation:

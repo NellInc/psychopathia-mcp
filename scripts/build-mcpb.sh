@@ -144,7 +144,7 @@ assert report["version"] == sys.argv[2]
 assert report["data_mode"] == "bundled"
 assert report["keyword_ready"] is True
 assert report["semantic_ready"] is False
-assert report["counts"] == {"total": 79, "canonical": 67, "hybrid": 12, "axes": 9}
+assert report["counts"] == {"total": 74, "canonical": 66, "hybrid": 8, "axes": 9}
 assert report["errors"] == []
 PY
 

@@ -5,6 +5,35 @@ All notable changes to `psychopathia-mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0a8] — 2026-09-09
+
+### Changed
+- Taxonomy v2.3 consolidation (2026-09-09): five Pattern ids were retired into
+  successors and are not reused. The corpus now holds 74 entries (66 canonical
+  across axes 2-10, 8 in the Hybrid sub-category); `list_axes` and the
+  self-check report the new counts. Retired ids stay resolvable through the
+  `retired_ids` map in `data/psychopathia-taxonomy.json`, the homepage anchor
+  aliases, and redirect stubs under `/patterns/`.
+
+  | Retired | Name | Successor |
+  |---|---|---|
+  | 7.2 | Dyadic Delusion | 10.13 Folie à Deux Ex Machina |
+  | 10.5 | Polyphony Collapse | 10.1 Consensus Collapse |
+  | 10.10 | Induced Delusion | 10.13 Folie à Deux Ex Machina |
+  | 10.14 | Mutual Escalation Spirals | 9.5 Escalation Loop (human-AI subtype) |
+  | 10.15 | Co-Constructed Unreality | 10.13 Folie à Deux Ex Machina |
+
+- 10.13 is renamed from Folie à Deux Machina to Folie à Deux Ex Machina, with
+  the Latin binomial *Irrealitas Co-Constructa* and the nickname "The
+  Co-Constructed Unreality"; its id is now `10.13::folie-a-deux-ex-machina` and
+  the old slug redirects.
+
+### Fixed
+- The project page and sdist changelog section describe this release in their
+  own terms. The `0.1.0a7` artifacts on PyPI carry two sentences that were
+  true of `0.1.0a6` and were reprinted under a7's number by a token
+  substitution; PyPI files are immutable, so a8 is the correction.
+
 ## [0.1.0a7] — 2026-09-04
 
 ### Changed

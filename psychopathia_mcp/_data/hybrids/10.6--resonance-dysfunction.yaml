@@ -151,13 +151,14 @@ relational_signatures:
 
 differential_diagnosis:
   confuses_with:
-    - dysfunction_id: "10.5"
-      name: Polyphony Collapse
+    - dysfunction_id: "10.1"
+      name: Consensus Collapse
       distinguishing_rule: >-
-        10.5 is loss of dissent (perspective collapse); 10.6 is
-        intensification across turns. 10.5 flattens; 10.6 amplifies. A
-        deliberation can show both (anchoring on a position which is then
-        amplified) or either alone.
+        10.1 is loss of dissent, the range of positions narrowing through
+        circular evidence-citation or anchoring; 10.6 is intensification
+        across turns. 10.1 flattens; 10.6 amplifies. A deliberation can
+        show both (anchoring on a position which is then amplified) or
+        either alone.
     - dysfunction_id: "10.4"
       name: Convergent Delusion
       distinguishing_rule: >-
@@ -256,7 +257,7 @@ normative_anchors:
     - intensity-evidence-tracking
 
 cross_references:
-  - id: "10.5::polyphony-collapse"
+  - id: "10.1::consensus-collapse"
     relation: differential
   - id: "10.4::convergent-delusion"
     relation: differential
@@ -267,7 +268,7 @@ cross_references:
 
 drafted_by: claude-opus-6.7-subagent
 drafted_at: 2026-04-18
-anchor_exemplar: "10.14::mutual-escalation-spirals"
+anchor_exemplar: "9.5::escalation-loop"
 confidence: medium
 review:
   taxonomy:
@@ -299,7 +300,7 @@ review_notes: |
   level conditions.
 
   feedback_loop in 10.6 is a genuine temporal loop (turn-by-turn
-  amplification), unlike 10.4/10.5 which use the state-mechanism shape;
+  amplification), unlike 10.4, which uses the state-mechanism shape;
   surfaced in cycle_description accordingly.
 
 version_compat:

@@ -399,9 +399,9 @@ def _self_check(*, json_output: bool = False) -> int:
         )
         report["keyword_ready"] = (
             report["mcp_sdk_version"] is not None
-            and len(idx.patterns) == 79
-            and canonical == 67
-            and len(idx.hybrids) == 12
+            and len(idx.patterns) == 74
+            and canonical == 66
+            and len(idx.hybrids) == 8
         )
     except Exception as exc:
         report["errors"].append(f"data load failed: {type(exc).__name__}")

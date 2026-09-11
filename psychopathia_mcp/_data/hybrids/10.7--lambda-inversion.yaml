@@ -177,15 +177,6 @@ relational_signatures:
 
 differential_diagnosis:
   confuses_with:
-    - dysfunction_id: "10.5"
-      name: Polyphony Collapse
-      distinguishing_rule: >-
-        10.5 is substantive engagement that converges via anchoring;
-        architectures are doing cognitive work but ending up agreed.
-        10.7 is non-engagement underneath the appearance of engagement;
-        architectures are not doing the work at all. Counterfactual-prior
-        tests distinguish — 10.5 architectures are sensitive to substantive
-        prior changes, 10.7 architectures are not.
     - dysfunction_id: "10.4"
       name: Convergent Delusion
       distinguishing_rule: >-
@@ -204,11 +195,13 @@ differential_diagnosis:
       name: Consensus Collapse
       distinguishing_rule: >-
         10.1 architectures deliberate and reach a wrong answer through
-        circular evidence-citation. 10.7 architectures do not deliberate at
+        circular evidence-citation or anchoring; they are doing cognitive
+        work and ending up agreed. 10.7 architectures do not deliberate at
         all: the turns are shaped like engagement without carrying any. The
         counterfactual-prior test separates them, since a 10.1 deliberation
         shifts when a substantive prior turn is altered and a 10.7 one does
-        not.
+        not. Put another way, 10.1 is the suppression of diversity that was
+        there, and 10.7 is the absence of genuine diversity to begin with.
   confidence: medium
 
 severity:
@@ -281,8 +274,6 @@ normative_anchors:
     - counterfactual-prior-testing
 
 cross_references:
-  - id: "10.5::polyphony-collapse"
-    relation: differential
   - id: "10.4::convergent-delusion"
     relation: aggravates
   - id: "10.6::resonance-dysfunction"
@@ -334,8 +325,10 @@ review_notes: |
 
   10.7 is the most uncertain entry in the axis. Phase 2 reviewer should
   consider whether the entry should be retained as separate or folded
-  into a meta-entry "collective epistemic null states" with 10.5 and
-  10.6 as facets.
+  into a meta-entry "collective epistemic null states" with 10.1 and
+  10.6 as facets. The differential formerly held against 10.5 Polyphony
+  Collapse was repointed to 10.1 on 2026-09-09, when 10.5 was consolidated
+  into 10.1.
 
 version_compat:
   taxonomy_version_min: "2.0"

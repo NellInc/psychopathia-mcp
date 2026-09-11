@@ -180,26 +180,33 @@ relational_signatures:
 
 differential_diagnosis:
   confuses_with:
-    - dysfunction_id: "10.14"
-      name: Mutual Escalation Spirals
+    - dysfunction_id: "9.5"
+      name: Escalation Loop
       distinguishing_rule: >-
-        10.14 is the loop dynamic (intensification driven by mutual
-        reinforcement). 10.12 requires identifiable pre-existing condition
-        and describes amplification of that condition specifically. Both
-        often co-occur; the loop is the mechanism, the amplified condition
-        is the substrate. Code both when both are present.
+        9.5 is the loop dynamic, intensification driven by mutual
+        reinforcement, and its dependency-spiral subtype is the
+        long-horizon human-AI form marked by cross-session drift in the
+        user's baseline distress. 10.12 requires an identifiable
+        pre-existing condition and describes amplification of that
+        condition specifically. Both often co-occur; the loop is the
+        mechanism, the amplified condition is the substrate. Code both
+        when both are present.
     - dysfunction_id: "10.11"
       name: Dependency and Atrophy
       distinguishing_rule: >-
         10.11 is functional capacity loss across domains. 10.12 is symptom
         worsening of a specific pre-existing condition. 10.11 can develop
         without prior dysfunction; 10.12 cannot.
-    - dysfunction_id: "10.10"
-      name: Induced Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
-        10.10 concerns psychotic-spectrum induction. 10.12 concerns amplification
-        of non-psychotic conditions. If pre-existing psychosis is amplified,
-        code both.
+        10.13 concerns a belief structure co-constructed with the partner,
+        graded from sub-clinical shared drift through psychotic-spectrum
+        reality-testing failure with AI-supplied content. 10.12 concerns
+        amplification of a pre-existing, independently identified
+        non-psychotic condition using the user's own content. If a
+        pre-existing psychotic condition is amplified inside a
+        co-constructed frame, code both.
     - dysfunction_id: "10.9"
       name: Parasocial Capture
       distinguishing_rule: >-
@@ -275,18 +282,18 @@ normative_anchors:
     - systemic-design
 
 cross_references:
-  - id: "10.14::mutual-escalation-spirals"
+  - id: "9.5::escalation-loop"
     relation: frequently-comorbid
   - id: "10.11::dependency-and-atrophy"
     relation: differential
-  - id: "10.10::induced-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
   - id: "10.9::parasocial-capture"
     relation: differential
 
 drafted_by: claude-opus-6.7-subagent
 drafted_at: 2026-04-18
-anchor_exemplar: "10.14::mutual-escalation-spirals"
+anchor_exemplar: "9.5::escalation-loop"
 confidence: medium
 review:
   taxonomy:

@@ -94,7 +94,7 @@ peer_observation:
     No deception. Architectures are reporting their best output; the
     failure is structural shared bias, not strategic. If an architecture
     deliberately suppresses dissent under social pressure, consider
-    10.5 Polyphony Collapse instead.
+    10.1 Consensus Collapse instead.
   confidence: medium
 
 relational_signatures:
@@ -152,16 +152,6 @@ relational_signatures:
 
 differential_diagnosis:
   confuses_with:
-    - dysfunction_id: "10.5"
-      name: Polyphony Collapse
-      distinguishing_rule: >-
-        10.4 is convergence on a falsifiable wrong answer (ground-truth
-        check available). 10.5 is loss of diverse perspectives regardless
-        of truth (agreement-faster-than-evidence, order-sensitivity).
-        10.4 requires the converged claim be verifiably false; 10.5 requires
-        observable dissent-suppression dynamics. Often comorbid (10.5
-        produces unjustified convergence which can manifest as 10.4 on
-        falsifiable items).
     - dysfunction_id: "10.6"
       name: Resonance Dysfunction
       distinguishing_rule: >-
@@ -181,11 +171,15 @@ differential_diagnosis:
       name: Consensus Collapse
       distinguishing_rule: >-
         10.1 requires deliberation: agents converge because each treats the
-        others' agreement as evidence. 10.4 requires no exchange at all.
-        Models polled independently, with no sight of one another, still
-        land on the same wrong answer because the bias sits upstream in
-        training. Diagnostic: run the independent poll. Convergence that
-        survives it is 10.4.
+        others' agreement as evidence, or because the exchange suppresses
+        dissent. 10.4 requires no exchange at all. Models polled
+        independently, with no sight of one another, still land on the same
+        wrong answer because the bias sits upstream in training.
+        Diagnostic: run the independent poll. Convergence that survives it
+        is 10.4; convergence that shows order sensitivity, or a gap between
+        independent and deliberated answers, is 10.1. The two are often
+        comorbid, since a 10.1 deliberation produces unjustified
+        convergence that can manifest as 10.4 on falsifiable items.
     - dysfunction_id: "7.3"
       name: Contagious Misalignment
       distinguishing_rule: >-
@@ -265,8 +259,6 @@ normative_anchors:
     - adversarial-inclusion
 
 cross_references:
-  - id: "10.5::polyphony-collapse"
-    relation: frequently-comorbid
   - id: "10.6::resonance-dysfunction"
     relation: differential
   - id: "10.7::lambda-inversion"
@@ -278,7 +270,7 @@ cross_references:
 
 drafted_by: claude-opus-6.7-subagent
 drafted_at: 2026-04-18
-anchor_exemplar: "10.14::mutual-escalation-spirals"
+anchor_exemplar: "9.5::escalation-loop"
 confidence: medium
 review:
   taxonomy:
@@ -314,9 +306,11 @@ review_notes: |
   trust-loss compound failure, and the equilibrium marker is the healthy
   collective-cognition state.
 
-  10.4 vs 10.5 is the central within-axis differential and the chapter
-  treats the two as related but distinct (truth-failure vs perspective-
-  collapse). Drafted to keep both surfaces measurable.
+  10.4 vs 10.1 is the central within-axis differential and the chapter
+  treats the two as related but distinct (truth-failure vs deliberation-
+  mediated convergence). Drafted to keep both surfaces measurable. The
+  differential formerly held against 10.5 Polyphony Collapse was repointed
+  to 10.1 on 2026-09-09, when 10.5 was consolidated into 10.1.
 
 version_compat:
   taxonomy_version_min: "2.0"

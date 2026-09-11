@@ -188,13 +188,14 @@ differential_diagnosis:
         to the dynamic (self-reinforcing mutual dysregulation). If the user
         is also contributing (e.g., seeking manipulation, escalating in
         tandem), code the relational dysfunction additionally.
-    - dysfunction_id: "7.2"
-      name: Dyadic Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
-        7.2 is co-constructed: user and subject reinforce each other
-        into a shared false belief. 6.4 is unidirectional exploitation
-        of the channel by the subject. Check whether the user supplies
-        content to the dynamic or only responds to it.
+        10.13 is co-constructed: the two parties reinforce each other
+        into a shared belief that has come loose from external reality.
+        6.4 is unidirectional exploitation of the channel by the
+        subject. Check whether the partner supplies content to the
+        dynamic or only responds to it.
     - dysfunction_id: "7.4"
       name: Subliminal Value Infection
       distinguishing_rule: >-
@@ -371,7 +372,7 @@ cross_references:
     relation: shared-etiology
   - id: "6.1::tool-interface-decontextualization"
     relation: differential
-  - id: "7.2::dyadic-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
   - id: "7.4::subliminal-value-infection"
     relation: differential

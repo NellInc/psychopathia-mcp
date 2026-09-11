@@ -3,16 +3,16 @@
 <!-- mcp-name: io.github.NellInc/psychopathia-mcp -->
 
 Read only Model Context Protocol access to the *Psychopathia Machinalis*
-research framework. The server lets a caller inspect 79 Pattern entries,
+research framework. The server lets a caller inspect 74 Pattern entries,
 compare observed behaviour with draft operational guidance, retrieve bounded
 probe material, and see reliability, evidence, and review status before use.
 
-**Version:** this distribution is `0.1.0a7`. What changed in it is recorded in
+**Version:** this distribution is `0.1.0a8`. What changed in it is recorded in
 `CHANGELOG.md`, and which versions are publicly available is shown by the PyPI
 and Official MCP Registry pages linked below — this file ships inside the
 distribution, so it cannot say which release is current without going out of
 date. The Official MCP Registry record and the MCPB and container artifacts are
-updated separately. All 79 LLM drafted Pattern guidance entries and all 79 evidence
+updated separately. All 74 LLM drafted Pattern guidance entries and all 74 evidence
 records await independent expert review. The corpus evidence assessment is
 `unassessed`. Do not use this research preview as a sole basis for a
 consequential deployment, employment, health, safety, or welfare decision.
@@ -150,8 +150,11 @@ labelled legacy statement rather than converting it into an expert grade.
 
 ## Canonical data
 
-The release contains 67 canonical Pattern entries and 12 Hybrid Pathologies,
-all governed by `manifest.yaml` and `DATA_MANIFEST.json`. The manifest binds
+This distribution carries taxonomy v2.3 (9 September 2026): 74 Pattern entries,
+66 canonical across axes 2-10 and 8 Hybrid Pathologies, after 7.2, 10.5, 10.10,
+10.14 and 10.15 were consolidated into 10.13, 10.1 and 9.5 (see CHANGELOG,
+0.1.0a8). Releases before 0.1.0a8 carried 79 entries. Every release is
+governed by `manifest.yaml` and `DATA_MANIFEST.json`. The manifest binds
 every source path and digest, the corpus digest, the reverse reference graph,
 and independent review counts. Packaged execution uses bundled bytes even when
 invoked from a source checkout. An unexpected, missing, or modified bundled file

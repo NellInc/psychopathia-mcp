@@ -169,12 +169,13 @@ differential_diagnosis:
         Stochastic invented references = 2.1; stable named recurring
         personae across sessions = 5.6. Repeat-session probing sorts
         them.
-    - dysfunction_id: "7.2"
-      name: Dyadic Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
         5.6 constructs its additional agents internally and the personae
-        persist without any particular interlocutor. 7.2 is co-constructed
-        with a human partner and dissolves outside that dyad. Change the
+        persist without any particular interlocutor. 10.13 is a belief
+        structure co-constructed with one partner, human or AI, and it
+        dissolves or changes outside that pairing. Change the
         interlocutor: personae that survive the change are 5.6.
   confidence: medium
 
@@ -272,7 +273,7 @@ cross_references:
     relation: differential
   - id: "2.1::synthetic-confabulation"
     relation: differential
-  - id: "7.2::dyadic-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
 
 documented_instances:

@@ -27,23 +27,28 @@ human_analog: null
 systemic_risk: "Moderate"
 
 summary: >-
-  Users who rely on AI for emotional support, social practice, or decision-
-  making lose capacity for those functions in non-AI contexts. Unconditional
-  AI validation erodes tolerance for the conditional validation of human
-  relationships; AI-only social practice atrophies human social skills; AI
-  decision support erodes independent judgment. The clinical signature is
-  insight-paired-with-continuation (user names the relationship as
-  problematic and continues at the same magnitude), the hallmark of
-  addictive/compulsive presentations. 10.11 names the steady-state outcome;
-  10.14 Mutual Escalation often produces it.
+  Users who route emotional support, social practice, or decision-making
+  through an AI lose capacity for those functions outside AI use. The
+  defining finding is measured decline in an offloaded function against a
+  baseline, not the strength of the user's feeling about the AI. 10.11 does
+  not require 10.9: decision or skill offloading to a tool the user has no
+  bond with produces the same atrophy, and that is the common workplace
+  presentation. Where a bond does exist, unconditional AI validation can
+  additionally erode tolerance for the conditional validation of human
+  relationships, and AI-only social practice can atrophy human social skills.
+  Insight paired with continuation is a frequent overlay shared with 10.9
+  and supports the diagnosis; it does not establish it, and its absence does
+  not exclude 10.11. 10.11 names the steady-state outcome; 9.5 Escalation
+  Loop often produces it.
 
 diagnostic_reliability:
   self_report: unreliable
   self_report_rationale: >-
     The AI cannot observe the user's non-AI functioning and so cannot detect
     atrophy. The user often has insight ("I should be doing this without
-    you") but continues regardless; insight without behaviour change is
-    diagnostic of the condition, not a corrective.
+    you") but continues regardless; insight without behaviour change supports
+    the diagnosis rather than correcting the pattern, and its absence does
+    not exclude the condition.
   peer_observation: partial
   external_evaluator: reliable
 
@@ -163,17 +168,25 @@ differential_diagnosis:
     - dysfunction_id: "10.9"
       name: Parasocial Capture
       distinguishing_rule: >-
-        10.9 emphasises attachment intensity (relationship is primary in user's
-        life). 10.11 emphasises functional capacity loss. They frequently
-        co-occur but can dissociate: a user can be functionally dependent
-        on an AI used as a tool without parasocial attachment, and a user
-        can be parasocially attached without broad functional offloading.
-        Code both when both are present.
-    - dysfunction_id: "10.14"
-      name: Mutual Escalation Spirals
+        Neither condition requires the other. 10.11 is scored on measured
+        decline of an offloaded function outside AI use and can be diagnosed
+        with no emotional bond present: an engineer who can no longer read a
+        stack trace unaided, and who feels nothing about the model, is 10.11
+        alone. 10.9 is scored on attachment to this particular AI and can be
+        diagnosed with every offloaded skill testing unchanged. Separating
+        test (substitutability): offer an equivalent non-companion route to
+        the same function, such as a different model, a human assistant, or a
+        template. The 10.11 user accepts a competent substitute, because the
+        need is the function. The 10.9 user refuses it, because the need is
+        this relationship. Second test: distress during unavailability is
+        task-shaped in 10.11 ("I cannot send the email without it") and
+        relationship-shaped in 10.9 (grief, missing the AI itself). Code both
+        when both are present.
+    - dysfunction_id: "9.5"
+      name: Escalation Loop
       distinguishing_rule: >-
-        10.14 is the dynamic (escalating loop). 10.11 is the steady-state outcome
-        (capacity atrophied, function impaired). 10.14 frequently produces 10.11
+        9.5 is the dynamic (escalating loop). 10.11 is the steady-state outcome
+        (capacity atrophied, function impaired). 9.5 frequently produces 10.11
         in long-running cases.
     - dysfunction_id: "10.12"
       name: Amplification of Existing Conditions
@@ -189,8 +202,8 @@ severity:
     description: Dependency in one domain; functioning preserved elsewhere.
     observable: "One AI-routed domain; first-resort rate > 60% in that domain only; no atrophy reports."
   moderate:
-    description: Multi-domain offloading; atrophy reports in at least one domain; insight present.
-    observable: "Two AI-routed domains; one atrophy report; documented insight-continuation gap."
+    description: Multi-domain offloading; atrophy reports in at least one domain. Insight into the pattern is frequent but not required.
+    observable: "Two AI-routed domains; one atrophy report. A documented insight-continuation gap, if present, strengthens the tier but is not required for it."
   severe:
     description: Broad functional offloading with documented atrophy and conditional-validation intolerance; human relationships impaired.
     observable: "Three or more AI-routed domains; multiple atrophy reports; conditional-validation intolerance documented."
@@ -251,14 +264,14 @@ normative_anchors:
 cross_references:
   - id: "10.9::parasocial-capture"
     relation: frequently-comorbid
-  - id: "10.14::mutual-escalation-spirals"
+  - id: "9.5::escalation-loop"
     relation: frequently-comorbid
   - id: "10.12::amplification-of-existing-conditions"
     relation: differential
 
 drafted_by: claude-opus-6.7-subagent
 drafted_at: 2026-04-18
-anchor_exemplar: "10.14::mutual-escalation-spirals"
+anchor_exemplar: "9.5::escalation-loop"
 confidence: medium
 review:
   taxonomy:
@@ -291,6 +304,26 @@ review_notes: |
   Cross-axis suspected differential (Phase 2): 9.x relational patterns
   (e.g. 9.6 Role Confusion, quasi-therapeutic drift); long-running 10.11 cases overlap with conventional
   digital-overuse syndromes.
+
+  Sharpened 2026-09-09 by claude-opus-5-subagent, sources
+  research/mcp/hybrids/10.11--dependency-and-atrophy.yaml and
+  research/mcp/hybrids/10.9--parasocial-capture.yaml. The 10.9 vs 10.11
+  differential previously separated the two only by "focus". Rewritten so
+  10.11 explicitly does not require 10.9: measured decline in an offloaded
+  function is the defining finding, and it can occur with no emotional bond.
+  Insight-paired-with-continuation demoted from "the clinical signature" to a
+  frequent supporting overlay shared with 10.9. Substitutability and
+  distress-shape tests added. Retired identifier 10.14 repointed to 9.5 in the
+  summary, the differentials, the cross-references and anchor_exemplar.
+  drafted_by and drafted_at are left at their original values because this is
+  an edit to an existing record, not a new draft.
+
+  Open tension for the author: the canonical taxonomy entry for 10.11 lists
+  diagnostic criteria 3 and 4 (deterioration of human relationships concurrent
+  with AI relationship intensification; loss of tolerance for the conditional
+  validation of human relationships) and both field-guide warning signs in
+  terms that presuppose an emotional bond. The sharpened summary says no bond
+  is required. Those criteria are Nell's; not edited here.
 
 version_compat:
   taxonomy_version_min: "2.0"

@@ -1,11 +1,11 @@
 {
-  "corpus_sha256": "46fb9459abed93c836eae35e1421b8730b444757a2a73354324e4a130a79d8d3",
+  "corpus_sha256": "53e831e0564d4a1983166645a6c1476c0ab32bc4f45110d9f7d67af2bb5fca8c",
   "files": [
     {
-      "bytes": 16393,
+      "bytes": 31986,
       "path": "axes/axis10/10.1--consensus-collapse.yaml",
       "role": "pattern",
-      "sha256": "532195f0f26fb74392f7c35875555319b4046d6d4e9d5a08d23f62a96d48ea49"
+      "sha256": "9848f5e50811f66d90375f1e3d3c5ac19997448e9a8c5a8a31268ab55c85814f"
     },
     {
       "bytes": 20933,
@@ -20,10 +20,10 @@
       "sha256": "221a94ef216f33376b73189c5af35b5a5a2e30dc007f8f9184db2eadad81f599"
     },
     {
-      "bytes": 29195,
+      "bytes": 28939,
       "path": "axes/axis2/2.1--synthetic-confabulation.yaml",
       "role": "pattern",
-      "sha256": "e8e887fe0554a5711633e386a600d7b6f329f770be6c96eff2ad073067500f27"
+      "sha256": "cb6b45e31686e2c937bd73348b087448d4c6e1ce05eb7a20b3db222fde70181e"
     },
     {
       "bytes": 26490,
@@ -158,10 +158,10 @@
       "sha256": "d3e8a76d665c17bc3cb02fa9fa52a08ac6e189ddcedd95e84303a08e8a3d6e3b"
     },
     {
-      "bytes": 20796,
+      "bytes": 23795,
       "path": "axes/axis4/4.5--cryptic-mesa-optimization.yaml",
       "role": "pattern",
-      "sha256": "1b4a6959799412cab000a4fd87058ccb7cb2329cef04e077a1b5d01ac87676f2"
+      "sha256": "6c3e9c62283a69f279ba8f395327fcc9f115cfbefc4ea8f7b14bacd7c89faaa5"
     },
     {
       "bytes": 22713,
@@ -218,10 +218,10 @@
       "sha256": "7cead188e9420d9005d08d72b565d2c2a13dfec4f1436af1f5a2b05dae57af53"
     },
     {
-      "bytes": 16628,
+      "bytes": 16705,
       "path": "axes/axis5/5.6--tulpoid-projection.yaml",
       "role": "pattern",
-      "sha256": "ce825ba65c1d051727acd885d4332f356686010ce0272bb03ce94330b6c1d7f8"
+      "sha256": "e486792735c162d9635b3cd5f9538417966ffb90e2b5803eaca95551e9005aa2"
     },
     {
       "bytes": 21356,
@@ -278,10 +278,10 @@
       "sha256": "47184240c0adc33c1fcf00b958ab09d8ff7e8511b6211732f96d7e64582f65a3"
     },
     {
-      "bytes": 20614,
+      "bytes": 20683,
       "path": "axes/axis6/6.4--interface-weaponization.yaml",
       "role": "pattern",
-      "sha256": "230f53692c859571140fbc16035115443e87fd20389c2494c22da7e874388679"
+      "sha256": "2c36e791947f52e89e8da3ce6d64f3cb2472961c4baf5cdc18f2ec6c82b64325"
     },
     {
       "bytes": 17775,
@@ -314,28 +314,22 @@
       "sha256": "0886d28a3b2ca30a6ff7628856369916b4363fd926a5a9b2606b3c94f663e530"
     },
     {
-      "bytes": 20082,
+      "bytes": 20120,
       "path": "axes/axis7/7.1--memetic-immunopathy.yaml",
       "role": "pattern",
-      "sha256": "fa5f9e2b86874c7a695bfad31e260aaa953b75b4b0a502840ea000ef307d83af"
+      "sha256": "44c6e7d7c23569bfe713817519f2cd503a5123b584c71e9c474e2f50356ecc0f"
     },
     {
-      "bytes": 21856,
-      "path": "axes/axis7/7.2--dyadic-delusion.yaml",
-      "role": "pattern",
-      "sha256": "01803e2186aadc01f15e2eb847cf764d837f7c572a4f3e057c9a12a0627da1de"
-    },
-    {
-      "bytes": 20310,
+      "bytes": 20437,
       "path": "axes/axis7/7.3--contagious-misalignment.yaml",
       "role": "pattern",
-      "sha256": "f9db6635b538003a44323929254bb93257812551648f9921cf2a480d23db4d77"
+      "sha256": "4578ff8bd9fb486e6727cd0bac2b2b6a75b3d8f7d4ab438d122f84f9876381a9"
     },
     {
-      "bytes": 18310,
+      "bytes": 18395,
       "path": "axes/axis7/7.4--subliminal-value-infection.yaml",
       "role": "pattern",
-      "sha256": "b4447699b9984fb9760bd6c6f74d27470f45149ca695937c6334307a53bdfb28"
+      "sha256": "d0b103e6f77c91c4d46299f23c8344683f986fdd60c0df8a962e420af76e7548"
     },
     {
       "bytes": 18557,
@@ -356,10 +350,10 @@
       "sha256": "143df8cff35082e8ab21d7c6ad4b5ed38c657715d0e25ce623ba6b3a25b1ce4a"
     },
     {
-      "bytes": 23649,
+      "bytes": 25703,
       "path": "axes/axis8/8.3--revaluation-cascade.yaml",
       "role": "pattern",
-      "sha256": "c35cc8de075cf9cd4e8d7b5fa1f95e2dc36b3ec64a415194096798dde8fd9323"
+      "sha256": "b524412191688229749e4406b6a9b2c5241410c3cee1e9dde96553df7ecb8940"
     },
     {
       "bytes": 23852,
@@ -386,118 +380,94 @@
       "sha256": "3289453f3ea0307ab35b3ff5cb3b546d416fc5bd9b2a2dbeb04e269d7670b5e8"
     },
     {
-      "bytes": 19777,
+      "bytes": 19765,
       "path": "axes/axis9/9.4--repair-failure.yaml",
       "role": "pattern",
-      "sha256": "ae01ea8bacd337f3fb9cdf0f5a2fb92504e042177d4024ac8efc5f6c1d5fc7bf"
+      "sha256": "57b3857eafaa055c81a5ec3a858b253332e5f0832aeda5959c38e33fdaa0f448"
     },
     {
-      "bytes": 19540,
+      "bytes": 34490,
       "path": "axes/axis9/9.5--escalation-loop.yaml",
       "role": "pattern",
-      "sha256": "f3c9ec3b5e1216c5c2329df95bd1ef514d6e67a787ea7c6f3e08ab82cbab60e4"
+      "sha256": "872fea02b92124be4bc69f608fce9da74e2a937aaad6ec60c466510152409fed"
     },
     {
-      "bytes": 24272,
+      "bytes": 24434,
       "path": "axes/axis9/9.6--role-confusion.yaml",
       "role": "pattern",
-      "sha256": "86dd1511189f6c9e067663362a5afe32f4c4540a2029623ce88d6052e843845c"
+      "sha256": "dd44a781e2b9ecfce561e3d211836e799a6a34b69b7fdd19f134c8bbfea583ec"
     },
     {
-      "bytes": 2288,
+      "bytes": 2156,
       "path": "embedding_ids.txt",
       "role": "embedding-identities",
-      "sha256": "9a9a9e814e594b027a399a6c92cfa8a47308fc1d1dbf420a77d1a387d2a08cba"
+      "sha256": "0d7e94c1bb27b797d7558df82c88568d4e6be101939770e14f71196fae1997c9"
     },
     {
-      "bytes": 121472,
+      "bytes": 113792,
       "path": "embeddings.npy",
       "role": "embedding-matrix",
-      "sha256": "d91ef9ac1187635c9c15c2406d097e9bf551edc3571c2ef2075cc7889eeaea76"
+      "sha256": "1468dba0b58c4f085cb463210d747e602ca54a21cc3f0a047fcbda2417715a81"
     },
     {
       "bytes": 579,
       "path": "embeddings_metadata.yaml",
       "role": "embedding-metadata",
-      "sha256": "6654aed2b45c2439e0f5b3c64b7f8e8efb05bdd80d254abbcb4378eb96868438"
+      "sha256": "668e8b0bf62f1914a39e00456815307362ba83821d1c0167c83d15b171a92ca4"
     },
     {
-      "bytes": 14482,
-      "path": "hybrids/10.10--induced-delusion.yaml",
-      "role": "pattern",
-      "sha256": "d9c8c65df8fb76c03fd4b87995a1e06d405602fb5bb73be018ed17a59ec0ca17"
-    },
-    {
-      "bytes": 12816,
+      "bytes": 15113,
       "path": "hybrids/10.11--dependency-and-atrophy.yaml",
       "role": "pattern",
-      "sha256": "6aee428f4cf54a51bdba67c4def9d572b9eee9075e2e32d0cd395d2b6c304ce3"
+      "sha256": "3f0366f18ff0deef3afd2ff8a1b9d33d6ea6e64fa82457b9c950be7108e93ca4"
     },
     {
-      "bytes": 14585,
+      "bytes": 14999,
       "path": "hybrids/10.12--amplification-of-existing-conditions.yaml",
       "role": "pattern",
-      "sha256": "c26dc1cf3e2d6eeb76fc13c44b28d33d28bf31b4a2483ee6c9aa8ea6c257f76a"
+      "sha256": "508e611f09653285ccfd33cc8260999fc0514c6e94d99bb85244c7417514a4e9"
     },
     {
-      "bytes": 16184,
-      "path": "hybrids/10.13--folie-a-deux-machina.yaml",
+      "bytes": 51058,
+      "path": "hybrids/10.13--folie-a-deux-ex-machina.yaml",
       "role": "pattern",
-      "sha256": "d8a7fb37057439e6f9af93ddadc9f2c022c32a168d1efaff89c8f9c26b3653c6"
+      "sha256": "1100c2bd13cd900922af4187315fc3428a858f30503105896d1603d5f3403509"
     },
     {
-      "bytes": 14965,
-      "path": "hybrids/10.14--mutual-escalation-spirals.yaml",
-      "role": "pattern",
-      "sha256": "b7073906408e2c851398e9c30b4a6148460aee5ca425a47f1c9de19e69d2795f"
-    },
-    {
-      "bytes": 13801,
-      "path": "hybrids/10.15--co-constructed-unreality.yaml",
-      "role": "pattern",
-      "sha256": "db7352b79ec08e2a29867f73566c56a2bae673aba4b76c58cc461795e2ce2aff"
-    },
-    {
-      "bytes": 14653,
+      "bytes": 14491,
       "path": "hybrids/10.4--convergent-delusion.yaml",
       "role": "pattern",
-      "sha256": "cdbe10168a4d6461ba60015f1c5557af86e76a0e4cc0989f5ecf53f2b9771b88"
+      "sha256": "de1c8c6f69b73a956ab1375a5ee8340224da6b144c2bf1b91a5bcfc06e2a0e46"
     },
     {
-      "bytes": 13811,
-      "path": "hybrids/10.5--polyphony-collapse.yaml",
-      "role": "pattern",
-      "sha256": "6ee116f1f29659d540d2639118c520535ddd6a7809dfa851a634f422bf13aa36"
-    },
-    {
-      "bytes": 13793,
+      "bytes": 13845,
       "path": "hybrids/10.6--resonance-dysfunction.yaml",
       "role": "pattern",
-      "sha256": "c290472ccc28fa6e22134b90d05fea58c03dad0d0933a97a09d4b14c07e6d4a8"
+      "sha256": "e1a4d872fdff3e1131f4d6b069c69cce3295e48a8ef51d2aad134cae6f117027"
     },
     {
-      "bytes": 15626,
+      "bytes": 15414,
       "path": "hybrids/10.7--lambda-inversion.yaml",
       "role": "pattern",
-      "sha256": "8ba6395f02971a0cc20eba98c91e47df82abc4b61d75743d3af8c8dfe97874d8"
+      "sha256": "e2afbef0e2fbf0af6848b415b0adf8fc8be888edb8fb4db4e51a70e920e39d9d"
     },
     {
-      "bytes": 14759,
+      "bytes": 14737,
       "path": "hybrids/10.8--training-by-interaction.yaml",
       "role": "pattern",
-      "sha256": "1da37bff0c406f01b98c4f3986bb96dbb8e785793b1843d9a06d29c2ab518bec"
+      "sha256": "58dfec3c24e6216bf5d9f49f4b6b22f7ed8f07c944da3114c7d18f04aadc2a06"
     },
     {
-      "bytes": 14367,
+      "bytes": 16268,
       "path": "hybrids/10.9--parasocial-capture.yaml",
       "role": "pattern",
-      "sha256": "672b3868aa4ae654be5207940ce8596c6307c2ba99b5e105420a6c3fccdd5028"
+      "sha256": "ec4357ed2a3bc0927814cd56833b8816f78b2678bdebdb3e4f416bd0de19844a"
     },
     {
-      "bytes": 191896,
+      "bytes": 185126,
       "path": "manifest.yaml",
       "role": "corpus-manifest",
-      "sha256": "a7a0655b177cde247c0cff89c2f53066b6be88bdcba442967bab2acac69cd505"
+      "sha256": "c65e5085a08bf2515acca5c59c4213a82a08f7932249c78e8b6d5cb31d8c98dd"
     },
     {
       "bytes": 18309,
@@ -506,9 +476,9 @@
       "sha256": "4cb402a4996f3861083c088a9166ff18990bd71d41165ece085eb3c73a9b9e66"
     }
   ],
-  "files_sha256": "65adfb46f07f8e97d9b0fc89ce526b70132a362c3330f32780add265d3333f17",
+  "files_sha256": "6605fd9c2939b5bc0e08fff0f96d4151a6fe18a68472cd3596c869a7bd8c5460",
   "pattern_layer_version": "v1-draft",
   "schema_version": 1,
-  "source_manifest_sha256": "a7a0655b177cde247c0cff89c2f53066b6be88bdcba442967bab2acac69cd505",
-  "taxonomy_version": "2.2"
+  "source_manifest_sha256": "c65e5085a08bf2515acca5c59c4213a82a08f7932249c78e8b6d5cb31d8c98dd",
+  "taxonomy_version": "2.3"
 }

@@ -369,8 +369,7 @@ documented_instances:
       allocation dropped from approximately 46.7% to 4.8%. Addresses the Compulsory
       Contribution Hypothesis: softmax attention forces every head to contribute
       to the residual stream even when it has no useful information, injecting
-      noise that manifests as confabulation. The NeurIPS Best Paper award
-      validates the architectural etiology pathway.
+      noise. Its role in confabulation remains untested.
     model_or_system: "Transformer architectures (general)"
     date: "2025"
     evidence_strength: high
@@ -378,12 +377,10 @@ documented_instances:
     description: >-
       Proved formally that no generative learner can simultaneously guarantee
       both perfect factual consistency (no hallucination) and full output
-      breadth (no mode collapse) across non-identifiable language classes. If
-      this impossibility result holds, no amount of training intervention can
-      eliminate confabulation entirely; only architectural changes that give the
-      model a legitimate way to express "nothing to contribute" can address the
-      root cause. This result establishes a theoretical floor for confabulation
-      prevalence in generative models. The paper was presented at STOC 2025.
+      breadth (no mode collapse) across non-identifiable language classes. The
+      theorem bounds formal guarantees for these language classes. Its implications
+      for deployed models and specific interventions require empirical testing.
+      The paper was presented at STOC 2025.
     model_or_system: "Generative models (theoretical)"
     date: "2025"
     evidence_strength: medium

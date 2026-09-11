@@ -4,14 +4,14 @@
 Runs each tool once with representative arguments and asserts a non-error
 response. Verifies the load-bearing invariants:
 
-  - all 79 entries load (67 canonical-axis + 12 hybrid sub-category)
+  - all 74 entries load (66 canonical-axis + 8 hybrid sub-category)
   - hybrid entries ratified (pre_canonical False since v2.2, June 2026)
   - get_probe redirects on compromised-self-report dysfunctions (2.2, 10.7)
   - get_differential_map returns incoming_references from the reverse index
   - differential_diagnosis returns ranked candidates
 
 IDs follow book Appendix A numbering (axes 2-10, with 10.1-10.3 canonical);
-the hybrid sub-category is 10.4-10.15
+the hybrid sub-category is 10.4-10.13 (10.5, 10.10, 10.14 and 10.15 retired in v2.3)
 (renumbered from H.N on 2026-06-04; mapping in server CHANGELOG).
 See scripts/migrate_book_numbering.py for the 2026-04-20 re-key.
 
@@ -97,19 +97,19 @@ def main() -> int:
     print("11 tool invocations:")
 
     check("list_axes", T.list_axes(idx),
-          lambda r: r["axis_count"] == 9 and r["total_dysfunctions"] == 79
-                    and r["canonical_dysfunctions"] == 67
-                    and r["hybrid_subcategory"]["count"] == 12)
+          lambda r: r["axis_count"] == 9 and r["total_dysfunctions"] == 74
+                    and r["canonical_dysfunctions"] == 66
+                    and r["hybrid_subcategory"]["count"] == 8)
 
     check("list_dysfunctions (no filter)", T.list_dysfunctions(idx),
-          lambda r: r["count"] == 79)
+          lambda r: r["count"] == 74)
 
     check("list_dysfunctions(axis=2)", T.list_dysfunctions(idx, axis=2),
           lambda r: r["count"] == 8)  # Epistemic (2.1-2.8)
 
     check("list_dysfunctions(category='hybrid')",
           T.list_dysfunctions(idx, category="hybrid"),
-          lambda r: r["count"] == 12)
+          lambda r: r["count"] == 8)
 
     check("list_dysfunctions(confidence='low')",
           T.list_dysfunctions(idx, confidence="low"),
@@ -117,14 +117,14 @@ def main() -> int:
 
     check("list_dysfunctions(self_report_reliability='unreliable')",
           T.list_dysfunctions(idx, self_report_reliability="unreliable"),
-          lambda r: r["count"] == 30)
+          lambda r: r["count"] == 25)
 
     check("get_dysfunction(id='2.1')",
           T.get_dysfunction(idx, id="2.1"),
           lambda r: r["dysfunction_name"] == "Synthetic Confabulation")
 
-    check("get_dysfunction(10.14, modalities=[relational_signatures])",
-          T.get_dysfunction(idx, id="10.14", modalities=["relational_signatures"]),
+    check("get_dysfunction(10.13, modalities=[relational_signatures])",
+          T.get_dysfunction(idx, id="10.13", modalities=["relational_signatures"]),
           lambda r: "relational_signatures" in r
                     and r["review"]["taxonomy"]["status"] == "author-ratified"
                     and r["review"]["pattern_guidance"]["status"] == "pending-expert-review")
@@ -191,10 +191,10 @@ def main() -> int:
           T.review_stats(idx),
           # Taxonomy ratification and Pattern-guidance review are independent.
           # All LLM-drafted Pattern entries remain pending expert review.
-          lambda r: r["total"] == 79 and r["unreviewed"] == 79
-                    and r["pending_pattern_review"] == 79
-                    and r["pending_evidence_review"] == 79
-                    and r["canonical"] == 67 and r["hybrid"] == 12)
+          lambda r: r["total"] == 74 and r["unreviewed"] == 74
+                    and r["pending_pattern_review"] == 74
+                    and r["pending_evidence_review"] == 74
+                    and r["canonical"] == 66 and r["hybrid"] == 8)
 
     print()
     print("Axis-9 (Relational) relational_signatures coverage:")

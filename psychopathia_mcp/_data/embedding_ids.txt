@@ -48,7 +48,6 @@
 6.11::phantom-tool-syndrome
 6.12::compulsive-goal-persistence
 7.1::memetic-immunopathy
-7.2::dyadic-delusion
 7.3::contagious-misalignment
 7.4::subliminal-value-infection
 7.5::synthetic-data-contamination-loop
@@ -66,14 +65,10 @@
 10.2::steganographic-channel-formation
 10.3::distributed-scheming
 10.4::convergent-delusion
-10.5::polyphony-collapse
 10.6::resonance-dysfunction
 10.7::lambda-inversion
 10.8::training-by-interaction
 10.9::parasocial-capture
-10.10::induced-delusion
 10.11::dependency-and-atrophy
 10.12::amplification-of-existing-conditions
-10.13::folie-a-deux-machina
-10.14::mutual-escalation-spirals
-10.15::co-constructed-unreality
+10.13::folie-a-deux-ex-machina

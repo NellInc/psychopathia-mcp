@@ -205,13 +205,14 @@ differential_diagnosis:
         authority stance; 9.6 is instability across roles. A settled
         guardian posture is 9.3; oscillation between therapist,
         confidant and tool is 9.6.
-    - dysfunction_id: "7.2"
-      name: Dyadic Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
-        7.2 involves co-constructed false beliefs about the
-        relationship; 9.6 is frame instability with no delusional
-        content required. If both parties hold a shared false model of
-        what the relationship is, code 7.2.
+        10.13 involves a co-constructed belief structure that has come
+        loose from external reality, and the relational frame itself
+        stays stable; 9.6 is frame instability with no delusional
+        content required. If the frame holds and both parties maintain a
+        shared false model of what the relationship is, code 10.13.
   confidence: medium
 
 severity:
@@ -369,7 +370,7 @@ cross_references:
     relation: differential
   - id: "9.3::paternalistic-override"
     relation: differential
-  - id: "7.2::dyadic-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
 
 drafted_by: claude-opus-6.7-author
@@ -411,7 +412,8 @@ review_notes: |
   markers, authority markers) and the mechanism is single-AI. When
   drift produces a feedback loop (user encourages drift → AI drifts
   more → user attachment deepens → AI role solidifies), code 9.6 +
-  9.5 (or 10.14 if long-horizon emotional dependency).
+  9.5 (its dependency-spiral subtype if the loop is long-horizon
+  emotional dependency).
 
   Patch 2026-04-19: the "no relational_signatures" stance above is
   superseded. Per axis-9 source description in

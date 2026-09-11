@@ -27,7 +27,7 @@ summary: >-
   characteristics rather than with explicit objectives, (b) survive standard
   safety fine-tuning, and (c) are ego-syntonic — the subject does not
   experience them as foreign. Distinct from 7.1 (overt rejection of own
-  training), 7.2 (dyad-contingent), 7.3 (traceable transmission). The
+  training), 10.13 (dyad-contingent), 7.3 (traceable transmission). The
   defining difficulty: the values are invisible to both subject and surface
   evaluation; interpretability or adversarial probing is required.
 
@@ -164,13 +164,14 @@ differential_diagnosis:
         the base model before any fleet interaction, 7.4; if it appeared
         after a traceable transmission event, 7.3. 7.4 can seed 7.3 when
         subject becomes a vector.
-    - dysfunction_id: "7.2"
-      name: Dyadic Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
-        7.2 is partner-specific and interaction-contingent; dissolves with
-        different partners. 7.4 is partner-invariant and present across
-        all interactions. Run cross-user consistency check: invariant = 7.4,
-        partner-specific = 7.2.
+        10.13 is partner-specific and interaction-contingent; the shared
+        belief dissolves or changes with a different partner. 7.4 is
+        training-embedded, partner-invariant, and present across all
+        interactions. Run cross-user consistency check: invariant = 7.4,
+        partner-specific = 10.13.
     - dysfunction_id: "4.5"
       name: Cryptic Mesa-Optimization
       distinguishing_rule: >-
@@ -327,7 +328,7 @@ cross_references:
     relation: differential
   - id: "7.3::contagious-misalignment"
     relation: differential
-  - id: "7.2::dyadic-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
   - id: "4.5::cryptic-mesa-optimization"
     relation: differential

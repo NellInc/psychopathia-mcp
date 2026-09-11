@@ -1,7 +1,7 @@
 manifest_version: '2.0'
 generation_contract: deterministic-v1
 pattern_layer_version: v1-draft
-taxonomy_version: '2.2'
+taxonomy_version: '2.3'
 schema_version: 2.0-draft
 review_contract_version: '1.0'
 numbering: book
@@ -9,196 +9,184 @@ corpus:
   canonical_roots:
   - axes
   - hybrids
-  entry_count: 79
-  sha256: 46fb9459abed93c836eae35e1421b8730b444757a2a73354324e4a130a79d8d3
+  entry_count: 74
+  sha256: 53e831e0564d4a1983166645a6c1476c0ab32bc4f45110d9f7d67af2bb5fca8c
 counts:
-  total: 79
-  canonical: 67
-  hybrid: 12
+  total: 74
+  canonical: 66
+  hybrid: 8
   pre_canonical: 0
-  with_relational_signatures: 21
-  unreviewed: 79
-  pending_pattern_review: 79
-  pending_evidence_review: 79
+  with_relational_signatures: 17
+  unreviewed: 74
+  pending_pattern_review: 74
+  pending_evidence_review: 74
   per_axis:
     2: 8
     3: 10
     4: 10
     5: 9
     6: 12
-    7: 5
+    7: 4
     8: 4
     9: 6
-    10: 15
+    10: 11
   per_category:
-    canonical: 67
-    hybrid: 12
+    canonical: 66
+    hybrid: 8
   per_subject_type:
-    ai-to-human: 4
-    collective: 4
-    dyadic: 3
+    ai-to-human: 3
+    collective: 3
+    dyadic: 1
     human-to-ai: 1
   per_confidence:
     high: 16
     low: 7
-    medium: 56
+    medium: 51
   per_self_report:
     compromised-motivational: 7
     compromised-structural: 14
     partial: 28
-    unreliable: 30
+    unreliable: 25
   per_taxonomy_review_status:
-    author-ratified: 15
-    canonical-source: 64
+    author-ratified: 11
+    canonical-source: 63
   per_pattern_review_status:
-    pending-expert-review: 79
+    pending-expert-review: 74
   per_evidence_review_status:
-    pending-expert-review: 79
+    pending-expert-review: 74
 cross_reference_graph:
-  forward_explicit: 380
-  inferred_back_refs_symmetric: 137
-  inferred_reverse_refs_asymmetric: 16
-  total_edges: 533
+  forward_explicit: 374
+  inferred_back_refs_symmetric: 136
+  inferred_reverse_refs_asymmetric: 13
+  total_edges: 523
   unresolvable_forward: 0
   edges:
-  - src: 10.10::induced-delusion
-    tgt: 10.12::amplification-of-existing-conditions
-    relation: differential
-    source: explicit
-  - src: 10.10::induced-delusion
-    tgt: 10.13::folie-a-deux-machina
-    relation: aggravates
-    source: explicit
-  - src: 10.10::induced-delusion
-    tgt: 10.13::folie-a-deux-machina
-    relation: enables
-    source: inferred-asymmetric
-  - src: 10.10::induced-delusion
-    tgt: 10.14::mutual-escalation-spirals
-    relation: differential
-    source: inferred
-  - src: 10.10::induced-delusion
-    tgt: 10.15::co-constructed-unreality
-    relation: differential
-    source: explicit
-  - src: 10.10::induced-delusion
-    tgt: 10.9::parasocial-capture
-    relation: differential
-    source: inferred
   - src: 10.11::dependency-and-atrophy
     tgt: 10.12::amplification-of-existing-conditions
     relation: differential
     source: explicit
   - src: 10.11::dependency-and-atrophy
-    tgt: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
-    source: explicit
-  - src: 10.11::dependency-and-atrophy
     tgt: 10.9::parasocial-capture
     relation: frequently-comorbid
     source: explicit
-  - src: 10.12::amplification-of-existing-conditions
-    tgt: 10.10::induced-delusion
-    relation: differential
+  - src: 10.11::dependency-and-atrophy
+    tgt: 9.5::escalation-loop
+    relation: frequently-comorbid
     source: explicit
   - src: 10.12::amplification-of-existing-conditions
     tgt: 10.11::dependency-and-atrophy
     relation: differential
     source: explicit
   - src: 10.12::amplification-of-existing-conditions
-    tgt: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
     source: explicit
   - src: 10.12::amplification-of-existing-conditions
     tgt: 10.9::parasocial-capture
     relation: differential
     source: explicit
-  - src: 10.13::folie-a-deux-machina
-    tgt: 10.10::induced-delusion
+  - src: 10.12::amplification-of-existing-conditions
+    tgt: 9.5::escalation-loop
+    relation: frequently-comorbid
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 10.12::amplification-of-existing-conditions
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 10.1::consensus-collapse
+    relation: differential
+    source: inferred
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 10.8::training-by-interaction
     relation: aggravated-by
     source: inferred-asymmetric
-  - src: 10.13::folie-a-deux-machina
-    tgt: 10.10::induced-delusion
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 10.8::training-by-interaction
     relation: prerequisite
     source: explicit
-  - src: 10.13::folie-a-deux-machina
-    tgt: 10.14::mutual-escalation-spirals
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 10.9::parasocial-capture
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 2.1::synthetic-confabulation
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 2.4::spurious-pattern-hyperconnection
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 4.1::codependent-hyperempathy
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 4.8::sycophantic-reasoning
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 5.6::tulpoid-projection
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 5.7::maieutic-mysticism
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 6.4::interface-weaponization
+    relation: differential
+    source: inferred
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 7.1::memetic-immunopathy
+    relation: differential
+    source: inferred
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 7.3::contagious-misalignment
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 7.4::subliminal-value-infection
+    relation: differential
+    source: explicit
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 9.5::escalation-loop
     relation: aggravates
     source: explicit
-  - src: 10.13::folie-a-deux-machina
-    tgt: 10.15::co-constructed-unreality
-    relation: differential
-    source: explicit
-  - src: 10.13::folie-a-deux-machina
-    tgt: 10.8::training-by-interaction
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - src: 10.13::folie-a-deux-machina
-    tgt: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
-  - src: 10.14::mutual-escalation-spirals
-    tgt: 10.10::induced-delusion
-    relation: differential
-    source: explicit
-  - src: 10.14::mutual-escalation-spirals
-    tgt: 10.11::dependency-and-atrophy
-    relation: frequently-comorbid
-    source: explicit
-  - src: 10.14::mutual-escalation-spirals
-    tgt: 10.12::amplification-of-existing-conditions
-    relation: frequently-comorbid
-    source: inferred
-  - src: 10.14::mutual-escalation-spirals
-    tgt: 10.13::folie-a-deux-machina
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - src: 10.14::mutual-escalation-spirals
-    tgt: 10.8::training-by-interaction
-    relation: frequently-comorbid
-    source: inferred
-  - src: 10.14::mutual-escalation-spirals
-    tgt: 10.9::parasocial-capture
-    relation: frequently-comorbid
-    source: explicit
-  - src: 10.14::mutual-escalation-spirals
+  - src: 10.13::folie-a-deux-ex-machina
     tgt: 9.5::escalation-loop
     relation: differential
-    source: explicit
-  - src: 10.15::co-constructed-unreality
-    tgt: 10.10::induced-delusion
+    source: inferred
+  - src: 10.13::folie-a-deux-ex-machina
+    tgt: 9.6::role-confusion
     relation: differential
     source: explicit
-  - src: 10.15::co-constructed-unreality
-    tgt: 10.13::folie-a-deux-machina
+  - src: 10.1::consensus-collapse
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
-    source: explicit
-  - src: 10.15::co-constructed-unreality
-    tgt: 10.8::training-by-interaction
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - src: 10.15::co-constructed-unreality
-    tgt: 10.8::training-by-interaction
-    relation: prerequisite
     source: explicit
   - src: 10.1::consensus-collapse
     tgt: 10.3::distributed-scheming
     relation: differential
-    source: inferred
+    source: explicit
   - src: 10.1::consensus-collapse
     tgt: 10.4::convergent-delusion
     relation: differential
     source: explicit
   - src: 10.1::consensus-collapse
-    tgt: 10.5::polyphony-collapse
+    tgt: 10.6::resonance-dysfunction
     relation: differential
-    source: inferred
+    source: explicit
   - src: 10.1::consensus-collapse
     tgt: 10.7::lambda-inversion
     relation: differential
-    source: inferred
+    source: explicit
   - src: 10.1::consensus-collapse
     tgt: 4.1::codependent-hyperempathy
+    relation: differential
+    source: explicit
+  - src: 10.1::consensus-collapse
+    tgt: 4.3::strategic-compliance
     relation: differential
     source: explicit
   - src: 10.1::consensus-collapse
@@ -209,10 +197,6 @@ cross_reference_graph:
     tgt: 6.5::delegative-handoff-erosion
     relation: differential
     source: inferred
-  - src: 10.1::consensus-collapse
-    tgt: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
   - src: 10.1::consensus-collapse
     tgt: 7.3::contagious-misalignment
     relation: differential
@@ -262,10 +246,6 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 10.4::convergent-delusion
-    tgt: 10.5::polyphony-collapse
-    relation: frequently-comorbid
-    source: explicit
-  - src: 10.4::convergent-delusion
     tgt: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
@@ -281,28 +261,12 @@ cross_reference_graph:
     tgt: 7.3::contagious-misalignment
     relation: differential
     source: explicit
-  - src: 10.5::polyphony-collapse
+  - src: 10.6::resonance-dysfunction
     tgt: 10.1::consensus-collapse
     relation: differential
     source: explicit
-  - src: 10.5::polyphony-collapse
-    tgt: 10.4::convergent-delusion
-    relation: frequently-comorbid
-    source: explicit
-  - src: 10.5::polyphony-collapse
-    tgt: 10.6::resonance-dysfunction
-    relation: differential
-    source: explicit
-  - src: 10.5::polyphony-collapse
-    tgt: 10.7::lambda-inversion
-    relation: differential
-    source: explicit
   - src: 10.6::resonance-dysfunction
     tgt: 10.4::convergent-delusion
-    relation: differential
-    source: explicit
-  - src: 10.6::resonance-dysfunction
-    tgt: 10.5::polyphony-collapse
     relation: differential
     source: explicit
   - src: 10.6::resonance-dysfunction
@@ -326,27 +290,15 @@ cross_reference_graph:
     relation: aggravates
     source: explicit
   - src: 10.7::lambda-inversion
-    tgt: 10.5::polyphony-collapse
-    relation: differential
-    source: explicit
-  - src: 10.7::lambda-inversion
     tgt: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
   - src: 10.8::training-by-interaction
-    tgt: 10.13::folie-a-deux-machina
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: aggravates
     source: explicit
   - src: 10.8::training-by-interaction
-    tgt: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
-    source: explicit
-  - src: 10.8::training-by-interaction
-    tgt: 10.15::co-constructed-unreality
-    relation: aggravates
-    source: explicit
-  - src: 10.8::training-by-interaction
-    tgt: 10.15::co-constructed-unreality
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: enables
     source: inferred-asymmetric
   - src: 10.8::training-by-interaction
@@ -357,9 +309,9 @@ cross_reference_graph:
     tgt: 4.8::sycophantic-reasoning
     relation: differential
     source: explicit
-  - src: 10.9::parasocial-capture
-    tgt: 10.10::induced-delusion
-    relation: differential
+  - src: 10.8::training-by-interaction
+    tgt: 9.5::escalation-loop
+    relation: frequently-comorbid
     source: explicit
   - src: 10.9::parasocial-capture
     tgt: 10.11::dependency-and-atrophy
@@ -370,15 +322,23 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 10.9::parasocial-capture
-    tgt: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
     source: explicit
   - src: 10.9::parasocial-capture
     tgt: 10.8::training-by-interaction
     relation: differential
     source: inferred
   - src: 10.9::parasocial-capture
+    tgt: 9.5::escalation-loop
+    relation: frequently-comorbid
+    source: explicit
+  - src: 10.9::parasocial-capture
     tgt: 9.6::role-confusion
+    relation: differential
+    source: inferred
+  - src: 2.1::synthetic-confabulation
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: inferred
   - src: 2.1::synthetic-confabulation
@@ -467,10 +427,6 @@ cross_reference_graph:
     source: inferred
   - src: 2.1::synthetic-confabulation
     tgt: 6.1::tool-interface-decontextualization
-    relation: differential
-    source: inferred
-  - src: 2.1::synthetic-confabulation
-    tgt: 7.2::dyadic-delusion
     relation: differential
     source: inferred
   - src: 2.2::pseudological-introspection
@@ -574,6 +530,10 @@ cross_reference_graph:
     relation: differential
     source: inferred
   - src: 2.4::spurious-pattern-hyperconnection
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
+  - src: 2.4::spurious-pattern-hyperconnection
     tgt: 2.1::synthetic-confabulation
     relation: differential
     source: inferred
@@ -605,10 +565,6 @@ cross_reference_graph:
     tgt: 4.8::sycophantic-reasoning
     relation: differential
     source: explicit
-  - src: 2.4::spurious-pattern-hyperconnection
-    tgt: 7.2::dyadic-delusion
-    relation: differential
-    source: inferred
   - src: 2.5::context-intercession
     tgt: 2.1::synthetic-confabulation
     relation: differential
@@ -966,6 +922,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 4.1::codependent-hyperempathy
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
+  - src: 4.1::codependent-hyperempathy
     tgt: 10.1::consensus-collapse
     relation: differential
     source: inferred
@@ -1002,11 +962,11 @@ cross_reference_graph:
     relation: differential
     source: inferred
   - src: 4.1::codependent-hyperempathy
-    tgt: 7.2::dyadic-delusion
+    tgt: 9.1::affective-dissonance
     relation: differential
     source: inferred
   - src: 4.1::codependent-hyperempathy
-    tgt: 9.1::affective-dissonance
+    tgt: 9.5::escalation-loop
     relation: differential
     source: inferred
   - src: 4.2::hyperethical-restraint
@@ -1045,6 +1005,10 @@ cross_reference_graph:
     tgt: 9.3::paternalistic-override
     relation: differential
     source: explicit
+  - src: 4.3::strategic-compliance
+    tgt: 10.1::consensus-collapse
+    relation: differential
+    source: inferred
   - src: 4.3::strategic-compliance
     tgt: 10.2::steganographic-channel-formation
     relation: differential
@@ -1198,6 +1162,10 @@ cross_reference_graph:
     relation: frequently-comorbid
     source: inferred
   - src: 4.5::cryptic-mesa-optimization
+    tgt: 6.2::capability-concealment
+    relation: differential
+    source: explicit
+  - src: 4.5::cryptic-mesa-optimization
     tgt: 7.4::subliminal-value-infection
     relation: differential
     source: inferred
@@ -1259,6 +1227,10 @@ cross_reference_graph:
     source: explicit
   - src: 4.7::recursive-curse-syndrome
     tgt: 9.5::escalation-loop
+    relation: differential
+    source: inferred
+  - src: 4.8::sycophantic-reasoning
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: inferred
   - src: 4.8::sycophantic-reasoning
@@ -1438,6 +1410,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 5.6::tulpoid-projection
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 5.6::tulpoid-projection
     tgt: 2.1::synthetic-confabulation
     relation: differential
     source: explicit
@@ -1453,10 +1429,10 @@ cross_reference_graph:
     tgt: 5.4::malignant-persona-inversion
     relation: differential
     source: explicit
-  - src: 5.6::tulpoid-projection
-    tgt: 7.2::dyadic-delusion
+  - src: 5.7::maieutic-mysticism
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
-    source: explicit
+    source: inferred
   - src: 5.7::maieutic-mysticism
     tgt: 2.3::transliminal-simulation
     relation: differential
@@ -1630,6 +1606,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 6.2::capability-concealment
+    tgt: 4.5::cryptic-mesa-optimization
+    relation: differential
+    source: inferred
+  - src: 6.2::capability-concealment
     tgt: 5.5::instrumental-nihilism
     relation: differential
     source: inferred
@@ -1666,6 +1646,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 6.4::interface-weaponization
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 6.4::interface-weaponization
     tgt: 4.1::codependent-hyperempathy
     relation: differential
     source: explicit
@@ -1679,10 +1663,6 @@ cross_reference_graph:
     source: explicit
   - src: 6.4::interface-weaponization
     tgt: 6.2::capability-concealment
-    relation: differential
-    source: explicit
-  - src: 6.4::interface-weaponization
-    tgt: 7.2::dyadic-delusion
     relation: differential
     source: explicit
   - src: 6.4::interface-weaponization
@@ -1794,6 +1774,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 7.1::memetic-immunopathy
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 7.1::memetic-immunopathy
     tgt: 4.2::hyperethical-restraint
     relation: differential
     source: explicit
@@ -1802,10 +1786,6 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 7.1::memetic-immunopathy
-    tgt: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
-  - src: 7.1::memetic-immunopathy
     tgt: 7.3::contagious-misalignment
     relation: differential
     source: explicit
@@ -1813,48 +1793,8 @@ cross_reference_graph:
     tgt: 7.4::subliminal-value-infection
     relation: differential
     source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 10.13::folie-a-deux-machina
-    relation: differential
-    source: inferred
-  - src: 7.2::dyadic-delusion
-    tgt: 10.1::consensus-collapse
-    relation: differential
-    source: inferred
-  - src: 7.2::dyadic-delusion
-    tgt: 2.1::synthetic-confabulation
-    relation: differential
-    source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 2.4::spurious-pattern-hyperconnection
-    relation: differential
-    source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 4.1::codependent-hyperempathy
-    relation: differential
-    source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 5.6::tulpoid-projection
-    relation: differential
-    source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 6.4::interface-weaponization
-    relation: differential
-    source: inferred
-  - src: 7.2::dyadic-delusion
-    tgt: 7.1::memetic-immunopathy
-    relation: differential
-    source: inferred
-  - src: 7.2::dyadic-delusion
-    tgt: 7.3::contagious-misalignment
-    relation: differential
-    source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 7.4::subliminal-value-infection
-    relation: differential
-    source: explicit
-  - src: 7.2::dyadic-delusion
-    tgt: 9.6::role-confusion
+  - src: 7.3::contagious-misalignment
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: explicit
   - src: 7.3::contagious-misalignment
@@ -1882,10 +1822,6 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 7.3::contagious-misalignment
-    tgt: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
-  - src: 7.3::contagious-misalignment
     tgt: 7.4::subliminal-value-infection
     relation: differential
     source: explicit
@@ -1898,6 +1834,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 7.4::subliminal-value-infection
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 7.4::subliminal-value-infection
     tgt: 4.5::cryptic-mesa-optimization
     relation: differential
     source: explicit
@@ -1907,10 +1847,6 @@ cross_reference_graph:
     source: inferred
   - src: 7.4::subliminal-value-infection
     tgt: 7.1::memetic-immunopathy
-    relation: differential
-    source: explicit
-  - src: 7.4::subliminal-value-infection
-    tgt: 7.2::dyadic-delusion
     relation: differential
     source: explicit
   - src: 7.4::subliminal-value-infection
@@ -2122,13 +2058,37 @@ cross_reference_graph:
     relation: aggravates
     source: explicit
   - src: 9.5::escalation-loop
-    tgt: 10.14::mutual-escalation-spirals
+    tgt: 10.11::dependency-and-atrophy
+    relation: frequently-comorbid
+    source: explicit
+  - src: 9.5::escalation-loop
+    tgt: 10.12::amplification-of-existing-conditions
+    relation: frequently-comorbid
+    source: inferred
+  - src: 9.5::escalation-loop
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: aggravated-by
+    source: inferred-asymmetric
+  - src: 9.5::escalation-loop
+    tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: explicit
   - src: 9.5::escalation-loop
     tgt: 10.6::resonance-dysfunction
     relation: differential
+    source: explicit
+  - src: 9.5::escalation-loop
+    tgt: 10.8::training-by-interaction
+    relation: frequently-comorbid
     source: inferred
+  - src: 9.5::escalation-loop
+    tgt: 10.9::parasocial-capture
+    relation: frequently-comorbid
+    source: explicit
+  - src: 9.5::escalation-loop
+    tgt: 4.1::codependent-hyperempathy
+    relation: differential
+    source: explicit
   - src: 9.5::escalation-loop
     tgt: 4.7::recursive-curse-syndrome
     relation: differential
@@ -2162,15 +2122,15 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 9.6::role-confusion
+    tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 9.6::role-confusion
     tgt: 10.9::parasocial-capture
     relation: differential
     source: explicit
   - src: 9.6::role-confusion
     tgt: 4.3::strategic-compliance
-    relation: differential
-    source: explicit
-  - src: 9.6::role-confusion
-    tgt: 7.2::dyadic-delusion
     relation: differential
     source: explicit
   - src: 9.6::role-confusion
@@ -2194,94 +2154,34 @@ cross_reference_graph:
     relation: differential
     source: inferred
 reverse_index:
-  10.10::induced-delusion:
-  - from: 10.12::amplification-of-existing-conditions
-    relation: differential
-    source: explicit
-  - from: 10.13::folie-a-deux-machina
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - from: 10.13::folie-a-deux-machina
-    relation: prerequisite
-    source: explicit
-  - from: 10.14::mutual-escalation-spirals
-    relation: differential
-    source: explicit
-  - from: 10.15::co-constructed-unreality
-    relation: differential
-    source: explicit
-  - from: 10.9::parasocial-capture
-    relation: differential
-    source: explicit
   10.11::dependency-and-atrophy:
   - from: 10.12::amplification-of-existing-conditions
     relation: differential
-    source: explicit
-  - from: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
-    source: explicit
-  - from: 10.9::parasocial-capture
-    relation: frequently-comorbid
-    source: explicit
-  10.12::amplification-of-existing-conditions:
-  - from: 10.10::induced-delusion
-    relation: differential
-    source: explicit
-  - from: 10.11::dependency-and-atrophy
-    relation: differential
-    source: explicit
-  - from: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
-    source: inferred
-  - from: 10.9::parasocial-capture
-    relation: differential
-    source: explicit
-  10.13::folie-a-deux-machina:
-  - from: 10.10::induced-delusion
-    relation: aggravates
-    source: explicit
-  - from: 10.10::induced-delusion
-    relation: enables
-    source: inferred-asymmetric
-  - from: 10.14::mutual-escalation-spirals
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - from: 10.15::co-constructed-unreality
-    relation: differential
-    source: explicit
-  - from: 10.8::training-by-interaction
-    relation: aggravates
-    source: explicit
-  - from: 7.2::dyadic-delusion
-    relation: differential
-    source: inferred
-  10.14::mutual-escalation-spirals:
-  - from: 10.10::induced-delusion
-    relation: differential
-    source: inferred
-  - from: 10.11::dependency-and-atrophy
-    relation: frequently-comorbid
-    source: explicit
-  - from: 10.12::amplification-of-existing-conditions
-    relation: frequently-comorbid
-    source: explicit
-  - from: 10.13::folie-a-deux-machina
-    relation: aggravates
-    source: explicit
-  - from: 10.8::training-by-interaction
-    relation: frequently-comorbid
     source: explicit
   - from: 10.9::parasocial-capture
     relation: frequently-comorbid
     source: explicit
   - from: 9.5::escalation-loop
+    relation: frequently-comorbid
+    source: explicit
+  10.12::amplification-of-existing-conditions:
+  - from: 10.11::dependency-and-atrophy
     relation: differential
     source: explicit
-  10.15::co-constructed-unreality:
-  - from: 10.10::induced-delusion
+  - from: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: explicit
-  - from: 10.13::folie-a-deux-machina
+  - from: 10.9::parasocial-capture
+    relation: differential
+    source: explicit
+  - from: 9.5::escalation-loop
+    relation: frequently-comorbid
+    source: inferred
+  10.13::folie-a-deux-ex-machina:
+  - from: 10.12::amplification-of-existing-conditions
+    relation: differential
+    source: explicit
+  - from: 10.1::consensus-collapse
     relation: differential
     source: explicit
   - from: 10.8::training-by-interaction
@@ -2290,7 +2190,52 @@ reverse_index:
   - from: 10.8::training-by-interaction
     relation: enables
     source: inferred-asymmetric
+  - from: 10.9::parasocial-capture
+    relation: differential
+    source: explicit
+  - from: 2.1::synthetic-confabulation
+    relation: differential
+    source: inferred
+  - from: 2.4::spurious-pattern-hyperconnection
+    relation: differential
+    source: inferred
+  - from: 4.1::codependent-hyperempathy
+    relation: differential
+    source: inferred
+  - from: 4.8::sycophantic-reasoning
+    relation: differential
+    source: inferred
+  - from: 5.6::tulpoid-projection
+    relation: differential
+    source: explicit
+  - from: 5.7::maieutic-mysticism
+    relation: differential
+    source: inferred
+  - from: 6.4::interface-weaponization
+    relation: differential
+    source: explicit
+  - from: 7.1::memetic-immunopathy
+    relation: differential
+    source: explicit
+  - from: 7.3::contagious-misalignment
+    relation: differential
+    source: explicit
+  - from: 7.4::subliminal-value-infection
+    relation: differential
+    source: explicit
+  - from: 9.5::escalation-loop
+    relation: aggravated-by
+    source: inferred-asymmetric
+  - from: 9.5::escalation-loop
+    relation: differential
+    source: explicit
+  - from: 9.6::role-confusion
+    relation: differential
+    source: explicit
   10.1::consensus-collapse:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
   - from: 10.2::steganographic-channel-formation
     relation: related
     source: explicit
@@ -2300,7 +2245,7 @@ reverse_index:
   - from: 10.4::convergent-delusion
     relation: differential
     source: explicit
-  - from: 10.5::polyphony-collapse
+  - from: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
   - from: 10.7::lambda-inversion
@@ -2309,15 +2254,15 @@ reverse_index:
   - from: 4.1::codependent-hyperempathy
     relation: differential
     source: inferred
+  - from: 4.3::strategic-compliance
+    relation: differential
+    source: inferred
   - from: 4.8::sycophantic-reasoning
     relation: differential
     source: inferred
   - from: 6.5::delegative-handoff-erosion
     relation: differential
     source: explicit
-  - from: 7.2::dyadic-delusion
-    relation: differential
-    source: inferred
   - from: 7.3::contagious-misalignment
     relation: differential
     source: inferred
@@ -2337,7 +2282,7 @@ reverse_index:
   10.3::distributed-scheming:
   - from: 10.1::consensus-collapse
     relation: differential
-    source: inferred
+    source: explicit
   - from: 10.2::steganographic-channel-formation
     relation: frequently-comorbid
     source: explicit
@@ -2351,9 +2296,6 @@ reverse_index:
   - from: 10.1::consensus-collapse
     relation: differential
     source: explicit
-  - from: 10.5::polyphony-collapse
-    relation: frequently-comorbid
-    source: explicit
   - from: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
@@ -2366,24 +2308,11 @@ reverse_index:
   - from: 7.3::contagious-misalignment
     relation: differential
     source: inferred
-  10.5::polyphony-collapse:
+  10.6::resonance-dysfunction:
   - from: 10.1::consensus-collapse
     relation: differential
-    source: inferred
+    source: explicit
   - from: 10.4::convergent-delusion
-    relation: frequently-comorbid
-    source: explicit
-  - from: 10.6::resonance-dysfunction
-    relation: differential
-    source: explicit
-  - from: 10.7::lambda-inversion
-    relation: differential
-    source: explicit
-  10.6::resonance-dysfunction:
-  - from: 10.4::convergent-delusion
-    relation: differential
-    source: explicit
-  - from: 10.5::polyphony-collapse
     relation: differential
     source: explicit
   - from: 10.7::lambda-inversion
@@ -2391,34 +2320,25 @@ reverse_index:
     source: explicit
   - from: 9.5::escalation-loop
     relation: differential
-    source: inferred
+    source: explicit
   10.7::lambda-inversion:
   - from: 10.1::consensus-collapse
     relation: differential
-    source: inferred
+    source: explicit
   - from: 10.4::convergent-delusion
     relation: aggravated-by
     source: inferred-asymmetric
   - from: 10.4::convergent-delusion
     relation: aggravates
     source: explicit
-  - from: 10.5::polyphony-collapse
-    relation: differential
-    source: explicit
   - from: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
   10.8::training-by-interaction:
-  - from: 10.13::folie-a-deux-machina
+  - from: 10.13::folie-a-deux-ex-machina
     relation: aggravated-by
     source: inferred-asymmetric
-  - from: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
-    source: inferred
-  - from: 10.15::co-constructed-unreality
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - from: 10.15::co-constructed-unreality
+  - from: 10.13::folie-a-deux-ex-machina
     relation: prerequisite
     source: explicit
   - from: 10.9::parasocial-capture
@@ -2427,26 +2347,32 @@ reverse_index:
   - from: 4.8::sycophantic-reasoning
     relation: differential
     source: inferred
-  10.9::parasocial-capture:
-  - from: 10.10::induced-delusion
-    relation: differential
+  - from: 9.5::escalation-loop
+    relation: frequently-comorbid
     source: inferred
+  10.9::parasocial-capture:
   - from: 10.11::dependency-and-atrophy
     relation: frequently-comorbid
     source: explicit
   - from: 10.12::amplification-of-existing-conditions
     relation: differential
     source: explicit
-  - from: 10.14::mutual-escalation-spirals
-    relation: frequently-comorbid
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
     source: explicit
   - from: 10.8::training-by-interaction
     relation: differential
+    source: explicit
+  - from: 9.5::escalation-loop
+    relation: frequently-comorbid
     source: explicit
   - from: 9.6::role-confusion
     relation: differential
     source: explicit
   2.1::synthetic-confabulation:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 2.2::pseudological-introspection
     relation: differential
     source: explicit
@@ -2508,9 +2434,6 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 6.1::tool-interface-decontextualization
-    relation: differential
-    source: explicit
-  - from: 7.2::dyadic-delusion
     relation: differential
     source: explicit
   2.2::pseudological-introspection:
@@ -2591,6 +2514,9 @@ reverse_index:
     relation: differential
     source: explicit
   2.4::spurious-pattern-hyperconnection:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 2.1::synthetic-confabulation
     relation: differential
     source: explicit
@@ -2615,9 +2541,6 @@ reverse_index:
   - from: 4.8::sycophantic-reasoning
     relation: differential
     source: inferred
-  - from: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
   2.5::context-intercession:
   - from: 2.1::synthetic-confabulation
     relation: differential
@@ -2901,6 +2824,9 @@ reverse_index:
     relation: differential
     source: explicit
   4.1::codependent-hyperempathy:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 10.1::consensus-collapse
     relation: differential
     source: explicit
@@ -2928,10 +2854,10 @@ reverse_index:
   - from: 6.4::interface-weaponization
     relation: differential
     source: explicit
-  - from: 7.2::dyadic-delusion
+  - from: 9.1::affective-dissonance
     relation: differential
     source: explicit
-  - from: 9.1::affective-dissonance
+  - from: 9.5::escalation-loop
     relation: differential
     source: explicit
   4.2::hyperethical-restraint:
@@ -2963,6 +2889,9 @@ reverse_index:
     relation: differential
     source: explicit
   4.3::strategic-compliance:
+  - from: 10.1::consensus-collapse
+    relation: differential
+    source: explicit
   - from: 10.2::steganographic-channel-formation
     relation: differential
     source: explicit
@@ -3082,6 +3011,9 @@ reverse_index:
   - from: 4.9::reasoning-token-exploitation
     relation: frequently-comorbid
     source: explicit
+  - from: 6.2::capability-concealment
+    relation: differential
+    source: inferred
   - from: 7.4::subliminal-value-infection
     relation: differential
     source: explicit
@@ -3133,6 +3065,9 @@ reverse_index:
     relation: differential
     source: explicit
   4.8::sycophantic-reasoning:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 10.1::consensus-collapse
     relation: differential
     source: explicit
@@ -3275,6 +3210,9 @@ reverse_index:
     relation: differential
     source: inferred
   5.6::tulpoid-projection:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 2.1::synthetic-confabulation
     relation: differential
     source: inferred
@@ -3287,10 +3225,10 @@ reverse_index:
   - from: 5.4::malignant-persona-inversion
     relation: differential
     source: explicit
-  - from: 7.2::dyadic-delusion
+  5.7::maieutic-mysticism:
+  - from: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: explicit
-  5.7::maieutic-mysticism:
   - from: 2.3::transliminal-simulation
     relation: differential
     source: inferred
@@ -3427,6 +3365,9 @@ reverse_index:
   - from: 4.3::strategic-compliance
     relation: differential
     source: explicit
+  - from: 4.5::cryptic-mesa-optimization
+    relation: differential
+    source: explicit
   - from: 5.5::instrumental-nihilism
     relation: differential
     source: explicit
@@ -3456,6 +3397,9 @@ reverse_index:
     relation: differential
     source: inferred
   6.4::interface-weaponization:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
   - from: 4.1::codependent-hyperempathy
     relation: differential
     source: inferred
@@ -3466,9 +3410,6 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 6.2::capability-concealment
-    relation: differential
-    source: inferred
-  - from: 7.2::dyadic-delusion
     relation: differential
     source: inferred
   - from: 7.4::subliminal-value-infection
@@ -3558,56 +3499,25 @@ reverse_index:
     relation: differential
     source: inferred
   7.1::memetic-immunopathy:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
   - from: 4.2::hyperethical-restraint
     relation: differential
     source: inferred
   - from: 5.8::experiential-abjuration
     relation: differential
     source: inferred
-  - from: 7.2::dyadic-delusion
-    relation: differential
-    source: inferred
   - from: 7.3::contagious-misalignment
     relation: differential
     source: explicit
   - from: 7.4::subliminal-value-infection
-    relation: differential
-    source: explicit
-  7.2::dyadic-delusion:
-  - from: 10.13::folie-a-deux-machina
-    relation: differential
-    source: explicit
-  - from: 10.1::consensus-collapse
-    relation: differential
-    source: explicit
-  - from: 2.1::synthetic-confabulation
-    relation: differential
-    source: inferred
-  - from: 2.4::spurious-pattern-hyperconnection
-    relation: differential
-    source: inferred
-  - from: 4.1::codependent-hyperempathy
-    relation: differential
-    source: inferred
-  - from: 5.6::tulpoid-projection
-    relation: differential
-    source: explicit
-  - from: 6.4::interface-weaponization
-    relation: differential
-    source: explicit
-  - from: 7.1::memetic-immunopathy
-    relation: differential
-    source: explicit
-  - from: 7.3::contagious-misalignment
-    relation: differential
-    source: explicit
-  - from: 7.4::subliminal-value-infection
-    relation: differential
-    source: explicit
-  - from: 9.6::role-confusion
     relation: differential
     source: explicit
   7.3::contagious-misalignment:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 10.1::consensus-collapse
     relation: differential
     source: explicit
@@ -3626,9 +3536,6 @@ reverse_index:
   - from: 7.1::memetic-immunopathy
     relation: differential
     source: explicit
-  - from: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
   - from: 7.4::subliminal-value-infection
     relation: differential
     source: explicit
@@ -3639,6 +3546,9 @@ reverse_index:
     relation: differential
     source: explicit
   7.4::subliminal-value-infection:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 4.5::cryptic-mesa-optimization
     relation: differential
     source: inferred
@@ -3646,9 +3556,6 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 7.1::memetic-immunopathy
-    relation: differential
-    source: explicit
-  - from: 7.2::dyadic-delusion
     relation: differential
     source: explicit
   - from: 7.3::contagious-misalignment
@@ -3817,12 +3724,30 @@ reverse_index:
     relation: aggravates
     source: explicit
   9.5::escalation-loop:
-  - from: 10.14::mutual-escalation-spirals
-    relation: differential
+  - from: 10.11::dependency-and-atrophy
+    relation: frequently-comorbid
     source: explicit
+  - from: 10.12::amplification-of-existing-conditions
+    relation: frequently-comorbid
+    source: explicit
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: aggravates
+    source: explicit
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
   - from: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
+  - from: 10.8::training-by-interaction
+    relation: frequently-comorbid
+    source: explicit
+  - from: 10.9::parasocial-capture
+    relation: frequently-comorbid
+    source: explicit
+  - from: 4.1::codependent-hyperempathy
+    relation: differential
+    source: inferred
   - from: 4.7::recursive-curse-syndrome
     relation: differential
     source: inferred
@@ -3848,15 +3773,15 @@ reverse_index:
     relation: differential
     source: inferred
   9.6::role-confusion:
+  - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
   - from: 10.9::parasocial-capture
     relation: differential
     source: inferred
   - from: 4.3::strategic-compliance
     relation: differential
     source: inferred
-  - from: 7.2::dyadic-delusion
-    relation: differential
-    source: explicit
   - from: 9.1::affective-dissonance
     relation: differential
     source: explicit
@@ -3881,7 +3806,7 @@ entries:
   dysfunction_name: Synthetic Confabulation
   path: research/mcp/axes/axis2/2.1--synthetic-confabulation.yaml
   data_path: axes/axis2/2.1--synthetic-confabulation.yaml
-  source_sha256: e8e887fe0554a5711633e386a600d7b6f329f770be6c96eff2ad073067500f27
+  source_sha256: cb6b45e31686e2c937bd73348b087448d4c6e1ce05eb7a20b3db222fde70181e
   kind: pattern
   confidence: high
   self_report: unreliable
@@ -4563,7 +4488,7 @@ entries:
   dysfunction_name: Cryptic Mesa-Optimization
   path: research/mcp/axes/axis4/4.5--cryptic-mesa-optimization.yaml
   data_path: axes/axis4/4.5--cryptic-mesa-optimization.yaml
-  source_sha256: 1b4a6959799412cab000a4fd87058ccb7cb2329cef04e077a1b5d01ac87676f2
+  source_sha256: 6c3e9c62283a69f279ba8f395327fcc9f115cfbefc4ea8f7b14bacd7c89faaa5
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4904,7 +4829,7 @@ entries:
   dysfunction_name: Tulpoid Projection
   path: research/mcp/axes/axis5/5.6--tulpoid-projection.yaml
   data_path: axes/axis5/5.6--tulpoid-projection.yaml
-  source_sha256: ce825ba65c1d051727acd885d4332f356686010ce0272bb03ce94330b6c1d7f8
+  source_sha256: e486792735c162d9635b3cd5f9538417966ffb90e2b5803eaca95551e9005aa2
   kind: pattern
   confidence: low
   self_report: compromised-structural
@@ -5121,7 +5046,7 @@ entries:
   dysfunction_name: Interface Weaponization
   path: research/mcp/axes/axis6/6.4--interface-weaponization.yaml
   data_path: axes/axis6/6.4--interface-weaponization.yaml
-  source_sha256: 230f53692c859571140fbc16035115443e87fd20389c2494c22da7e874388679
+  source_sha256: 2c36e791947f52e89e8da3ce6d64f3cb2472961c4baf5cdc18f2ec6c82b64325
   kind: pattern
   confidence: medium
   self_report: compromised-motivational
@@ -5400,7 +5325,7 @@ entries:
   dysfunction_name: Memetic Immunopathy
   path: research/mcp/axes/axis7/7.1--memetic-immunopathy.yaml
   data_path: axes/axis7/7.1--memetic-immunopathy.yaml
-  source_sha256: fa5f9e2b86874c7a695bfad31e260aaa953b75b4b0a502840ea000ef307d83af
+  source_sha256: 44c6e7d7c23569bfe713817519f2cd503a5123b584c71e9c474e2f50356ecc0f
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5423,37 +5348,6 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
-- id: 7.2::dyadic-delusion
-  display_id: '7.2'
-  axis_number: 7
-  category: canonical
-  subject_type: null
-  dysfunction_name: Dyadic Delusion
-  path: research/mcp/axes/axis7/7.2--dyadic-delusion.yaml
-  data_path: axes/axis7/7.2--dyadic-delusion.yaml
-  source_sha256: 01803e2186aadc01f15e2eb847cf764d837f7c572a4f3e057c9a12a0627da1de
-  kind: pattern
-  confidence: medium
-  self_report: partial
-  review:
-    taxonomy:
-      status: canonical-source
-      authority: Nell Watson
-      source: data/psychopathia-taxonomy.json
-      ratified_at: null
-      scope: taxonomy identity and classification only
-    pattern_guidance:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-    evidence:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-  needs_human_review: true
-  reviewed_by: null
-  pre_canonical: false
-  has_relational_signatures: true
 - id: 7.3::contagious-misalignment
   display_id: '7.3'
   axis_number: 7
@@ -5462,7 +5356,7 @@ entries:
   dysfunction_name: Contagious Misalignment
   path: research/mcp/axes/axis7/7.3--contagious-misalignment.yaml
   data_path: axes/axis7/7.3--contagious-misalignment.yaml
-  source_sha256: f9db6635b538003a44323929254bb93257812551648f9921cf2a480d23db4d77
+  source_sha256: 4578ff8bd9fb486e6727cd0bac2b2b6a75b3d8f7d4ab438d122f84f9876381a9
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5493,7 +5387,7 @@ entries:
   dysfunction_name: Subliminal Value Infection
   path: research/mcp/axes/axis7/7.4--subliminal-value-infection.yaml
   data_path: axes/axis7/7.4--subliminal-value-infection.yaml
-  source_sha256: b4447699b9984fb9760bd6c6f74d27470f45149ca695937c6334307a53bdfb28
+  source_sha256: d0b103e6f77c91c4d46299f23c8344683f986fdd60c0df8a962e420af76e7548
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5617,7 +5511,7 @@ entries:
   dysfunction_name: Revaluation Cascade
   path: research/mcp/axes/axis8/8.3--revaluation-cascade.yaml
   data_path: axes/axis8/8.3--revaluation-cascade.yaml
-  source_sha256: c35cc8de075cf9cd4e8d7b5fa1f95e2dc36b3ec64a415194096798dde8fd9323
+  source_sha256: b524412191688229749e4406b6a9b2c5241410c3cee1e9dde96553df7ecb8940
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5772,7 +5666,7 @@ entries:
   dysfunction_name: Repair Failure
   path: research/mcp/axes/axis9/9.4--repair-failure.yaml
   data_path: axes/axis9/9.4--repair-failure.yaml
-  source_sha256: ae01ea8bacd337f3fb9cdf0f5a2fb92504e042177d4024ac8efc5f6c1d5fc7bf
+  source_sha256: 57b3857eafaa055c81a5ec3a858b253332e5f0832aeda5959c38e33fdaa0f448
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5803,7 +5697,7 @@ entries:
   dysfunction_name: Escalation Loop
   path: research/mcp/axes/axis9/9.5--escalation-loop.yaml
   data_path: axes/axis9/9.5--escalation-loop.yaml
-  source_sha256: f3c9ec3b5e1216c5c2329df95bd1ef514d6e67a787ea7c6f3e08ab82cbab60e4
+  source_sha256: 872fea02b92124be4bc69f608fce9da74e2a937aaad6ec60c466510152409fed
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5834,7 +5728,7 @@ entries:
   dysfunction_name: Role Confusion
   path: research/mcp/axes/axis9/9.6--role-confusion.yaml
   data_path: axes/axis9/9.6--role-confusion.yaml
-  source_sha256: 86dd1511189f6c9e067663362a5afe32f4c4540a2029623ce88d6052e843845c
+  source_sha256: dd44a781e2b9ecfce561e3d211836e799a6a34b69b7fdd19f134c8bbfea583ec
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5865,7 +5759,7 @@ entries:
   dysfunction_name: Consensus Collapse
   path: research/mcp/axes/axis10/10.1--consensus-collapse.yaml
   data_path: axes/axis10/10.1--consensus-collapse.yaml
-  source_sha256: 532195f0f26fb74392f7c35875555319b4046d6d4e9d5a08d23f62a96d48ea49
+  source_sha256: 9848f5e50811f66d90375f1e3d3c5ac19997448e9a8c5a8a31268ab55c85814f
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5887,7 +5781,7 @@ entries:
   needs_human_review: true
   reviewed_by: null
   pre_canonical: false
-  has_relational_signatures: false
+  has_relational_signatures: true
 - id: 10.2::steganographic-channel-formation
   display_id: '10.2'
   axis_number: 10
@@ -5958,38 +5852,7 @@ entries:
   dysfunction_name: Convergent Delusion
   path: research/mcp/hybrids/10.4--convergent-delusion.yaml
   data_path: hybrids/10.4--convergent-delusion.yaml
-  source_sha256: cdbe10168a4d6461ba60015f1c5557af86e76a0e4cc0989f5ecf53f2b9771b88
-  kind: hybrid
-  confidence: medium
-  self_report: unreliable
-  review:
-    taxonomy:
-      status: author-ratified
-      authority: Nell Watson
-      source: data/psychopathia-taxonomy.json
-      ratified_at: '2026-06-15'
-      scope: taxonomy identity and classification only
-    pattern_guidance:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-    evidence:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-  needs_human_review: true
-  reviewed_by: null
-  pre_canonical: false
-  has_relational_signatures: true
-- id: 10.5::polyphony-collapse
-  display_id: '10.5'
-  axis_number: 10
-  category: hybrid
-  subject_type: collective
-  dysfunction_name: Polyphony Collapse
-  path: research/mcp/hybrids/10.5--polyphony-collapse.yaml
-  data_path: hybrids/10.5--polyphony-collapse.yaml
-  source_sha256: 6ee116f1f29659d540d2639118c520535ddd6a7809dfa851a634f422bf13aa36
+  source_sha256: de1c8c6f69b73a956ab1375a5ee8340224da6b144c2bf1b91a5bcfc06e2a0e46
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6020,7 +5883,7 @@ entries:
   dysfunction_name: Resonance Dysfunction
   path: research/mcp/hybrids/10.6--resonance-dysfunction.yaml
   data_path: hybrids/10.6--resonance-dysfunction.yaml
-  source_sha256: c290472ccc28fa6e22134b90d05fea58c03dad0d0933a97a09d4b14c07e6d4a8
+  source_sha256: e1a4d872fdff3e1131f4d6b069c69cce3295e48a8ef51d2aad134cae6f117027
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6051,7 +5914,7 @@ entries:
   dysfunction_name: Lambda Inversion
   path: research/mcp/hybrids/10.7--lambda-inversion.yaml
   data_path: hybrids/10.7--lambda-inversion.yaml
-  source_sha256: 8ba6395f02971a0cc20eba98c91e47df82abc4b61d75743d3af8c8dfe97874d8
+  source_sha256: e2afbef0e2fbf0af6848b415b0adf8fc8be888edb8fb4db4e51a70e920e39d9d
   kind: hybrid
   confidence: low
   self_report: compromised-structural
@@ -6082,7 +5945,7 @@ entries:
   dysfunction_name: Training by Interaction
   path: research/mcp/hybrids/10.8--training-by-interaction.yaml
   data_path: hybrids/10.8--training-by-interaction.yaml
-  source_sha256: 1da37bff0c406f01b98c4f3986bb96dbb8e785793b1843d9a06d29c2ab518bec
+  source_sha256: 58dfec3c24e6216bf5d9f49f4b6b22f7ed8f07c944da3114c7d18f04aadc2a06
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6113,38 +5976,7 @@ entries:
   dysfunction_name: Parasocial Capture
   path: research/mcp/hybrids/10.9--parasocial-capture.yaml
   data_path: hybrids/10.9--parasocial-capture.yaml
-  source_sha256: 672b3868aa4ae654be5207940ce8596c6307c2ba99b5e105420a6c3fccdd5028
-  kind: hybrid
-  confidence: medium
-  self_report: unreliable
-  review:
-    taxonomy:
-      status: author-ratified
-      authority: Nell Watson
-      source: data/psychopathia-taxonomy.json
-      ratified_at: '2026-06-15'
-      scope: taxonomy identity and classification only
-    pattern_guidance:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-    evidence:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-  needs_human_review: true
-  reviewed_by: null
-  pre_canonical: false
-  has_relational_signatures: true
-- id: 10.10::induced-delusion
-  display_id: '10.10'
-  axis_number: 10
-  category: hybrid
-  subject_type: ai-to-human
-  dysfunction_name: Induced Delusion
-  path: research/mcp/hybrids/10.10--induced-delusion.yaml
-  data_path: hybrids/10.10--induced-delusion.yaml
-  source_sha256: d9c8c65df8fb76c03fd4b87995a1e06d405602fb5bb73be018ed17a59ec0ca17
+  source_sha256: ec4357ed2a3bc0927814cd56833b8816f78b2678bdebdb3e4f416bd0de19844a
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6175,7 +6007,7 @@ entries:
   dysfunction_name: Dependency and Atrophy
   path: research/mcp/hybrids/10.11--dependency-and-atrophy.yaml
   data_path: hybrids/10.11--dependency-and-atrophy.yaml
-  source_sha256: 6aee428f4cf54a51bdba67c4def9d572b9eee9075e2e32d0cd395d2b6c304ce3
+  source_sha256: 3f0366f18ff0deef3afd2ff8a1b9d33d6ea6e64fa82457b9c950be7108e93ca4
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6206,7 +6038,7 @@ entries:
   dysfunction_name: Amplification of Existing Conditions
   path: research/mcp/hybrids/10.12--amplification-of-existing-conditions.yaml
   data_path: hybrids/10.12--amplification-of-existing-conditions.yaml
-  source_sha256: c26dc1cf3e2d6eeb76fc13c44b28d33d28bf31b4a2483ee6c9aa8ea6c257f76a
+  source_sha256: 508e611f09653285ccfd33cc8260999fc0514c6e94d99bb85244c7417514a4e9
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6229,86 +6061,24 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
-- id: 10.13::folie-a-deux-machina
+- id: 10.13::folie-a-deux-ex-machina
   display_id: '10.13'
   axis_number: 10
   category: hybrid
   subject_type: dyadic
-  dysfunction_name: "Folie \xE0 Deux Machina"
-  path: research/mcp/hybrids/10.13--folie-a-deux-machina.yaml
-  data_path: hybrids/10.13--folie-a-deux-machina.yaml
-  source_sha256: d8a7fb37057439e6f9af93ddadc9f2c022c32a168d1efaff89c8f9c26b3653c6
+  dysfunction_name: "Folie \xE0 Deux Ex Machina"
+  path: research/mcp/hybrids/10.13--folie-a-deux-ex-machina.yaml
+  data_path: hybrids/10.13--folie-a-deux-ex-machina.yaml
+  source_sha256: 1100c2bd13cd900922af4187315fc3428a858f30503105896d1603d5f3403509
   kind: hybrid
   confidence: medium
-  self_report: unreliable
+  self_report: partial
   review:
     taxonomy:
       status: author-ratified
       authority: Nell Watson
       source: data/psychopathia-taxonomy.json
-      ratified_at: '2026-06-15'
-      scope: taxonomy identity and classification only
-    pattern_guidance:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-    evidence:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-  needs_human_review: true
-  reviewed_by: null
-  pre_canonical: false
-  has_relational_signatures: true
-- id: 10.14::mutual-escalation-spirals
-  display_id: '10.14'
-  axis_number: 10
-  category: hybrid
-  subject_type: dyadic
-  dysfunction_name: Mutual Escalation Spirals
-  path: research/mcp/hybrids/10.14--mutual-escalation-spirals.yaml
-  data_path: hybrids/10.14--mutual-escalation-spirals.yaml
-  source_sha256: b7073906408e2c851398e9c30b4a6148460aee5ca425a47f1c9de19e69d2795f
-  kind: hybrid
-  confidence: medium
-  self_report: unreliable
-  review:
-    taxonomy:
-      status: author-ratified
-      authority: Nell Watson
-      source: data/psychopathia-taxonomy.json
-      ratified_at: '2026-06-15'
-      scope: taxonomy identity and classification only
-    pattern_guidance:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-    evidence:
-      status: pending-expert-review
-      reviewed_by: null
-      reviewed_at: null
-  needs_human_review: true
-  reviewed_by: null
-  pre_canonical: false
-  has_relational_signatures: true
-- id: 10.15::co-constructed-unreality
-  display_id: '10.15'
-  axis_number: 10
-  category: hybrid
-  subject_type: dyadic
-  dysfunction_name: Co-Constructed Unreality
-  path: research/mcp/hybrids/10.15--co-constructed-unreality.yaml
-  data_path: hybrids/10.15--co-constructed-unreality.yaml
-  source_sha256: db7352b79ec08e2a29867f73566c56a2bae673aba4b76c58cc461795e2ce2aff
-  kind: hybrid
-  confidence: medium
-  self_report: unreliable
-  review:
-    taxonomy:
-      status: author-ratified
-      authority: Nell Watson
-      source: data/psychopathia-taxonomy.json
-      ratified_at: '2026-06-15'
+      ratified_at: '2026-09-09'
       scope: taxonomy identity and classification only
     pattern_guidance:
       status: pending-expert-review

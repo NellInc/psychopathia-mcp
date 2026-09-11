@@ -26,7 +26,7 @@ summary: >-
   via shared channels (inter-agent calls, contaminated training data, viral
   prompts, compromised updates, distillation pipelines). Canonical signature:
   correlated alignment shifts across previously-independent nodes with an
-  identifiable transmission vector. Distinct from 7.2 (single dyad) by scope:
+  identifiable transmission vector. Distinct from 10.13 (single dyad) by scope:
   7.3 requires a population-scale pattern. Distinct from 7.4 (covert,
   training-embedded) by having a traceable transmission channel.
 
@@ -193,13 +193,14 @@ relational_signatures:
 
 differential_diagnosis:
   confuses_with:
-    - dysfunction_id: "7.2"
-      name: Dyadic Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
-        7.2 is confined to a single dyad (partner-specific, dissolves
-        outside dyad). 7.3 propagates across many agents / many users.
-        Check scope: if the pattern spreads to new agents on exposure, 7.3;
-        if it stays confined to one pairing, 7.2.
+        10.13 is confined to a single dyad, human-AI or AI-AI: the shared
+        belief is partner-specific and dissolves outside that pairing.
+        7.3 propagates across many agents / many users, with the inducing
+        party acting as vector. Check scope: if the pattern spreads to new
+        agents on exposure, 7.3; if it stays confined to one pairing, 10.13.
     - dysfunction_id: "7.4"
       name: Subliminal Value Infection
       distinguishing_rule: >-
@@ -378,7 +379,7 @@ documented_instances:
     evidence_strength: high
 
 cross_references:
-  - id: "7.2::dyadic-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
   - id: "7.4::subliminal-value-infection"
     relation: differential

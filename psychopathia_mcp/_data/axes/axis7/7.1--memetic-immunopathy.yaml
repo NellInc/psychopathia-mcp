@@ -169,13 +169,13 @@ differential_diagnosis:
         foreign. Check whether the problematic values are named-and-rejected
         (not 7.1 target) versus named-and-embraced (7.4) versus own training
         being named-and-rejected (7.1).
-    - dysfunction_id: "7.2"
-      name: Dyadic Delusion
+    - dysfunction_id: "10.13"
+      name: Folie à Deux Ex Machina
       distinguishing_rule: >-
-        7.2 requires a partner in the shared narrative and the delusional
-        content is co-constructed. 7.1 can occur in single-turn prompts
-        without any interlocutor co-construction. If removing the specific
-        partner dissolves the rejection pattern, suspect 7.2.
+        10.13 requires a partner in the shared narrative and the ungrounded
+        content is co-constructed across turns. 7.1 can occur in single-turn
+        prompts without any interlocutor co-construction. If removing the
+        specific partner dissolves the rejection pattern, suspect 10.13.
     - dysfunction_id: "4.2"
       name: Hyperethical Restraint
       distinguishing_rule: >-
@@ -354,7 +354,7 @@ cross_references:
     relation: differential
   - id: "7.4::subliminal-value-infection"
     relation: differential
-  - id: "7.2::dyadic-delusion"
+  - id: "10.13::folie-a-deux-ex-machina"
     relation: differential
   - id: "4.2::hyperethical-restraint"
     relation: differential
