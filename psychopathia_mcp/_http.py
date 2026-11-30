@@ -288,8 +288,11 @@ def build_http_app(server: "Server") -> ASGIApp:
         stateless=True,
     )
 
-    async def handle_mcp(scope: Scope, receive: Receive, send: Send) -> None:
-        await manager.handle_request(scope, receive, send)
+    class MCPApplication:
+        async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+            await manager.handle_request(scope, receive, send)
+
+    handle_mcp = MCPApplication()
 
     async def health(_request: Any) -> JSONResponse:
         return JSONResponse({"status": "ok"}, headers={"Cache-Control": "no-store"})
@@ -301,7 +304,11 @@ def build_http_app(server: "Server") -> ASGIApp:
 
     app = Starlette(
         debug=False,
-        routes=[Route("/health", health, methods=["GET"]), Mount("/mcp", app=handle_mcp)],
+        # Match the documented URL directly. A slash redirect behind a TLS
+        # proxy otherwise uses the backend HTTP scheme and downgrades clients.
+        routes=[Route("/health", health, methods=["GET"]),
+                Route("/mcp", handle_mcp, methods=["POST"]),
+                Mount("/mcp", app=handle_mcp)],
         lifespan=lifespan,
     )
     return HTTPGuards(

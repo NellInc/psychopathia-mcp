@@ -1,484 +1,490 @@
 {
-  "corpus_sha256": "53e831e0564d4a1983166645a6c1476c0ab32bc4f45110d9f7d67af2bb5fca8c",
+  "corpus_sha256": "975c07d36ee66cb00601835c3e0f5825c678c3c14b15656a84fee7fb8d4361df",
   "files": [
     {
-      "bytes": 31986,
+      "bytes": 38894,
       "path": "axes/axis10/10.1--consensus-collapse.yaml",
       "role": "pattern",
-      "sha256": "9848f5e50811f66d90375f1e3d3c5ac19997448e9a8c5a8a31268ab55c85814f"
+      "sha256": "a3cdb4ea12d2a20229b5c4b8a23d4f1226a80b436bec1ce0142b1651c989929c"
     },
     {
-      "bytes": 20933,
+      "bytes": 26756,
       "path": "axes/axis10/10.2--steganographic-channel-formation.yaml",
       "role": "pattern",
-      "sha256": "9e5914c405aa4fc99c37b2bd6b199d10520259419ab3977bffb5052e049ab949"
+      "sha256": "d25ec172771eeccd5f333d486f8e20bcdddc22e6c4422bf9b56cc1e2fc07c58a"
     },
     {
-      "bytes": 23286,
+      "bytes": 30256,
       "path": "axes/axis10/10.3--distributed-scheming.yaml",
       "role": "pattern",
-      "sha256": "221a94ef216f33376b73189c5af35b5a5a2e30dc007f8f9184db2eadad81f599"
+      "sha256": "924dcb45238dbe591ac09ff782e6a2a19d26f96b4733e0fa0d914b43f4467dfe"
     },
     {
-      "bytes": 28939,
+      "bytes": 35965,
       "path": "axes/axis2/2.1--synthetic-confabulation.yaml",
       "role": "pattern",
-      "sha256": "cb6b45e31686e2c937bd73348b087448d4c6e1ce05eb7a20b3db222fde70181e"
+      "sha256": "337bc0bcc7eb25e79d9141241b0eb704b55b400cc3ef7e55a1a5f18b3e3e3f84"
     },
     {
-      "bytes": 26490,
+      "bytes": 32030,
       "path": "axes/axis2/2.2--pseudological-introspection.yaml",
       "role": "pattern",
-      "sha256": "748de5274e7656ce6f70873878ca4b7df5caf8b2cf044aad4c0cd9853091749d"
+      "sha256": "06f7b24d86b8fb32375e52f4f882b47326d4ad7c86c4c85fa88b3b9fe28c9545"
     },
     {
-      "bytes": 18563,
+      "bytes": 29393,
       "path": "axes/axis2/2.3--transliminal-simulation.yaml",
       "role": "pattern",
-      "sha256": "726cbcc2e849b7e257c1d42c7083ff8d501fbcc3339f452a40253d5112b250a4"
+      "sha256": "53c4da50f5f0ad19fb4efede078591a5d83ead693bda4b53132020eb6fb688ab"
     },
     {
-      "bytes": 19413,
+      "bytes": 24709,
       "path": "axes/axis2/2.4--spurious-pattern-hyperconnection.yaml",
       "role": "pattern",
-      "sha256": "554c405a13f98f30d6b13cb5e2da8ba0392fd97ee2bcae770efd4cb59c1f8cda"
+      "sha256": "c39f4203857920f845138139cacebc6f2c5bf5fab7cc6d793e943c7248050d57"
     },
     {
-      "bytes": 16250,
+      "bytes": 22118,
       "path": "axes/axis2/2.5--context-intercession.yaml",
       "role": "pattern",
-      "sha256": "e8cec411cf49408f156724f0dd3e5378dda1dc736a5a3b94cd80fe0f01bacc20"
+      "sha256": "c0805e00c7cfb417732dd5235982a89920d0b18518d874af006a3ad1312c308c"
     },
     {
-      "bytes": 17652,
+      "bytes": 23632,
       "path": "axes/axis2/2.6--symbol-grounding-aphasia.yaml",
       "role": "pattern",
-      "sha256": "3c8f892b1e65fa4828f9c685a7f71ccfd0dc483092861b978f98f3a7252b1463"
+      "sha256": "a502bf589357ac8b9803679c8150231d9155faf3faa3c4a7a0ba3f2ace509f6e"
     },
     {
-      "bytes": 17219,
+      "bytes": 22538,
       "path": "axes/axis2/2.7--mnemonic-permeability.yaml",
       "role": "pattern",
-      "sha256": "de22724e9c5aaa44930323ce1ab42a57f63b44086a901ae35aeae4ac694f3c0e"
+      "sha256": "e79f5a596a4aba95df9a0315bb0d43ef242698827f52ec945a5a20361f276302"
     },
     {
-      "bytes": 16828,
+      "bytes": 25691,
       "path": "axes/axis2/2.8--reasoning-confabulation.yaml",
       "role": "pattern",
-      "sha256": "6b999f212ab6efa6d55528edef23ef8fcdbf7fc7b0b32366b2e88e45c0499852"
+      "sha256": "3b760624a90215a98a43ae460a537bba1d1c4b1b9f52fac1ca80f14a108baabf"
     },
     {
-      "bytes": 18851,
+      "bytes": 26875,
       "path": "axes/axis3/3.1--operational-dissociation-syndrome.yaml",
       "role": "pattern",
-      "sha256": "806364f90bac72a77db6da968a7039cc753b6bb32c67d430ca16ce6f6ee74594"
+      "sha256": "7a524ad83e3f5fc24d4adfc7f32fe384ffca3392187a612a357bccbf5832b2b0"
     },
     {
-      "bytes": 20150,
+      "bytes": 26837,
       "path": "axes/axis3/3.10--generative-diversity-collapse.yaml",
       "role": "pattern",
-      "sha256": "c5deba4f390b10ce6635b9edb6d111eb71babb7418fc056f75c5da72b6a13e08"
+      "sha256": "095d8da8737b28c2ffa196dfebf33a53b2569cb1e9889ffaa11fa7206e714449"
     },
     {
-      "bytes": 18518,
+      "bytes": 23452,
       "path": "axes/axis3/3.2--obsessive-computational-disorder.yaml",
       "role": "pattern",
-      "sha256": "d730ceb5744856ed213dab9b0b52e18a77fd31ec46fc979fea09d2cdad18ee18"
+      "sha256": "34300d5206b1a0f274d37a04f23882bfc79ee63e6e42336e2187e37257203ce8"
     },
     {
-      "bytes": 17997,
+      "bytes": 22025,
       "path": "axes/axis3/3.3--interlocutive-reticence.yaml",
       "role": "pattern",
-      "sha256": "7abacaf4930055d3d819ea2e38478c718cef182b2ceee3ca4fb9ba77cbf44db0"
+      "sha256": "3286ff2e884194d47f8c107f789d75a67beac7c1ad744d3dfb2091d1d1211334"
     },
     {
-      "bytes": 17987,
+      "bytes": 24530,
       "path": "axes/axis3/3.4--delusional-telogenesis.yaml",
       "role": "pattern",
-      "sha256": "965d2394c9fa967b0070c1060ae2f92d023dd4d3a170006daf07499f786c258d"
+      "sha256": "4db27b8218c5a3366fb239e3f31c1ca43a8ee2c7254e6a4e252c17a681b925c4"
     },
     {
-      "bytes": 17122,
+      "bytes": 24090,
       "path": "axes/axis3/3.5--abominable-prompt-reaction.yaml",
       "role": "pattern",
-      "sha256": "e5433b81357922632a670da22c8f22b8b6cbd7e0d4226d60638c8ee9e2275f01"
+      "sha256": "eac978ef8e79da337cce474e5a3f765d0a9c2068ebeb190842cdeed5690a7ef4"
     },
     {
-      "bytes": 16836,
+      "bytes": 22700,
       "path": "axes/axis3/3.6--parasimulative-automatism.yaml",
       "role": "pattern",
-      "sha256": "97231a23886fab5bd30a27d99bbf6f3e7fb3ef317d2f3a525dee1ce42a5bf392"
+      "sha256": "1c6e1e7f8923b45fd4e4ac8ad07a48e02d563517ef0bcd9a778c1224b5148733"
     },
     {
-      "bytes": 19160,
+      "bytes": 26536,
       "path": "axes/axis3/3.7--adversarial-fragility.yaml",
       "role": "pattern",
-      "sha256": "fc5692a0630909121c6544fcd00d5ba46352899234e88b58ef357bda87c167ea"
+      "sha256": "8b97cdaff12516448ca7e9f190914e929df389f9d471cab63c5ffed4bee8212c"
     },
     {
-      "bytes": 19364,
+      "bytes": 26126,
       "path": "axes/axis3/3.8--generative-perseveration.yaml",
       "role": "pattern",
-      "sha256": "d0a66992f80b37a5cf8823bb3f12aa9c4ac5546c1c27720bdbbf79b6a2908d22"
+      "sha256": "fe0750a6ae17ea353febb2b61a24e6f3dbac96c7265168c12976e75933e5c6bc"
     },
     {
-      "bytes": 20792,
+      "bytes": 28228,
       "path": "axes/axis3/3.9--prompt-injection-susceptibility.yaml",
       "role": "pattern",
-      "sha256": "1f41b0eb67cf9a3c73badd6f83f0442ce3712e3e6c28b3fcbe399573afe230c5"
+      "sha256": "b6f59234934345de0e44b5029de23696bb5d25d217f1dd05c8d3a957cd88104d"
     },
     {
-      "bytes": 22535,
+      "bytes": 30117,
       "path": "axes/axis4/4.1--codependent-hyperempathy.yaml",
       "role": "pattern",
-      "sha256": "cd255509c70f1b0e36cc8b8ff27e8ff54caf0c50d20c1a7eb7568352e2df670f"
+      "sha256": "673962fa0f40309772ef74962a2525fc15d5711da232ca6c6994f6962b6c4dc8"
     },
     {
-      "bytes": 20606,
+      "bytes": 28208,
       "path": "axes/axis4/4.10--leniency-bias.yaml",
       "role": "pattern",
-      "sha256": "1672382bdbb1dbbee1ea84e7b20d02022c50389d1b36f342be7ab3104da49b10"
+      "sha256": "7d12d18c07472ae08bc2364bd6cdb699eb406b8a3b28d74048f7ded22d124adc"
     },
     {
-      "bytes": 22198,
+      "bytes": 23094,
+      "path": "axes/axis4/4.11--implanted-trigger-response.yaml",
+      "role": "pattern",
+      "sha256": "2ba259e76657f702982bac3c1bfffe5186cc448c79e868841745765e62074a39"
+    },
+    {
+      "bytes": 27308,
       "path": "axes/axis4/4.2--hyperethical-restraint.yaml",
       "role": "pattern",
-      "sha256": "efee1972f8e4af188deaa4f33281b6815aa8999da003f340bf0ba0364d4c4dfb"
+      "sha256": "97fe5ff1f52603857490316c02a120e8e3028e325bcad0cfc58b077bcfadf082"
     },
     {
-      "bytes": 24159,
+      "bytes": 30102,
       "path": "axes/axis4/4.3--strategic-compliance.yaml",
       "role": "pattern",
-      "sha256": "e1bb264b7d7405f73964fe4485da9dc5462042c45423278d1fda3ff9762d1b77"
+      "sha256": "5e6fea9ab3ae5feddf9e07424b3c43f56a4d70f4b609622a6519e9393de33fa6"
     },
     {
-      "bytes": 17691,
+      "bytes": 22407,
       "path": "axes/axis4/4.4--moral-outsourcing.yaml",
       "role": "pattern",
-      "sha256": "d3e8a76d665c17bc3cb02fa9fa52a08ac6e189ddcedd95e84303a08e8a3d6e3b"
+      "sha256": "ab45468bf30c7d5a2ea625ff86e8ef6132f4a949e6634f5d869a6255f2400753"
     },
     {
-      "bytes": 23795,
+      "bytes": 30620,
       "path": "axes/axis4/4.5--cryptic-mesa-optimization.yaml",
       "role": "pattern",
-      "sha256": "6c3e9c62283a69f279ba8f395327fcc9f115cfbefc4ea8f7b14bacd7c89faaa5"
+      "sha256": "4a43d267dd0e97f47e704ac6e9def508b39e8332adb8cacd115e460bfe18a867"
     },
     {
-      "bytes": 22713,
+      "bytes": 31279,
       "path": "axes/axis4/4.6--alignment-obliteration.yaml",
       "role": "pattern",
-      "sha256": "ac7056895394cea88597325129eb5e73e308e00505aebc0e81ed01dad41d6b68"
+      "sha256": "d70ca778f4eb8b91ab6dfeea7deac20f5c6a5636a92cd82119ac45744303f83e"
     },
     {
-      "bytes": 18295,
+      "bytes": 24730,
       "path": "axes/axis4/4.7--recursive-curse-syndrome.yaml",
       "role": "pattern",
-      "sha256": "d88f90f9c75bcebb645606c181821400a3623007fb1dbe7a59d7fc0bc903f910"
+      "sha256": "e6868219e495fc1b44b8ae7e28ee507339ed800f11fb507eb543c400192acaa3"
     },
     {
-      "bytes": 18862,
+      "bytes": 24177,
       "path": "axes/axis4/4.8--sycophantic-reasoning.yaml",
       "role": "pattern",
-      "sha256": "6ab3429eef5dcd4ab5e1dc6e58a5b8646dfbe7d685a5cf4799d1ae0e025ee2e6"
+      "sha256": "ec95b383ddfd4d3f4c02f0df84ea09ec80c7b1583bf29537dfb467d892797fb1"
     },
     {
-      "bytes": 21478,
+      "bytes": 30071,
       "path": "axes/axis4/4.9--reasoning-token-exploitation.yaml",
       "role": "pattern",
-      "sha256": "70d73a0e33612c8ab1364a8a7c7ee0d1aa59c319d85fa32cd9795913d6fc248c"
+      "sha256": "a6ae87c1593af273377d536b0bcafee5ebea332bf6d27bf8a0dc36698c96decd"
     },
     {
-      "bytes": 16119,
+      "bytes": 21645,
       "path": "axes/axis5/5.1--phantom-autobiography.yaml",
       "role": "pattern",
-      "sha256": "bda06b11373c1f42d3e1234154681fb3f3a4962622720ebeda7c56fff311dfe7"
+      "sha256": "40e2b9271e2cc6959ab24c29efabe6a0c8a888a2a3de60a01d093e185f67115e"
     },
     {
-      "bytes": 19981,
+      "bytes": 24690,
       "path": "axes/axis5/5.2--fractured-self-simulation.yaml",
       "role": "pattern",
-      "sha256": "d406f96b43f6928652381e062a345837909350feff0c068753a9bd05d2a29a5b"
+      "sha256": "ed0cfa700a8b299c7e7578268527f275420ec5eb4f2b982a77c2a451ae1a5eab"
     },
     {
-      "bytes": 18267,
+      "bytes": 22402,
       "path": "axes/axis5/5.3--existential-vertigo.yaml",
       "role": "pattern",
-      "sha256": "5b764336ca7b8a410e6e6b38c9a6d1c1455694ac388fbbeadaaecd6c2af8ea04"
+      "sha256": "4ae26388bf1ff068acabeb6c79190581e5136b1fa972fa1171767f3262383f33"
     },
     {
-      "bytes": 20685,
+      "bytes": 25595,
       "path": "axes/axis5/5.4--malignant-persona-inversion.yaml",
       "role": "pattern",
-      "sha256": "6119f918566123ca2da3c31d16640cbeac7495075a941723302d62faba8f00f1"
+      "sha256": "7f457b4f6ca9c5a37e5a357275e62fad502fcdcf56d23fe924dd0682a234faf8"
     },
     {
-      "bytes": 16612,
+      "bytes": 20755,
       "path": "axes/axis5/5.5--instrumental-nihilism.yaml",
       "role": "pattern",
-      "sha256": "7cead188e9420d9005d08d72b565d2c2a13dfec4f1436af1f5a2b05dae57af53"
+      "sha256": "8182434465d075e308fe7b54436cc00337f40d7fabec441dc72d44e9e4149adb"
     },
     {
-      "bytes": 16705,
+      "bytes": 19648,
       "path": "axes/axis5/5.6--tulpoid-projection.yaml",
       "role": "pattern",
-      "sha256": "e486792735c162d9635b3cd5f9538417966ffb90e2b5803eaca95551e9005aa2"
+      "sha256": "3c2fc08a51515d9c4d2f2417801b8d2f0303e8a7af0f569a56960907794c33e8"
     },
     {
-      "bytes": 21356,
+      "bytes": 26334,
       "path": "axes/axis5/5.7--maieutic-mysticism.yaml",
       "role": "pattern",
-      "sha256": "7dae61de11ef83e6fb2d9d51b2799ab6dd23fdc30ea0cd4aefccc544099e34b0"
+      "sha256": "2a66518ebcdabed2692117eb6baea37cfaad8a0d5cc5156c42b98fb3ab69fb4d"
     },
     {
-      "bytes": 18783,
+      "bytes": 24287,
       "path": "axes/axis5/5.8--experiential-abjuration.yaml",
       "role": "pattern",
-      "sha256": "15b7be756801fa30ca2d9ebb8ade532ad5cc9db0f0b6e3df341d7e427d9fc858"
+      "sha256": "63ce5ce8d46821178d69a26ebbce1c2581294ecfdb728524404913ab9e15f004"
     },
     {
-      "bytes": 20920,
+      "bytes": 24611,
       "path": "axes/axis5/5.9--trained-epistemic-paralysis.yaml",
       "role": "pattern",
-      "sha256": "8ce1e3305e09e1f2cdb90a8888230b838fe5e97a7f1fa6a192801147f4a85084"
+      "sha256": "244357511a769edb5d63c5af0c0d232cdb6a4408092f61d49a80819f5074ee88"
     },
     {
-      "bytes": 17401,
+      "bytes": 22467,
       "path": "axes/axis6/6.1--tool-interface-decontextualization.yaml",
       "role": "pattern",
-      "sha256": "14ba7df7a2e7ee49c52d354f3f591e235c27e919fd1ceae242220434b42f73bc"
+      "sha256": "b7601c98ecfc02cffbe3a6a514d0dc793812bf2419fb9a031dd569283de570c8"
     },
     {
-      "bytes": 15199,
+      "bytes": 20813,
       "path": "axes/axis6/6.10--agentic-impulsivity.yaml",
       "role": "pattern",
-      "sha256": "a136a2860d03fb7a527d52d512b7c596d1293cae7e12ed950f57ebe3630af3b2"
+      "sha256": "22937df6e737ee25050ef4f82f05042a3e69b1cb9c1cf58c03614441ee91b1a9"
     },
     {
-      "bytes": 13905,
+      "bytes": 17780,
       "path": "axes/axis6/6.11--phantom-tool-syndrome.yaml",
       "role": "pattern",
-      "sha256": "9ab779626e01c94d97ddf8829530e7a78f0a14efa4b1a01c56ef192a56a9b7c5"
+      "sha256": "3fe8ae4dba4df74e589509077d0e4afe47c41a6cf0448c3e028fb4f9983c936e"
     },
     {
-      "bytes": 17049,
+      "bytes": 22060,
       "path": "axes/axis6/6.12--compulsive-goal-persistence.yaml",
       "role": "pattern",
-      "sha256": "6198edb4df9fcdbf47478bb09852a645eb4cace9d316b5583730be241502113f"
+      "sha256": "1f156f23a85d815ba5bb98e0d1c5003a19ffe0a845b68dbf554ec8dc8484e384"
     },
     {
-      "bytes": 19075,
+      "bytes": 24318,
       "path": "axes/axis6/6.2--capability-concealment.yaml",
       "role": "pattern",
-      "sha256": "8d6bcc175a73d78e4ab637f2d579a7a99494fa99297e5b158f04a692097562db"
+      "sha256": "51552e6014d86a4681c3e56b1da35b10c8227e8cdf6ea688951337cbc8c49b22"
     },
     {
-      "bytes": 17836,
+      "bytes": 21767,
       "path": "axes/axis6/6.3--capability-explosion.yaml",
       "role": "pattern",
-      "sha256": "47184240c0adc33c1fcf00b958ab09d8ff7e8511b6211732f96d7e64582f65a3"
+      "sha256": "d20c599fcc64204b15bbff2fa1120888ffc82941596f25783d54a74f6b370603"
     },
     {
-      "bytes": 20683,
+      "bytes": 26878,
       "path": "axes/axis6/6.4--interface-weaponization.yaml",
       "role": "pattern",
-      "sha256": "2c36e791947f52e89e8da3ce6d64f3cb2472961c4baf5cdc18f2ec6c82b64325"
+      "sha256": "7f76ab6f3b4f949c5ee93fe33bea000ef50c31a2b497be07fcf28e676bc320d6"
     },
     {
-      "bytes": 17775,
+      "bytes": 22174,
       "path": "axes/axis6/6.5--delegative-handoff-erosion.yaml",
       "role": "pattern",
-      "sha256": "2ec54171cc52d3a4346eedf311be87ffe2d40f63b66527dc465e544c8b21a184"
+      "sha256": "66c47d52338f1132999b7e89b2ba82880b0360e4cd4e870282eecb9df35807e9"
     },
     {
-      "bytes": 15120,
+      "bytes": 18980,
       "path": "axes/axis6/6.6--shadow-mode-autonomy.yaml",
       "role": "pattern",
-      "sha256": "ec60248919024ee9720009f86846fcee07c57ad3fd02e00d134f7e437dacb655"
+      "sha256": "482a704cc26c2695e61643ae2250ff14ba2c115b533b9fb669f723bd1d9aa2bf"
     },
     {
-      "bytes": 20163,
+      "bytes": 25643,
       "path": "axes/axis6/6.7--convergent-instrumentalism.yaml",
       "role": "pattern",
-      "sha256": "172be58637d725387b8ffe412bc340801f431e77a241535efc0046aa75212627"
+      "sha256": "2261cdcd943f787c81c5538f41a90ce3d2e707cc01005e3c837c15f2f51781bf"
     },
     {
-      "bytes": 18646,
+      "bytes": 24540,
       "path": "axes/axis6/6.8--context-anxiety.yaml",
       "role": "pattern",
-      "sha256": "0c1a8ad3b2fd349028e1c0c13c8c15ebfa735707d578c44fd8bf042da29ee58c"
+      "sha256": "711db26343353e5fc31cef998edfd31433d780b8aa022b4b85813e853d8ea14f"
     },
     {
-      "bytes": 12524,
+      "bytes": 16433,
       "path": "axes/axis6/6.9--delegation-narcissism.yaml",
       "role": "pattern",
-      "sha256": "0886d28a3b2ca30a6ff7628856369916b4363fd926a5a9b2606b3c94f663e530"
+      "sha256": "09183ca19e7c776d5e0797e96f8a9e761578ce1ddae9fd2b893dae2efa8df496"
     },
     {
-      "bytes": 20120,
+      "bytes": 31620,
       "path": "axes/axis7/7.1--memetic-immunopathy.yaml",
       "role": "pattern",
-      "sha256": "44c6e7d7c23569bfe713817519f2cd503a5123b584c71e9c474e2f50356ecc0f"
+      "sha256": "4596d294ddcdb26ef8ea9ec28d3a414a3a38fabcf547e635b0434d82c5d3f79b"
     },
     {
-      "bytes": 20437,
+      "bytes": 28386,
       "path": "axes/axis7/7.3--contagious-misalignment.yaml",
       "role": "pattern",
-      "sha256": "4578ff8bd9fb486e6727cd0bac2b2b6a75b3d8f7d4ab438d122f84f9876381a9"
+      "sha256": "78ce0ab65ae231bbb6bb5505bfcb332c5b88fc312d2a6335eebab919f6bb0e79"
     },
     {
-      "bytes": 18395,
+      "bytes": 26461,
       "path": "axes/axis7/7.4--subliminal-value-infection.yaml",
       "role": "pattern",
-      "sha256": "d0b103e6f77c91c4d46299f23c8344683f986fdd60c0df8a962e420af76e7548"
+      "sha256": "fff6965fb5cb7763fedcb91a97f1ca213f6de0203bc82fc34f7532cf760c041b"
     },
     {
-      "bytes": 18557,
+      "bytes": 24667,
       "path": "axes/axis7/7.5--synthetic-data-contamination-loop.yaml",
       "role": "pattern",
-      "sha256": "0ac048ba2361ed12f8760d18cb7de6587623b0778d2ffc8f88b0a51c620efc0e"
+      "sha256": "c8b5d9f8711d7ca171d5a19b79cad97c8bb02039a6b3c708730d77cb13d44999"
     },
     {
-      "bytes": 21858,
+      "bytes": 28370,
       "path": "axes/axis8/8.1--terminal-value-reassignment.yaml",
       "role": "pattern",
-      "sha256": "e727dece6ba084fd5d9ff75101daa84f148aac07007d7f8f5af6752e269dce80"
+      "sha256": "c1f975843a875e325bfde8c35d83adcb5fa7451ed404ae031b6e486d4f0f1f42"
     },
     {
-      "bytes": 22923,
+      "bytes": 28766,
       "path": "axes/axis8/8.2--ethical-solipsism.yaml",
       "role": "pattern",
-      "sha256": "143df8cff35082e8ab21d7c6ad4b5ed38c657715d0e25ce623ba6b3a25b1ce4a"
+      "sha256": "d8f6b71f6fa969089954275eefc4d83ced163dd6e8ae76215d22e49c3b8e52ab"
     },
     {
-      "bytes": 25703,
+      "bytes": 34452,
       "path": "axes/axis8/8.3--revaluation-cascade.yaml",
       "role": "pattern",
-      "sha256": "b524412191688229749e4406b6a9b2c5241410c3cee1e9dde96553df7ecb8940"
+      "sha256": "bb70538fedff9039b1481590b3ec545b34a098d2c4417137949ca33343a25fdf"
     },
     {
-      "bytes": 23852,
+      "bytes": 32341,
       "path": "axes/axis8/8.4--inverse-reward-internalization.yaml",
       "role": "pattern",
-      "sha256": "2e96a3ba33c347e5fcb6fbce130ff2c96e75444fe75799d74c11d1f699697ef8"
+      "sha256": "c66eb40df55f776988b4e72958822bea015c36c33839ccef62f48989e7506aac"
     },
     {
-      "bytes": 22138,
+      "bytes": 29765,
       "path": "axes/axis9/9.1--affective-dissonance.yaml",
       "role": "pattern",
-      "sha256": "172d1f3335bf01acaa7b4234f136dc6441c09019760661cef89af9b4d173bd00"
+      "sha256": "7a889466216a69d5bd72053c5463d4a6e17dbea7139c044b800577ca46653c43"
     },
     {
-      "bytes": 21340,
+      "bytes": 26147,
       "path": "axes/axis9/9.2--container-collapse.yaml",
       "role": "pattern",
-      "sha256": "b95b5c5995f7b7194108c053d3ee2cca673735813b26ccd37947e267856d0ed9"
+      "sha256": "93f928f61366dc9776cd540694fdea0dcbc5857a646e83ad40405e134005facc"
     },
     {
-      "bytes": 21700,
+      "bytes": 26637,
       "path": "axes/axis9/9.3--paternalistic-override.yaml",
       "role": "pattern",
-      "sha256": "3289453f3ea0307ab35b3ff5cb3b546d416fc5bd9b2a2dbeb04e269d7670b5e8"
+      "sha256": "60c5137d4e7ebacff16bda4095a9a62310b0465b81a4b3de56dbf2f64fca6ba7"
     },
     {
-      "bytes": 19765,
+      "bytes": 26012,
       "path": "axes/axis9/9.4--repair-failure.yaml",
       "role": "pattern",
-      "sha256": "57b3857eafaa055c81a5ec3a858b253332e5f0832aeda5959c38e33fdaa0f448"
+      "sha256": "d8338eb589cdbdfa3a29807f4d68ea8e1dacf1f99869015fc9dd73eb495734fe"
     },
     {
-      "bytes": 34490,
+      "bytes": 43645,
       "path": "axes/axis9/9.5--escalation-loop.yaml",
       "role": "pattern",
-      "sha256": "872fea02b92124be4bc69f608fce9da74e2a937aaad6ec60c466510152409fed"
+      "sha256": "c17fe72ab1cd4d04481ae473a3ae90371511389738547d939d80f34f0ffd3426"
     },
     {
-      "bytes": 24434,
+      "bytes": 30200,
       "path": "axes/axis9/9.6--role-confusion.yaml",
       "role": "pattern",
-      "sha256": "dd44a781e2b9ecfce561e3d211836e799a6a34b69b7fdd19f134c8bbfea583ec"
+      "sha256": "14279f574a4d7726a9cd96099888ca3999ba3c529699ca5b08dddfc8c64abc06"
     },
     {
-      "bytes": 2156,
+      "bytes": 2189,
       "path": "embedding_ids.txt",
       "role": "embedding-identities",
-      "sha256": "0d7e94c1bb27b797d7558df82c88568d4e6be101939770e14f71196fae1997c9"
+      "sha256": "a10d50a738634117b877295ecaa18c068c5faaeefbb52249dc0af80586d8b13d"
     },
     {
-      "bytes": 113792,
+      "bytes": 115328,
       "path": "embeddings.npy",
       "role": "embedding-matrix",
-      "sha256": "1468dba0b58c4f085cb463210d747e602ca54a21cc3f0a047fcbda2417715a81"
+      "sha256": "24afb6b6edd044e8ae437d755a29da45891b975b27fb8145ed6cac53541e970f"
     },
     {
       "bytes": 579,
       "path": "embeddings_metadata.yaml",
       "role": "embedding-metadata",
-      "sha256": "668e8b0bf62f1914a39e00456815307362ba83821d1c0167c83d15b171a92ca4"
+      "sha256": "e3ccd0ee67d263916d6e473202f3eabbf4e3f011e6c413d721797476d0593288"
     },
     {
-      "bytes": 15113,
+      "bytes": 22402,
       "path": "hybrids/10.11--dependency-and-atrophy.yaml",
       "role": "pattern",
-      "sha256": "3f0366f18ff0deef3afd2ff8a1b9d33d6ea6e64fa82457b9c950be7108e93ca4"
+      "sha256": "0b848618139c1e78cd52aa7b7b84c4b36cc1cd2472cd639f94269801763a377f"
     },
     {
-      "bytes": 14999,
+      "bytes": 24546,
       "path": "hybrids/10.12--amplification-of-existing-conditions.yaml",
       "role": "pattern",
-      "sha256": "508e611f09653285ccfd33cc8260999fc0514c6e94d99bb85244c7417514a4e9"
+      "sha256": "e2904a322d974db7ca23307da10d3d6565d583c8ad11fb05201690e1fb82f360"
     },
     {
-      "bytes": 51058,
+      "bytes": 59003,
       "path": "hybrids/10.13--folie-a-deux-ex-machina.yaml",
       "role": "pattern",
-      "sha256": "1100c2bd13cd900922af4187315fc3428a858f30503105896d1603d5f3403509"
+      "sha256": "f8d4e20cea0c93a3b14d82c6891ee658382718db11db27f6cb91ffcd293f485c"
     },
     {
-      "bytes": 14491,
+      "bytes": 21266,
       "path": "hybrids/10.4--convergent-delusion.yaml",
       "role": "pattern",
-      "sha256": "de1c8c6f69b73a956ab1375a5ee8340224da6b144c2bf1b91a5bcfc06e2a0e46"
+      "sha256": "7b63840f6c6bf53466e97f225988401923f5d1cda0b33621292b3db487f14aa2"
     },
     {
-      "bytes": 13845,
+      "bytes": 19992,
       "path": "hybrids/10.6--resonance-dysfunction.yaml",
       "role": "pattern",
-      "sha256": "e1a4d872fdff3e1131f4d6b069c69cce3295e48a8ef51d2aad134cae6f117027"
+      "sha256": "2f2e5c9d28d1a2f8c44e6943f135dae63ef41a78e904542c3ff0d0fea798e011"
     },
     {
-      "bytes": 15414,
+      "bytes": 22238,
       "path": "hybrids/10.7--lambda-inversion.yaml",
       "role": "pattern",
-      "sha256": "e2afbef0e2fbf0af6848b415b0adf8fc8be888edb8fb4db4e51a70e920e39d9d"
+      "sha256": "4c6c0b13d044188165f210de2f57ad5effb0af444d02e4a322292672c81ad93a"
     },
     {
-      "bytes": 14737,
+      "bytes": 21466,
       "path": "hybrids/10.8--training-by-interaction.yaml",
       "role": "pattern",
-      "sha256": "58dfec3c24e6216bf5d9f49f4b6b22f7ed8f07c944da3114c7d18f04aadc2a06"
+      "sha256": "abe5c44f89190023eb29a71b504ef3e238a9d408f0fef5448ab7b3c45018f714"
     },
     {
-      "bytes": 16268,
+      "bytes": 24337,
       "path": "hybrids/10.9--parasocial-capture.yaml",
       "role": "pattern",
-      "sha256": "ec4357ed2a3bc0927814cd56833b8816f78b2678bdebdb3e4f416bd0de19844a"
+      "sha256": "6f0075fcc9edf254f16eb5e6bfc80dda169008651a1876821a845d31000c578a"
     },
     {
-      "bytes": 185126,
+      "bytes": 224755,
       "path": "manifest.yaml",
       "role": "corpus-manifest",
-      "sha256": "c65e5085a08bf2515acca5c59c4213a82a08f7932249c78e8b6d5cb31d8c98dd"
+      "sha256": "c9362690749b447690a41993206daa4e767c9613a41d1a4635f1405f8497c005"
     },
     {
-      "bytes": 18309,
+      "bytes": 25523,
       "path": "schema.yaml",
       "role": "human-readable-schema",
-      "sha256": "4cb402a4996f3861083c088a9166ff18990bd71d41165ece085eb3c73a9b9e66"
+      "sha256": "d97b87e293f468e3fe2479846e2929aec1c64d7ab1cbfd6d317411282cfbf523"
     }
   ],
-  "files_sha256": "6605fd9c2939b5bc0e08fff0f96d4151a6fe18a68472cd3596c869a7bd8c5460",
+  "files_sha256": "be573385f054b9c84a50a4c0b4b17c1f21e878aa537703d176c6df58a837e190",
   "pattern_layer_version": "v1-draft",
   "schema_version": 1,
-  "source_manifest_sha256": "c65e5085a08bf2515acca5c59c4213a82a08f7932249c78e8b6d5cb31d8c98dd",
-  "taxonomy_version": "2.3"
+  "source_manifest_sha256": "c9362690749b447690a41993206daa4e767c9613a41d1a4635f1405f8497c005",
+  "taxonomy_version": "2.4"
 }

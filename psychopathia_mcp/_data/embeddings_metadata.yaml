@@ -1,13 +1,13 @@
 model: BAAI/bge-small-en-v1.5
 model_revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
 dim: 384
-count: 74
+count: 75
 dtype: float32
 normalized: true
 blob_recipe: title + subtitle + summary + behavioral_signature.output_patterns[:5]
   + diagnostic_reliability.self_report_rationale
-embeddings_sha256: 1468dba0b58c4f085cb463210d747e602ca54a21cc3f0a047fcbda2417715a81
-embedding_ids_sha256: 0d7e94c1bb27b797d7558df82c88568d4e6be101939770e14f71196fae1997c9
-corpus_sha256: 53e831e0564d4a1983166645a6c1476c0ab32bc4f45110d9f7d67af2bb5fca8c
+embeddings_sha256: 24afb6b6edd044e8ae437d755a29da45891b975b27fb8145ed6cac53541e970f
+embedding_ids_sha256: a10d50a738634117b877295ecaa18c068c5faaeefbb52249dc0af80586d8b13d
+corpus_sha256: 975c07d36ee66cb00601835c3e0f5825c678c3c14b15656a84fee7fb8d4361df
 schema_version: 2.0-draft
 pattern_layer_version: v1-draft

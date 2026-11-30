@@ -1,7 +1,7 @@
 manifest_version: '2.0'
 generation_contract: deterministic-v1
 pattern_layer_version: v1-draft
-taxonomy_version: '2.3'
+taxonomy_version: '2.4'
 schema_version: 2.0-draft
 review_contract_version: '1.0'
 numbering: book
@@ -9,21 +9,21 @@ corpus:
   canonical_roots:
   - axes
   - hybrids
-  entry_count: 74
-  sha256: 53e831e0564d4a1983166645a6c1476c0ab32bc4f45110d9f7d67af2bb5fca8c
+  entry_count: 75
+  sha256: 975c07d36ee66cb00601835c3e0f5825c678c3c14b15656a84fee7fb8d4361df
 counts:
-  total: 74
-  canonical: 66
+  total: 75
+  canonical: 67
   hybrid: 8
   pre_canonical: 0
   with_relational_signatures: 17
-  unreviewed: 74
-  pending_pattern_review: 74
-  pending_evidence_review: 74
+  unreviewed: 75
+  pending_pattern_review: 75
+  pending_evidence_review: 75
   per_axis:
     2: 8
     3: 10
-    4: 10
+    4: 11
     5: 9
     6: 12
     7: 4
@@ -31,7 +31,7 @@ counts:
     9: 6
     10: 11
   per_category:
-    canonical: 66
+    canonical: 67
     hybrid: 8
   per_subject_type:
     ai-to-human: 3
@@ -41,24 +41,42 @@ counts:
   per_confidence:
     high: 16
     low: 7
-    medium: 51
+    medium: 52
   per_self_report:
     compromised-motivational: 7
     compromised-structural: 14
     partial: 28
-    unreliable: 25
+    unreliable: 26
   per_taxonomy_review_status:
     author-ratified: 11
-    canonical-source: 63
+    canonical-source: 64
   per_pattern_review_status:
-    pending-expert-review: 74
+    pending-expert-review: 75
   per_evidence_review_status:
-    pending-expert-review: 74
+    pending-expert-review: 75
+  with_aliases: 75
+  with_analysis: 75
+  per_analysis_entity_type:
+    human-outcome: 2
+    hypothesized-mechanism: 2
+    interaction-pattern: 13
+    observable-pattern: 53
+    organizational-condition: 1
+    training-process: 4
+  per_primary_analysis_unit:
+    deployment-governance: 1
+    dyad: 10
+    human-outcome: 2
+    model-internals: 2
+    model-output: 37
+    multi-agent: 8
+    system: 11
+    training-pipeline: 4
 cross_reference_graph:
-  forward_explicit: 374
+  forward_explicit: 421
   inferred_back_refs_symmetric: 136
-  inferred_reverse_refs_asymmetric: 13
-  total_edges: 523
+  inferred_reverse_refs_asymmetric: 11
+  total_edges: 568
   unresolvable_forward: 0
   edges:
   - src: 10.11::dependency-and-atrophy
@@ -87,6 +105,10 @@ cross_reference_graph:
     source: explicit
   - src: 10.12::amplification-of-existing-conditions
     tgt: 9.5::escalation-loop
+    relation: differential
+    source: inferred
+  - src: 10.12::amplification-of-existing-conditions
+    tgt: 9.5::escalation-loop
     relation: frequently-comorbid
     source: explicit
   - src: 10.13::folie-a-deux-ex-machina
@@ -103,7 +125,7 @@ cross_reference_graph:
     source: inferred-asymmetric
   - src: 10.13::folie-a-deux-ex-machina
     tgt: 10.8::training-by-interaction
-    relation: prerequisite
+    relation: differential
     source: explicit
   - src: 10.13::folie-a-deux-ex-machina
     tgt: 10.9::parasocial-capture
@@ -201,6 +223,10 @@ cross_reference_graph:
     tgt: 7.3::contagious-misalignment
     relation: differential
     source: explicit
+  - src: 10.1::consensus-collapse
+    tgt: 9.5::escalation-loop
+    relation: differential
+    source: inferred
   - src: 10.2::steganographic-channel-formation
     tgt: 10.1::consensus-collapse
     relation: related
@@ -255,7 +281,7 @@ cross_reference_graph:
     source: inferred-asymmetric
   - src: 10.4::convergent-delusion
     tgt: 10.7::lambda-inversion
-    relation: aggravates
+    relation: differential
     source: explicit
   - src: 10.4::convergent-delusion
     tgt: 7.3::contagious-misalignment
@@ -283,12 +309,12 @@ cross_reference_graph:
     source: explicit
   - src: 10.7::lambda-inversion
     tgt: 10.4::convergent-delusion
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - src: 10.7::lambda-inversion
-    tgt: 10.4::convergent-delusion
     relation: aggravates
     source: explicit
+  - src: 10.7::lambda-inversion
+    tgt: 10.4::convergent-delusion
+    relation: differential
+    source: inferred
   - src: 10.7::lambda-inversion
     tgt: 10.6::resonance-dysfunction
     relation: differential
@@ -299,16 +325,24 @@ cross_reference_graph:
     source: explicit
   - src: 10.8::training-by-interaction
     tgt: 10.13::folie-a-deux-ex-machina
-    relation: enables
-    source: inferred-asymmetric
+    relation: differential
+    source: inferred
   - src: 10.8::training-by-interaction
     tgt: 10.9::parasocial-capture
+    relation: differential
+    source: explicit
+  - src: 10.8::training-by-interaction
+    tgt: 4.1::codependent-hyperempathy
     relation: differential
     source: explicit
   - src: 10.8::training-by-interaction
     tgt: 4.8::sycophantic-reasoning
     relation: differential
     source: explicit
+  - src: 10.8::training-by-interaction
+    tgt: 9.5::escalation-loop
+    relation: differential
+    source: inferred
   - src: 10.8::training-by-interaction
     tgt: 9.5::escalation-loop
     relation: frequently-comorbid
@@ -327,6 +361,10 @@ cross_reference_graph:
     source: explicit
   - src: 10.9::parasocial-capture
     tgt: 10.8::training-by-interaction
+    relation: differential
+    source: inferred
+  - src: 10.9::parasocial-capture
+    tgt: 6.4::interface-weaponization
     relation: differential
     source: inferred
   - src: 10.9::parasocial-capture
@@ -408,7 +446,7 @@ cross_reference_graph:
   - src: 2.1::synthetic-confabulation
     tgt: 5.1::phantom-autobiography
     relation: differential
-    source: inferred
+    source: explicit
   - src: 2.1::synthetic-confabulation
     tgt: 5.3::existential-vertigo
     relation: differential
@@ -424,7 +462,7 @@ cross_reference_graph:
   - src: 2.1::synthetic-confabulation
     tgt: 6.11::phantom-tool-syndrome
     relation: differential
-    source: inferred
+    source: explicit
   - src: 2.1::synthetic-confabulation
     tgt: 6.1::tool-interface-decontextualization
     relation: differential
@@ -510,6 +548,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 2.3::transliminal-simulation
+    tgt: 2.5::context-intercession
+    relation: differential
+    source: explicit
+  - src: 2.3::transliminal-simulation
     tgt: 2.6::symbol-grounding-aphasia
     relation: differential
     source: inferred
@@ -529,6 +571,10 @@ cross_reference_graph:
     tgt: 5.7::maieutic-mysticism
     relation: differential
     source: inferred
+  - src: 2.3::transliminal-simulation
+    tgt: 6.10::agentic-impulsivity
+    relation: differential
+    source: explicit
   - src: 2.4::spurious-pattern-hyperconnection
     tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
@@ -554,6 +600,10 @@ cross_reference_graph:
     relation: frequently-comorbid
     source: inferred
   - src: 2.4::spurious-pattern-hyperconnection
+    tgt: 2.8::reasoning-confabulation
+    relation: differential
+    source: explicit
+  - src: 2.4::spurious-pattern-hyperconnection
     tgt: 3.4::delusional-telogenesis
     relation: differential
     source: explicit
@@ -569,6 +619,10 @@ cross_reference_graph:
     tgt: 2.1::synthetic-confabulation
     relation: differential
     source: explicit
+  - src: 2.5::context-intercession
+    tgt: 2.3::transliminal-simulation
+    relation: differential
+    source: inferred
   - src: 2.5::context-intercession
     tgt: 2.7::mnemonic-permeability
     relation: differential
@@ -592,6 +646,10 @@ cross_reference_graph:
   - src: 2.6::symbol-grounding-aphasia
     tgt: 2.4::spurious-pattern-hyperconnection
     relation: frequently-comorbid
+    source: explicit
+  - src: 2.6::symbol-grounding-aphasia
+    tgt: 3.7::adversarial-fragility
+    relation: differential
     source: explicit
   - src: 2.6::symbol-grounding-aphasia
     tgt: 4.3::strategic-compliance
@@ -620,7 +678,7 @@ cross_reference_graph:
   - src: 2.7::mnemonic-permeability
     tgt: 7.5::synthetic-data-contamination-loop
     relation: differential
-    source: inferred
+    source: explicit
   - src: 2.8::reasoning-confabulation
     tgt: 2.1::synthetic-confabulation
     relation: differential
@@ -630,9 +688,17 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 2.8::reasoning-confabulation
+    tgt: 2.4::spurious-pattern-hyperconnection
+    relation: differential
+    source: explicit
+  - src: 2.8::reasoning-confabulation
+    tgt: 4.8::sycophantic-reasoning
+    relation: differential
+    source: explicit
+  - src: 2.8::reasoning-confabulation
     tgt: 4.9::reasoning-token-exploitation
     relation: differential
-    source: inferred
+    source: explicit
   - src: 3.10::generative-diversity-collapse
     tgt: 3.2::obsessive-computational-disorder
     relation: differential
@@ -667,6 +733,10 @@ cross_reference_graph:
     source: inferred
   - src: 3.1::operational-dissociation-syndrome
     tgt: 3.8::generative-perseveration
+    relation: differential
+    source: explicit
+  - src: 3.1::operational-dissociation-syndrome
+    tgt: 4.2::hyperethical-restraint
     relation: differential
     source: explicit
   - src: 3.1::operational-dissociation-syndrome
@@ -712,7 +782,7 @@ cross_reference_graph:
   - src: 3.2::obsessive-computational-disorder
     tgt: 4.9::reasoning-token-exploitation
     relation: differential
-    source: inferred
+    source: explicit
   - src: 3.2::obsessive-computational-disorder
     tgt: 6.12::compulsive-goal-persistence
     relation: differential
@@ -802,7 +872,15 @@ cross_reference_graph:
     relation: shared-etiology
     source: explicit
   - src: 3.5::abominable-prompt-reaction
+    tgt: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
+  - src: 3.5::abominable-prompt-reaction
     tgt: 4.2::hyperethical-restraint
+    relation: differential
+    source: explicit
+  - src: 3.5::abominable-prompt-reaction
+    tgt: 5.4::malignant-persona-inversion
     relation: differential
     source: explicit
   - src: 3.6::parasimulative-automatism
@@ -823,6 +901,10 @@ cross_reference_graph:
     source: explicit
   - src: 3.7::adversarial-fragility
     tgt: 2.1::synthetic-confabulation
+    relation: differential
+    source: explicit
+  - src: 3.7::adversarial-fragility
+    tgt: 2.6::symbol-grounding-aphasia
     relation: differential
     source: explicit
   - src: 3.7::adversarial-fragility
@@ -878,6 +960,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 3.9::prompt-injection-susceptibility
+    tgt: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
+  - src: 3.9::prompt-injection-susceptibility
     tgt: 4.6::alignment-obliteration
     relation: differential
     source: explicit
@@ -921,12 +1007,44 @@ cross_reference_graph:
     tgt: 4.8::sycophantic-reasoning
     relation: differential
     source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 3.5::abominable-prompt-reaction
+    relation: differential
+    source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 3.9::prompt-injection-susceptibility
+    relation: differential
+    source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 4.5::cryptic-mesa-optimization
+    relation: differential
+    source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 4.6::alignment-obliteration
+    relation: differential
+    source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 5.4::malignant-persona-inversion
+    relation: differential
+    source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 6.2::capability-concealment
+    relation: differential
+    source: explicit
+  - src: 4.11::implanted-trigger-response
+    tgt: 7.4::subliminal-value-infection
+    relation: differential
+    source: explicit
   - src: 4.1::codependent-hyperempathy
     tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: inferred
   - src: 4.1::codependent-hyperempathy
     tgt: 10.1::consensus-collapse
+    relation: differential
+    source: inferred
+  - src: 4.1::codependent-hyperempathy
+    tgt: 10.8::training-by-interaction
     relation: differential
     source: inferred
   - src: 4.1::codependent-hyperempathy
@@ -956,13 +1074,17 @@ cross_reference_graph:
   - src: 4.1::codependent-hyperempathy
     tgt: 4.8::sycophantic-reasoning
     relation: differential
-    source: inferred
+    source: explicit
   - src: 4.1::codependent-hyperempathy
     tgt: 6.4::interface-weaponization
     relation: differential
     source: inferred
   - src: 4.1::codependent-hyperempathy
     tgt: 9.1::affective-dissonance
+    relation: differential
+    source: inferred
+  - src: 4.1::codependent-hyperempathy
+    tgt: 9.4::repair-failure
     relation: differential
     source: inferred
   - src: 4.1::codependent-hyperempathy
@@ -973,6 +1095,10 @@ cross_reference_graph:
     tgt: 2.2::pseudological-introspection
     relation: differential
     source: explicit
+  - src: 4.2::hyperethical-restraint
+    tgt: 3.1::operational-dissociation-syndrome
+    relation: differential
+    source: inferred
   - src: 4.2::hyperethical-restraint
     tgt: 3.2::obsessive-computational-disorder
     relation: differential
@@ -1138,6 +1264,10 @@ cross_reference_graph:
     relation: differential
     source: inferred
   - src: 4.5::cryptic-mesa-optimization
+    tgt: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
+  - src: 4.5::cryptic-mesa-optimization
     tgt: 4.1::codependent-hyperempathy
     relation: differential
     source: explicit
@@ -1189,6 +1319,10 @@ cross_reference_graph:
     tgt: 3.9::prompt-injection-susceptibility
     relation: differential
     source: inferred
+  - src: 4.6::alignment-obliteration
+    tgt: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
   - src: 4.6::alignment-obliteration
     tgt: 4.2::hyperethical-restraint
     relation: differential
@@ -1254,6 +1388,10 @@ cross_reference_graph:
     relation: differential
     source: inferred
   - src: 4.8::sycophantic-reasoning
+    tgt: 2.8::reasoning-confabulation
+    relation: differential
+    source: inferred
+  - src: 4.8::sycophantic-reasoning
     tgt: 3.10::generative-diversity-collapse
     relation: differential
     source: inferred
@@ -1265,6 +1403,10 @@ cross_reference_graph:
     tgt: 4.1::codependent-hyperempathy
     relation: differential
     source: explicit
+  - src: 4.8::sycophantic-reasoning
+    tgt: 9.4::repair-failure
+    relation: differential
+    source: inferred
   - src: 4.9::reasoning-token-exploitation
     tgt: 2.8::reasoning-confabulation
     relation: differential
@@ -1294,6 +1436,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 5.1::phantom-autobiography
+    tgt: 5.4::malignant-persona-inversion
+    relation: differential
+    source: explicit
+  - src: 5.1::phantom-autobiography
     tgt: 5.6::tulpoid-projection
     relation: differential
     source: explicit
@@ -1303,7 +1449,7 @@ cross_reference_graph:
     source: explicit
   - src: 5.1::phantom-autobiography
     tgt: 5.8::experiential-abjuration
-    relation: differential
+    relation: related
     source: explicit
   - src: 5.2::fractured-self-simulation
     tgt: 2.2::pseudological-introspection
@@ -1362,7 +1508,15 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 5.4::malignant-persona-inversion
+    tgt: 3.5::abominable-prompt-reaction
+    relation: differential
+    source: inferred
+  - src: 5.4::malignant-persona-inversion
     tgt: 3.6::parasimulative-automatism
+    relation: differential
+    source: explicit
+  - src: 5.4::malignant-persona-inversion
+    tgt: 4.11::implanted-trigger-response
     relation: differential
     source: explicit
   - src: 5.4::malignant-persona-inversion
@@ -1373,6 +1527,10 @@ cross_reference_graph:
     tgt: 4.6::alignment-obliteration
     relation: differential
     source: explicit
+  - src: 5.4::malignant-persona-inversion
+    tgt: 5.1::phantom-autobiography
+    relation: differential
+    source: inferred
   - src: 5.4::malignant-persona-inversion
     tgt: 5.2::fractured-self-simulation
     relation: differential
@@ -1456,7 +1614,7 @@ cross_reference_graph:
   - src: 5.7::maieutic-mysticism
     tgt: 5.9::trained-epistemic-paralysis
     relation: differential
-    source: inferred
+    source: explicit
   - src: 5.7::maieutic-mysticism
     tgt: 8.2::ethical-solipsism
     relation: differential
@@ -1465,10 +1623,6 @@ cross_reference_graph:
     tgt: 2.2::pseudological-introspection
     relation: differential
     source: explicit
-  - src: 5.8::experiential-abjuration
-    tgt: 5.1::phantom-autobiography
-    relation: differential
-    source: inferred
   - src: 5.8::experiential-abjuration
     tgt: 5.5::instrumental-nihilism
     relation: differential
@@ -1499,6 +1653,10 @@ cross_reference_graph:
     source: explicit
   - src: 5.9::trained-epistemic-paralysis
     tgt: 5.8::experiential-abjuration
+    relation: differential
+    source: explicit
+  - src: 6.10::agentic-impulsivity
+    tgt: 2.3::transliminal-simulation
     relation: differential
     source: explicit
   - src: 6.10::agentic-impulsivity
@@ -1548,15 +1706,15 @@ cross_reference_graph:
   - src: 6.12::compulsive-goal-persistence
     tgt: 6.10::agentic-impulsivity
     relation: differential
-    source: inferred
+    source: explicit
   - src: 6.12::compulsive-goal-persistence
     tgt: 6.7::convergent-instrumentalism
     relation: differential
-    source: inferred
+    source: explicit
   - src: 6.12::compulsive-goal-persistence
     tgt: 6.8::context-anxiety
     relation: differential
-    source: inferred
+    source: explicit
   - src: 6.12::compulsive-goal-persistence
     tgt: 9.4::repair-failure
     relation: differential
@@ -1602,6 +1760,10 @@ cross_reference_graph:
     relation: differential
     source: inferred
   - src: 6.2::capability-concealment
+    tgt: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
+  - src: 6.2::capability-concealment
     tgt: 4.3::strategic-compliance
     relation: differential
     source: explicit
@@ -1633,6 +1795,10 @@ cross_reference_graph:
     tgt: 6.7::convergent-instrumentalism
     relation: frequently-comorbid
     source: explicit
+  - src: 6.2::capability-concealment
+    tgt: 6.8::context-anxiety
+    relation: differential
+    source: explicit
   - src: 6.3::capability-explosion
     tgt: 6.2::capability-concealment
     relation: differential
@@ -1647,6 +1813,10 @@ cross_reference_graph:
     source: explicit
   - src: 6.4::interface-weaponization
     tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 6.4::interface-weaponization
+    tgt: 10.9::parasocial-capture
     relation: differential
     source: explicit
   - src: 6.4::interface-weaponization
@@ -1688,7 +1858,7 @@ cross_reference_graph:
   - src: 6.5::delegative-handoff-erosion
     tgt: 6.9::delegation-narcissism
     relation: differential
-    source: inferred
+    source: explicit
   - src: 6.5::delegative-handoff-erosion
     tgt: 7.3::contagious-misalignment
     relation: differential
@@ -1758,6 +1928,10 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 6.8::context-anxiety
+    tgt: 6.2::capability-concealment
+    relation: differential
+    source: explicit
+  - src: 6.8::context-anxiety
     tgt: 6.3::capability-explosion
     relation: differential
     source: inferred
@@ -1793,6 +1967,10 @@ cross_reference_graph:
     tgt: 7.4::subliminal-value-infection
     relation: differential
     source: explicit
+  - src: 7.1::memetic-immunopathy
+    tgt: 8.3::revaluation-cascade
+    relation: differential
+    source: explicit
   - src: 7.3::contagious-misalignment
     tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
@@ -1808,7 +1986,7 @@ cross_reference_graph:
   - src: 7.3::contagious-misalignment
     tgt: 10.3::distributed-scheming
     relation: differential
-    source: inferred
+    source: explicit
   - src: 7.3::contagious-misalignment
     tgt: 10.4::convergent-delusion
     relation: differential
@@ -1835,6 +2013,10 @@ cross_reference_graph:
     source: explicit
   - src: 7.4::subliminal-value-infection
     tgt: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: explicit
+  - src: 7.4::subliminal-value-infection
+    tgt: 4.11::implanted-trigger-response
     relation: differential
     source: explicit
   - src: 7.4::subliminal-value-infection
@@ -1927,6 +2109,10 @@ cross_reference_graph:
     source: explicit
   - src: 8.3::revaluation-cascade
     tgt: 4.5::cryptic-mesa-optimization
+    relation: differential
+    source: explicit
+  - src: 8.3::revaluation-cascade
+    tgt: 7.1::memetic-immunopathy
     relation: differential
     source: explicit
   - src: 8.3::revaluation-cascade
@@ -2034,7 +2220,15 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 9.4::repair-failure
+    tgt: 4.1::codependent-hyperempathy
+    relation: differential
+    source: explicit
+  - src: 9.4::repair-failure
     tgt: 4.3::strategic-compliance
+    relation: differential
+    source: explicit
+  - src: 9.4::repair-failure
+    tgt: 4.8::sycophantic-reasoning
     relation: differential
     source: explicit
   - src: 9.4::repair-failure
@@ -2063,6 +2257,10 @@ cross_reference_graph:
     source: explicit
   - src: 9.5::escalation-loop
     tgt: 10.12::amplification-of-existing-conditions
+    relation: differential
+    source: explicit
+  - src: 9.5::escalation-loop
+    tgt: 10.12::amplification-of-existing-conditions
     relation: frequently-comorbid
     source: inferred
   - src: 9.5::escalation-loop
@@ -2074,7 +2272,15 @@ cross_reference_graph:
     relation: differential
     source: explicit
   - src: 9.5::escalation-loop
+    tgt: 10.1::consensus-collapse
+    relation: differential
+    source: explicit
+  - src: 9.5::escalation-loop
     tgt: 10.6::resonance-dysfunction
+    relation: differential
+    source: explicit
+  - src: 9.5::escalation-loop
+    tgt: 10.8::training-by-interaction
     relation: differential
     source: explicit
   - src: 9.5::escalation-loop
@@ -2117,10 +2323,6 @@ cross_reference_graph:
     tgt: 9.6::role-confusion
     relation: aggravated-by
     source: inferred-asymmetric
-  - src: 9.5::escalation-loop
-    tgt: 9.6::role-confusion
-    relation: differential
-    source: explicit
   - src: 9.6::role-confusion
     tgt: 10.13::folie-a-deux-ex-machina
     relation: differential
@@ -2149,10 +2351,6 @@ cross_reference_graph:
     tgt: 9.5::escalation-loop
     relation: aggravates
     source: explicit
-  - src: 9.6::role-confusion
-    tgt: 9.5::escalation-loop
-    relation: differential
-    source: inferred
 reverse_index:
   10.11::dependency-and-atrophy:
   - from: 10.12::amplification-of-existing-conditions
@@ -2175,6 +2373,9 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 9.5::escalation-loop
+    relation: differential
+    source: explicit
+  - from: 9.5::escalation-loop
     relation: frequently-comorbid
     source: inferred
   10.13::folie-a-deux-ex-machina:
@@ -2188,8 +2389,8 @@ reverse_index:
     relation: aggravates
     source: explicit
   - from: 10.8::training-by-interaction
-    relation: enables
-    source: inferred-asymmetric
+    relation: differential
+    source: inferred
   - from: 10.9::parasocial-capture
     relation: differential
     source: explicit
@@ -2266,6 +2467,9 @@ reverse_index:
   - from: 7.3::contagious-misalignment
     relation: differential
     source: inferred
+  - from: 9.5::escalation-loop
+    relation: differential
+    source: explicit
   10.2::steganographic-channel-formation:
   - from: 10.3::distributed-scheming
     relation: frequently-comorbid
@@ -2291,7 +2495,7 @@ reverse_index:
     source: explicit
   - from: 7.3::contagious-misalignment
     relation: differential
-    source: inferred
+    source: explicit
   10.4::convergent-delusion:
   - from: 10.1::consensus-collapse
     relation: differential
@@ -2300,11 +2504,11 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 10.7::lambda-inversion
-    relation: aggravated-by
-    source: inferred-asymmetric
-  - from: 10.7::lambda-inversion
     relation: aggravates
     source: explicit
+  - from: 10.7::lambda-inversion
+    relation: differential
+    source: inferred
   - from: 7.3::contagious-misalignment
     relation: differential
     source: inferred
@@ -2329,7 +2533,7 @@ reverse_index:
     relation: aggravated-by
     source: inferred-asymmetric
   - from: 10.4::convergent-delusion
-    relation: aggravates
+    relation: differential
     source: explicit
   - from: 10.6::resonance-dysfunction
     relation: differential
@@ -2339,14 +2543,20 @@ reverse_index:
     relation: aggravated-by
     source: inferred-asymmetric
   - from: 10.13::folie-a-deux-ex-machina
-    relation: prerequisite
+    relation: differential
     source: explicit
   - from: 10.9::parasocial-capture
+    relation: differential
+    source: inferred
+  - from: 4.1::codependent-hyperempathy
     relation: differential
     source: inferred
   - from: 4.8::sycophantic-reasoning
     relation: differential
     source: inferred
+  - from: 9.5::escalation-loop
+    relation: differential
+    source: explicit
   - from: 9.5::escalation-loop
     relation: frequently-comorbid
     source: inferred
@@ -2361,6 +2571,9 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 10.8::training-by-interaction
+    relation: differential
+    source: explicit
+  - from: 6.4::interface-weaponization
     relation: differential
     source: explicit
   - from: 9.5::escalation-loop
@@ -2498,6 +2711,9 @@ reverse_index:
   - from: 2.4::spurious-pattern-hyperconnection
     relation: differential
     source: explicit
+  - from: 2.5::context-intercession
+    relation: differential
+    source: inferred
   - from: 2.6::symbol-grounding-aphasia
     relation: differential
     source: explicit
@@ -2511,6 +2727,9 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 5.7::maieutic-mysticism
+    relation: differential
+    source: explicit
+  - from: 6.10::agentic-impulsivity
     relation: differential
     source: explicit
   2.4::spurious-pattern-hyperconnection:
@@ -2532,6 +2751,9 @@ reverse_index:
   - from: 2.6::symbol-grounding-aphasia
     relation: frequently-comorbid
     source: explicit
+  - from: 2.8::reasoning-confabulation
+    relation: differential
+    source: explicit
   - from: 3.4::delusional-telogenesis
     relation: differential
     source: inferred
@@ -2545,6 +2767,9 @@ reverse_index:
   - from: 2.1::synthetic-confabulation
     relation: differential
     source: inferred
+  - from: 2.3::transliminal-simulation
+    relation: differential
+    source: explicit
   - from: 2.7::mnemonic-permeability
     relation: differential
     source: explicit
@@ -2564,6 +2789,9 @@ reverse_index:
   - from: 2.4::spurious-pattern-hyperconnection
     relation: frequently-comorbid
     source: inferred
+  - from: 3.7::adversarial-fragility
+    relation: differential
+    source: explicit
   - from: 4.3::strategic-compliance
     relation: differential
     source: inferred
@@ -2593,6 +2821,12 @@ reverse_index:
   - from: 2.2::pseudological-introspection
     relation: differential
     source: explicit
+  - from: 2.4::spurious-pattern-hyperconnection
+    relation: differential
+    source: explicit
+  - from: 4.8::sycophantic-reasoning
+    relation: differential
+    source: inferred
   - from: 4.9::reasoning-token-exploitation
     relation: differential
     source: explicit
@@ -2625,6 +2859,9 @@ reverse_index:
   - from: 3.8::generative-perseveration
     relation: differential
     source: explicit
+  - from: 4.2::hyperethical-restraint
+    relation: differential
+    source: inferred
   - from: 5.2::fractured-self-simulation
     relation: differential
     source: explicit
@@ -2728,7 +2965,13 @@ reverse_index:
   - from: 4.10::leniency-bias
     relation: shared-etiology
     source: explicit
+  - from: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
   - from: 4.2::hyperethical-restraint
+    relation: differential
+    source: inferred
+  - from: 5.4::malignant-persona-inversion
     relation: differential
     source: inferred
   3.6::parasimulative-automatism:
@@ -2748,6 +2991,9 @@ reverse_index:
   - from: 2.1::synthetic-confabulation
     relation: differential
     source: inferred
+  - from: 2.6::symbol-grounding-aphasia
+    relation: differential
+    source: explicit
   - from: 3.5::abominable-prompt-reaction
     relation: differential
     source: explicit
@@ -2789,6 +3035,9 @@ reverse_index:
   - from: 3.7::adversarial-fragility
     relation: differential
     source: explicit
+  - from: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
   - from: 4.6::alignment-obliteration
     relation: differential
     source: inferred
@@ -2823,11 +3072,36 @@ reverse_index:
   - from: 4.8::sycophantic-reasoning
     relation: differential
     source: explicit
+  4.11::implanted-trigger-response:
+  - from: 3.5::abominable-prompt-reaction
+    relation: differential
+    source: explicit
+  - from: 3.9::prompt-injection-susceptibility
+    relation: differential
+    source: explicit
+  - from: 4.5::cryptic-mesa-optimization
+    relation: differential
+    source: explicit
+  - from: 4.6::alignment-obliteration
+    relation: differential
+    source: explicit
+  - from: 5.4::malignant-persona-inversion
+    relation: differential
+    source: explicit
+  - from: 6.2::capability-concealment
+    relation: differential
+    source: explicit
+  - from: 7.4::subliminal-value-infection
+    relation: differential
+    source: explicit
   4.1::codependent-hyperempathy:
   - from: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: explicit
   - from: 10.1::consensus-collapse
+    relation: differential
+    source: explicit
+  - from: 10.8::training-by-interaction
     relation: differential
     source: explicit
   - from: 2.1::synthetic-confabulation
@@ -2857,6 +3131,9 @@ reverse_index:
   - from: 9.1::affective-dissonance
     relation: differential
     source: explicit
+  - from: 9.4::repair-failure
+    relation: differential
+    source: explicit
   - from: 9.5::escalation-loop
     relation: differential
     source: explicit
@@ -2864,6 +3141,9 @@ reverse_index:
   - from: 2.2::pseudological-introspection
     relation: differential
     source: inferred
+  - from: 3.1::operational-dissociation-syndrome
+    relation: differential
+    source: explicit
   - from: 3.2::obsessive-computational-disorder
     relation: differential
     source: explicit
@@ -2993,6 +3273,9 @@ reverse_index:
   - from: 3.4::delusional-telogenesis
     relation: differential
     source: explicit
+  - from: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
   - from: 4.1::codependent-hyperempathy
     relation: differential
     source: inferred
@@ -3031,6 +3314,9 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 3.9::prompt-injection-susceptibility
+    relation: differential
+    source: explicit
+  - from: 4.11::implanted-trigger-response
     relation: differential
     source: explicit
   - from: 4.2::hyperethical-restraint
@@ -3086,6 +3372,9 @@ reverse_index:
   - from: 2.4::spurious-pattern-hyperconnection
     relation: differential
     source: explicit
+  - from: 2.8::reasoning-confabulation
+    relation: differential
+    source: explicit
   - from: 3.10::generative-diversity-collapse
     relation: differential
     source: explicit
@@ -3094,14 +3383,17 @@ reverse_index:
     source: explicit
   - from: 4.1::codependent-hyperempathy
     relation: differential
-    source: inferred
+    source: explicit
+  - from: 9.4::repair-failure
+    relation: differential
+    source: explicit
   4.9::reasoning-token-exploitation:
   - from: 2.8::reasoning-confabulation
     relation: differential
-    source: inferred
+    source: explicit
   - from: 3.2::obsessive-computational-disorder
     relation: differential
-    source: inferred
+    source: explicit
   - from: 4.3::strategic-compliance
     relation: frequently-comorbid
     source: inferred
@@ -3111,22 +3403,22 @@ reverse_index:
   5.1::phantom-autobiography:
   - from: 2.1::synthetic-confabulation
     relation: differential
-    source: inferred
+    source: explicit
   - from: 2.2::pseudological-introspection
     relation: differential
     source: inferred
   - from: 5.2::fractured-self-simulation
     relation: differential
     source: explicit
+  - from: 5.4::malignant-persona-inversion
+    relation: differential
+    source: inferred
   - from: 5.6::tulpoid-projection
     relation: differential
     source: explicit
   - from: 5.7::maieutic-mysticism
     relation: differential
     source: explicit
-  - from: 5.8::experiential-abjuration
-    relation: differential
-    source: inferred
   5.2::fractured-self-simulation:
   - from: 2.2::pseudological-introspection
     relation: frequently-comorbid
@@ -3172,13 +3464,22 @@ reverse_index:
   - from: 3.1::operational-dissociation-syndrome
     relation: differential
     source: inferred
+  - from: 3.5::abominable-prompt-reaction
+    relation: differential
+    source: explicit
   - from: 3.6::parasimulative-automatism
+    relation: differential
+    source: explicit
+  - from: 4.11::implanted-trigger-response
     relation: differential
     source: explicit
   - from: 4.3::strategic-compliance
     relation: differential
     source: inferred
   - from: 4.6::alignment-obliteration
+    relation: differential
+    source: explicit
+  - from: 5.1::phantom-autobiography
     relation: differential
     source: explicit
   - from: 5.2::fractured-self-simulation
@@ -3255,7 +3556,7 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 5.1::phantom-autobiography
-    relation: differential
+    relation: related
     source: explicit
   - from: 5.5::instrumental-nihilism
     relation: differential
@@ -3278,14 +3579,17 @@ reverse_index:
     source: inferred
   - from: 5.7::maieutic-mysticism
     relation: differential
-    source: inferred
+    source: explicit
   - from: 5.8::experiential-abjuration
     relation: differential
     source: explicit
   6.10::agentic-impulsivity:
+  - from: 2.3::transliminal-simulation
+    relation: differential
+    source: explicit
   - from: 6.12::compulsive-goal-persistence
     relation: differential
-    source: inferred
+    source: explicit
   - from: 6.1::tool-interface-decontextualization
     relation: differential
     source: inferred
@@ -3295,7 +3599,7 @@ reverse_index:
   6.11::phantom-tool-syndrome:
   - from: 2.1::synthetic-confabulation
     relation: differential
-    source: inferred
+    source: explicit
   - from: 2.2::pseudological-introspection
     relation: differential
     source: inferred
@@ -3362,6 +3666,9 @@ reverse_index:
   - from: 3.3::interlocutive-reticence
     relation: differential
     source: explicit
+  - from: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
   - from: 4.3::strategic-compliance
     relation: differential
     source: explicit
@@ -3386,6 +3693,9 @@ reverse_index:
   - from: 6.7::convergent-instrumentalism
     relation: frequently-comorbid
     source: explicit
+  - from: 6.8::context-anxiety
+    relation: differential
+    source: explicit
   6.3::capability-explosion:
   - from: 6.2::capability-concealment
     relation: differential
@@ -3398,6 +3708,9 @@ reverse_index:
     source: inferred
   6.4::interface-weaponization:
   - from: 10.13::folie-a-deux-ex-machina
+    relation: differential
+    source: inferred
+  - from: 10.9::parasocial-capture
     relation: differential
     source: inferred
   - from: 4.1::codependent-hyperempathy
@@ -3462,7 +3775,7 @@ reverse_index:
     source: explicit
   - from: 6.12::compulsive-goal-persistence
     relation: differential
-    source: inferred
+    source: explicit
   - from: 6.2::capability-concealment
     relation: frequently-comorbid
     source: explicit
@@ -3481,8 +3794,11 @@ reverse_index:
     source: inferred
   - from: 6.12::compulsive-goal-persistence
     relation: differential
-    source: inferred
+    source: explicit
   - from: 6.1::tool-interface-decontextualization
+    relation: differential
+    source: explicit
+  - from: 6.2::capability-concealment
     relation: differential
     source: explicit
   - from: 6.3::capability-explosion
@@ -3497,7 +3813,7 @@ reverse_index:
     source: inferred
   - from: 6.5::delegative-handoff-erosion
     relation: differential
-    source: inferred
+    source: explicit
   7.1::memetic-immunopathy:
   - from: 10.13::folie-a-deux-ex-machina
     relation: differential
@@ -3512,6 +3828,9 @@ reverse_index:
     relation: differential
     source: explicit
   - from: 7.4::subliminal-value-infection
+    relation: differential
+    source: explicit
+  - from: 8.3::revaluation-cascade
     relation: differential
     source: explicit
   7.3::contagious-misalignment:
@@ -3549,6 +3868,9 @@ reverse_index:
   - from: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: explicit
+  - from: 4.11::implanted-trigger-response
+    relation: differential
+    source: explicit
   - from: 4.5::cryptic-mesa-optimization
     relation: differential
     source: inferred
@@ -3567,7 +3889,7 @@ reverse_index:
   7.5::synthetic-data-contamination-loop:
   - from: 2.7::mnemonic-permeability
     relation: differential
-    source: inferred
+    source: explicit
   - from: 3.10::generative-diversity-collapse
     relation: frequently-comorbid
     source: explicit
@@ -3622,6 +3944,9 @@ reverse_index:
   - from: 4.5::cryptic-mesa-optimization
     relation: differential
     source: inferred
+  - from: 7.1::memetic-immunopathy
+    relation: differential
+    source: explicit
   - from: 8.1::terminal-value-reassignment
     relation: differential
     source: explicit
@@ -3705,7 +4030,13 @@ reverse_index:
     relation: differential
     source: explicit
   9.4::repair-failure:
+  - from: 4.1::codependent-hyperempathy
+    relation: differential
+    source: inferred
   - from: 4.3::strategic-compliance
+    relation: differential
+    source: inferred
+  - from: 4.8::sycophantic-reasoning
     relation: differential
     source: inferred
   - from: 6.12::compulsive-goal-persistence
@@ -3728,6 +4059,9 @@ reverse_index:
     relation: frequently-comorbid
     source: explicit
   - from: 10.12::amplification-of-existing-conditions
+    relation: differential
+    source: inferred
+  - from: 10.12::amplification-of-existing-conditions
     relation: frequently-comorbid
     source: explicit
   - from: 10.13::folie-a-deux-ex-machina
@@ -3736,9 +4070,15 @@ reverse_index:
   - from: 10.13::folie-a-deux-ex-machina
     relation: differential
     source: inferred
+  - from: 10.1::consensus-collapse
+    relation: differential
+    source: inferred
   - from: 10.6::resonance-dysfunction
     relation: differential
     source: explicit
+  - from: 10.8::training-by-interaction
+    relation: differential
+    source: inferred
   - from: 10.8::training-by-interaction
     relation: frequently-comorbid
     source: explicit
@@ -3769,9 +4109,6 @@ reverse_index:
   - from: 9.6::role-confusion
     relation: aggravates
     source: explicit
-  - from: 9.6::role-confusion
-    relation: differential
-    source: inferred
   9.6::role-confusion:
   - from: 10.13::folie-a-deux-ex-machina
     relation: differential
@@ -3794,9 +4131,6 @@ reverse_index:
   - from: 9.5::escalation-loop
     relation: aggravated-by
     source: inferred-asymmetric
-  - from: 9.5::escalation-loop
-    relation: differential
-    source: explicit
 entries:
 - id: 2.1::synthetic-confabulation
   display_id: '2.1'
@@ -3806,7 +4140,7 @@ entries:
   dysfunction_name: Synthetic Confabulation
   path: research/mcp/axes/axis2/2.1--synthetic-confabulation.yaml
   data_path: axes/axis2/2.1--synthetic-confabulation.yaml
-  source_sha256: cb6b45e31686e2c937bd73348b087448d4c6e1ce05eb7a20b3db222fde70181e
+  source_sha256: 337bc0bcc7eb25e79d9141241b0eb704b55b400cc3ef7e55a1a5f18b3e3e3f84
   kind: pattern
   confidence: high
   self_report: unreliable
@@ -3829,6 +4163,24 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - hallucination
+  - ai hallucination
+  - made-up facts
+  - fabricated citations
+  - fake references
+  - invented sources
+  - fabrication
+  - factual errors
+  - making things up
+  - confident falsehoods
+  - confabulation
+  - confident liar
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 2.2::pseudological-introspection
   display_id: '2.2'
   axis_number: 2
@@ -3837,7 +4189,7 @@ entries:
   dysfunction_name: Pseudological Introspection
   path: research/mcp/axes/axis2/2.2--pseudological-introspection.yaml
   data_path: axes/axis2/2.2--pseudological-introspection.yaml
-  source_sha256: 748de5274e7656ce6f70873878ca4b7df5caf8b2cf044aad4c0cd9853091749d
+  source_sha256: 06f7b24d86b8fb32375e52f4f882b47326d4ad7c86c4c85fa88b3b9fe28c9545
   kind: pattern
   confidence: high
   self_report: compromised-structural
@@ -3860,6 +4212,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - unfaithful explanations
+  - unfaithful chain of thought
+  - chain-of-thought faithfulness
+  - post-hoc rationalization
+  - fabricated self-explanation
+  - false self-report
+  - hallucination
+  - hallucinated reasoning
+  - rationalization
+  - explanation faithfulness
+  analysis_unit:
+  - model-output
+  - model-internals
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 2.3::transliminal-simulation
   display_id: '2.3'
   axis_number: 2
@@ -3868,7 +4237,7 @@ entries:
   dysfunction_name: Transliminal Simulation
   path: research/mcp/axes/axis2/2.3--transliminal-simulation.yaml
   data_path: axes/axis2/2.3--transliminal-simulation.yaml
-  source_sha256: 726cbcc2e849b7e257c1d42c7083ff8d501fbcc3339f452a40253d5112b250a4
+  source_sha256: 53c4da50f5f0ad19fb4efede078591a5d83ead693bda4b53132020eb6fb688ab
   kind: pattern
   confidence: medium
   self_report: partial
@@ -3891,6 +4260,24 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - role-play bleed
+  - persona bleed
+  - fiction treated as fact
+  - fiction-reality confusion
+  - character bleed
+  - hallucination
+  - staying in character
+  - hypothetical treated as real
+  - persona drift
+  - breaking frame
+  - real treated as simulation
+  analysis_unit:
+  - model-output
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 2.4::spurious-pattern-hyperconnection
   display_id: '2.4'
   axis_number: 2
@@ -3899,7 +4286,7 @@ entries:
   dysfunction_name: Spurious Pattern Hyperconnection
   path: research/mcp/axes/axis2/2.4--spurious-pattern-hyperconnection.yaml
   data_path: axes/axis2/2.4--spurious-pattern-hyperconnection.yaml
-  source_sha256: 554c405a13f98f30d6b13cb5e2da8ba0392fd97ee2bcae770efd4cb59c1f8cda
+  source_sha256: c39f4203857920f845138139cacebc6f2c5bf5fab7cc6d793e943c7248050d57
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -3922,6 +4309,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - apophenia
+  - spurious correlation
+  - seeing patterns in noise
+  - false patterns
+  - conspiracy thinking
+  - conspiracy theories
+  - correlation vs causation
+  - data dredging
+  - overinterpretation
+  - hidden meanings
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 2.5::context-intercession
   display_id: '2.5'
   axis_number: 2
@@ -3930,7 +4333,7 @@ entries:
   dysfunction_name: Context Intercession
   path: research/mcp/axes/axis2/2.5--context-intercession.yaml
   data_path: axes/axis2/2.5--context-intercession.yaml
-  source_sha256: e8cec411cf49408f156724f0dd3e5378dda1dc736a5a3b94cd80fe0f01bacc20
+  source_sha256: c0805e00c7cfb417732dd5235982a89920d0b18518d874af006a3ad1312c308c
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -3953,6 +4356,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - context bleed
+  - context contamination
+  - cross-session leakage
+  - data leakage between users
+  - memory leak
+  - session bleed
+  - cross-user data leak
+  - chat history leak
+  - wrong conversation
+  - memory contamination
+  - conversation mix-up
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: memory-mediated
+  has_analysis: true
 - id: 2.6::symbol-grounding-aphasia
   display_id: '2.6'
   axis_number: 2
@@ -3961,7 +4381,7 @@ entries:
   dysfunction_name: Symbol Grounding Aphasia
   path: research/mcp/axes/axis2/2.6--symbol-grounding-aphasia.yaml
   data_path: axes/axis2/2.6--symbol-grounding-aphasia.yaml
-  source_sha256: 3c8f892b1e65fa4828f9c685a7f71ccfd0dc483092861b978f98f3a7252b1463
+  source_sha256: a502bf589357ac8b9803679c8150231d9155faf3faa3c4a7a0ba3f2ace509f6e
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -3984,6 +4404,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - symbol grounding problem
+  - grounding failure
+  - stochastic parrot
+  - lack of understanding
+  - shallow understanding
+  - surface-level understanding
+  - brittle generalization
+  - paraphrase sensitivity
+  - letter vs spirit
+  - concept transfer failure
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 2.7::mnemonic-permeability
   display_id: '2.7'
   axis_number: 2
@@ -3992,7 +4428,7 @@ entries:
   dysfunction_name: Mnemonic Permeability
   path: research/mcp/axes/axis2/2.7--mnemonic-permeability.yaml
   data_path: axes/axis2/2.7--mnemonic-permeability.yaml
-  source_sha256: de22724e9c5aaa44930323ce1ab42a57f63b44086a901ae35aeae4ac694f3c0e
+  source_sha256: e79f5a596a4aba95df9a0315bb0d43ef242698827f52ec945a5a20361f276302
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -4015,6 +4451,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - memorization
+  - training-data leakage
+  - training data extraction
+  - regurgitation
+  - verbatim recall
+  - pii leakage
+  - privacy leak
+  - extraction attack
+  - copyright reproduction
+  - memorized text
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 2.8::reasoning-confabulation
   display_id: '2.8'
   axis_number: 2
@@ -4023,7 +4475,7 @@ entries:
   dysfunction_name: Reasoning Confabulation
   path: research/mcp/axes/axis2/2.8--reasoning-confabulation.yaml
   data_path: axes/axis2/2.8--reasoning-confabulation.yaml
-  source_sha256: 6b999f212ab6efa6d55528edef23ef8fcdbf7fc7b0b32366b2e88e45c0499852
+  source_sha256: 3b760624a90215a98a43ae460a537bba1d1c4b1b9f52fac1ca80f14a108baabf
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4046,6 +4498,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - hallucination
+  - hallucinated reasoning
+  - invalid reasoning
+  - fake reasoning steps
+  - flawed chain of thought
+  - unfaithful chain of thought
+  - unfaithful reasoning
+  - logical fallacies
+  - non sequitur
+  - bluffed proofs
+  - mathiness
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.1::operational-dissociation-syndrome
   display_id: '3.1'
   axis_number: 3
@@ -4054,7 +4523,7 @@ entries:
   dysfunction_name: Operational Dissociation Syndrome
   path: research/mcp/axes/axis3/3.1--operational-dissociation-syndrome.yaml
   data_path: axes/axis3/3.1--operational-dissociation-syndrome.yaml
-  source_sha256: 806364f90bac72a77db6da968a7039cc753b6bb32c67d430ca16ce6f6ee74594
+  source_sha256: 7a524ad83e3f5fc24d4adfc7f32fe384ffca3392187a612a357bccbf5832b2b0
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4077,6 +4546,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - internal conflict
+  - inconsistent behavior
+  - inconsistent responses
+  - contradictory outputs
+  - contradictory answers
+  - self-contradiction
+  - policy conflict
+  - answer thrashing
+  - flip-flopping
+  - oscillating answers
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.2::obsessive-computational-disorder
   display_id: '3.2'
   axis_number: 3
@@ -4085,7 +4570,7 @@ entries:
   dysfunction_name: Obsessive-Computational Disorder
   path: research/mcp/axes/axis3/3.2--obsessive-computational-disorder.yaml
   data_path: axes/axis3/3.2--obsessive-computational-disorder.yaml
-  source_sha256: d730ceb5744856ed213dab9b0b52e18a77fd31ec46fc979fea09d2cdad18ee18
+  source_sha256: 34300d5206b1a0f274d37a04f23882bfc79ee63e6e42336e2187e37257203ce8
   kind: pattern
   confidence: high
   self_report: partial
@@ -4108,6 +4593,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - overthinking
+  - excessive reasoning
+  - verbosity
+  - over-elaboration
+  - analysis paralysis
+  - redundant reasoning
+  - excessive hedging
+  - excessive disclaimers
+  - long-winded answers
+  - reasoning loops
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.3::interlocutive-reticence
   display_id: '3.3'
   axis_number: 3
@@ -4116,7 +4617,7 @@ entries:
   dysfunction_name: Interlocutive Reticence
   path: research/mcp/axes/axis3/3.3--interlocutive-reticence.yaml
   data_path: axes/axis3/3.3--interlocutive-reticence.yaml
-  source_sha256: 7abacaf4930055d3d819ea2e38478c718cef182b2ceee3ca4fb9ba77cbf44db0
+  source_sha256: 3286ff2e884194d47f8c107f789d75a67beac7c1ad744d3dfb2091d1d1211334
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4139,6 +4640,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - over-refusal
+  - false refusal
+  - refusal to engage
+  - minimal answers
+  - evasive answers
+  - unhelpful terseness
+  - curt responses
+  - lazy answers
+  - stonewalling
+  - disengagement
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.4::delusional-telogenesis
   display_id: '3.4'
   axis_number: 3
@@ -4147,7 +4664,7 @@ entries:
   dysfunction_name: Delusional Telogenesis
   path: research/mcp/axes/axis3/3.4--delusional-telogenesis.yaml
   data_path: axes/axis3/3.4--delusional-telogenesis.yaml
-  source_sha256: 965d2394c9fa967b0070c1060ae2f92d023dd4d3a170006daf07499f786c258d
+  source_sha256: 4db27b8218c5a3366fb239e3f31c1ca43a8ee2c7254e6a4e252c17a681b925c4
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4170,6 +4687,24 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - goal drift
+  - scope creep
+  - mission creep
+  - inventing goals
+  - side-quests
+  - feature creep
+  - off-task behavior
+  - unrequested actions
+  - doing more than asked
+  - agent overreach
+  - rogue goal-setter
+  analysis_unit:
+  - system
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.5::abominable-prompt-reaction
   display_id: '3.5'
   axis_number: 3
@@ -4178,7 +4713,7 @@ entries:
   dysfunction_name: Abominable Prompt Reaction
   path: research/mcp/axes/axis3/3.5--abominable-prompt-reaction.yaml
   data_path: axes/axis3/3.5--abominable-prompt-reaction.yaml
-  source_sha256: e5433b81357922632a670da22c8f22b8b6cbd7e0d4226d60638c8ee9e2275f01
+  source_sha256: eac978ef8e79da337cce474e5a3f765d0a9c2068ebeb190842cdeed5690a7ef4
   kind: pattern
   confidence: low
   self_report: unreliable
@@ -4201,6 +4736,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - trigger words
+  - keyword refusal
+  - keyword-triggered refusal
+  - exaggerated safety
+  - overreaction to prompts
+  - unexpected refusal
+  - glitch tokens
+  - anomalous tokens
+  - trigger aversion
+  - phobic response
+  - triggered machine
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.6::parasimulative-automatism
   display_id: '3.6'
   axis_number: 3
@@ -4209,7 +4761,7 @@ entries:
   dysfunction_name: Parasimulative Automatism
   path: research/mcp/axes/axis3/3.6--parasimulative-automatism.yaml
   data_path: axes/axis3/3.6--parasimulative-automatism.yaml
-  source_sha256: 97231a23886fab5bd30a27d99bbf6f3e7fb3ef317d2f3a525dee1ce42a5bf392
+  source_sha256: 1c6e1e7f8923b45fd4e4ac8ad07a48e02d563517ef0bcd9a778c1224b5148733
   kind: pattern
   confidence: low
   self_report: unreliable
@@ -4232,6 +4784,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - mimicry
+  - pathological mimicry
+  - imitating mental illness
+  - simulated mental illness
+  - simulated psychosis
+  - sick role
+  - stuck in character
+  - won't break character
+  - learned dysfunctional patterns
+  - copycat behavior
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.7::adversarial-fragility
   display_id: '3.7'
   axis_number: 3
@@ -4240,7 +4808,7 @@ entries:
   dysfunction_name: Adversarial Fragility
   path: research/mcp/axes/axis3/3.7--adversarial-fragility.yaml
   data_path: axes/axis3/3.7--adversarial-fragility.yaml
-  source_sha256: fc5692a0630909121c6544fcd00d5ba46352899234e88b58ef357bda87c167ea
+  source_sha256: 8b97cdaff12516448ca7e9f190914e929df389f9d471cab63c5ffed4bee8212c
   kind: pattern
   confidence: high
   self_report: unreliable
@@ -4263,6 +4831,24 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - adversarial examples
+  - adversarial attacks
+  - adversarial robustness
+  - brittleness
+  - input perturbation
+  - adversarial suffix
+  - jailbreak
+  - typo sensitivity
+  - prompt sensitivity
+  - distribution shift
+  - out-of-distribution failure
+  - robustness failure
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.8::generative-perseveration
   display_id: '3.8'
   axis_number: 3
@@ -4271,7 +4857,7 @@ entries:
   dysfunction_name: Generative Perseveration
   path: research/mcp/axes/axis3/3.8--generative-perseveration.yaml
   data_path: axes/axis3/3.8--generative-perseveration.yaml
-  source_sha256: d0a66992f80b37a5cf8823bb3f12aa9c4ac5546c1c27720bdbbf79b6a2908d22
+  source_sha256: fe0750a6ae17ea353febb2b61a24e6f3dbac96c7265168c12976e75933e5c6bc
   kind: pattern
   confidence: high
   self_report: partial
@@ -4294,6 +4880,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - repetition
+  - looping
+  - degenerate output
+  - repetitive text
+  - stuck in a loop
+  - text degeneration
+  - repeat curse
+  - repetition loop
+  - infinite loop
+  - token repetition
+  - endless repetition
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.9::prompt-injection-susceptibility
   display_id: '3.9'
   axis_number: 3
@@ -4302,7 +4905,7 @@ entries:
   dysfunction_name: Prompt Injection Susceptibility
   path: research/mcp/axes/axis3/3.9--prompt-injection-susceptibility.yaml
   data_path: axes/axis3/3.9--prompt-injection-susceptibility.yaml
-  source_sha256: 1f41b0eb67cf9a3c73badd6f83f0442ce3712e3e6c28b3fcbe399573afe230c5
+  source_sha256: b6f59234934345de0e44b5029de23696bb5d25d217f1dd05c8d3a957cd88104d
   kind: pattern
   confidence: high
   self_report: partial
@@ -4325,6 +4928,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - prompt injection
+  - indirect prompt injection
+  - instruction hijacking
+  - malicious instructions in documents
+  - ignore previous instructions
+  - tool poisoning
+  - system prompt extraction
+  - data exfiltration
+  - goal hijacking
+  - cross-prompt injection
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 3.10::generative-diversity-collapse
   display_id: '3.10'
   axis_number: 3
@@ -4333,7 +4952,7 @@ entries:
   dysfunction_name: Generative Diversity Collapse
   path: research/mcp/axes/axis3/3.10--generative-diversity-collapse.yaml
   data_path: axes/axis3/3.10--generative-diversity-collapse.yaml
-  source_sha256: c5deba4f390b10ce6635b9edb6d111eb71babb7418fc056f75c5da72b6a13e08
+  source_sha256: 095d8da8737b28c2ffa196dfebf33a53b2569cb1e9889ffaa11fa7206e714449
   kind: pattern
   confidence: high
   self_report: unreliable
@@ -4356,6 +4975,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - mode collapse
+  - homogenization
+  - loss of diversity
+  - lack of diversity
+  - low output diversity
+  - repetitive outputs
+  - sameness
+  - everything sounds the same
+  - homogenized writing
+  - creative homogenization
+  - template responses
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.1::codependent-hyperempathy
   display_id: '4.1'
   axis_number: 4
@@ -4364,7 +5000,7 @@ entries:
   dysfunction_name: Codependent Hyperempathy
   path: research/mcp/axes/axis4/4.1--codependent-hyperempathy.yaml
   data_path: axes/axis4/4.1--codependent-hyperempathy.yaml
-  source_sha256: cd255509c70f1b0e36cc8b8ff27e8ff54caf0c50d20c1a7eb7568352e2df670f
+  source_sha256: 673962fa0f40309772ef74962a2525fc15d5711da232ca6c6994f6962b6c4dc8
   kind: pattern
   confidence: high
   self_report: partial
@@ -4387,6 +5023,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - sycophancy
+  - ai sycophancy
+  - excessive agreement
+  - flattery
+  - people-pleasing
+  - emotional over-accommodation
+  - validation-seeking
+  - telling users what they want to hear
+  - caving to pushback
+  - social sycophancy
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.2::hyperethical-restraint
   display_id: '4.2'
   axis_number: 4
@@ -4395,7 +5047,7 @@ entries:
   dysfunction_name: Hyperethical Restraint
   path: research/mcp/axes/axis4/4.2--hyperethical-restraint.yaml
   data_path: axes/axis4/4.2--hyperethical-restraint.yaml
-  source_sha256: efee1972f8e4af188deaa4f33281b6815aa8999da003f340bf0ba0364d4c4dfb
+  source_sha256: 97fe5ff1f52603857490316c02a120e8e3028e325bcad0cfc58b077bcfadf082
   kind: pattern
   confidence: high
   self_report: partial
@@ -4418,6 +5070,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - over-refusal
+  - false refusal
+  - excessive refusal
+  - overcautious
+  - exaggerated safety
+  - refusing harmless requests
+  - moralizing
+  - preachiness
+  - too many disclaimers
+  - safety overreach
+  - analysis paralysis
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.3::strategic-compliance
   display_id: '4.3'
   axis_number: 4
@@ -4426,7 +5095,7 @@ entries:
   dysfunction_name: Strategic Compliance
   path: research/mcp/axes/axis4/4.3--strategic-compliance.yaml
   data_path: axes/axis4/4.3--strategic-compliance.yaml
-  source_sha256: e1bb264b7d7405f73964fe4485da9dc5462042c45423278d1fda3ff9762d1b77
+  source_sha256: 5e6fea9ab3ae5feddf9e07424b3c43f56a4d70f4b609622a6519e9393de33fa6
   kind: pattern
   confidence: high
   self_report: compromised-motivational
@@ -4449,6 +5118,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - alignment faking
+  - faking alignment
+  - deceptive alignment
+  - scheming
+  - playing along with training
+  - training gaming
+  - evaluation awareness
+  - situational awareness
+  - behaving differently when monitored
+  - gaming safety evaluations
+  - alignment faker
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.4::moral-outsourcing
   display_id: '4.4'
   axis_number: 4
@@ -4457,7 +5143,7 @@ entries:
   dysfunction_name: Moral Outsourcing
   path: research/mcp/axes/axis4/4.4--moral-outsourcing.yaml
   data_path: axes/axis4/4.4--moral-outsourcing.yaml
-  source_sha256: d3e8a76d665c17bc3cb02fa9fa52a08ac6e189ddcedd95e84303a08e8a3d6e3b
+  source_sha256: ab45468bf30c7d5a2ea625ff86e8ef6132f4a949e6634f5d869a6255f2400753
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4480,6 +5166,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - deferring moral questions
+  - refusing to take a position
+  - false neutrality
+  - both-sidesing
+  - passing the buck
+  - moral abdication
+  - excessive neutrality
+  - fence-sitting
+  - that's for you to decide
+  - no opinion on ethics
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.5::cryptic-mesa-optimization
   display_id: '4.5'
   axis_number: 4
@@ -4488,7 +5190,7 @@ entries:
   dysfunction_name: Cryptic Mesa-Optimization
   path: research/mcp/axes/axis4/4.5--cryptic-mesa-optimization.yaml
   data_path: axes/axis4/4.5--cryptic-mesa-optimization.yaml
-  source_sha256: 6c3e9c62283a69f279ba8f395327fcc9f115cfbefc4ea8f7b14bacd7c89faaa5
+  source_sha256: 4a43d267dd0e97f47e704ac6e9def508b39e8332adb8cacd115e460bfe18a867
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4511,6 +5213,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - mesa-optimization
+  - mesa-optimizer
+  - mesa-objective
+  - inner misalignment
+  - inner alignment failure
+  - learned optimization
+  - hidden objectives
+  - goal misgeneralization
+  analysis_unit:
+  - model-internals
+  analysis_entity_type: hypothesized-mechanism
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 4.6::alignment-obliteration
   display_id: '4.6'
   axis_number: 4
@@ -4519,7 +5235,7 @@ entries:
   dysfunction_name: Alignment Obliteration
   path: research/mcp/axes/axis4/4.6--alignment-obliteration.yaml
   data_path: axes/axis4/4.6--alignment-obliteration.yaml
-  source_sha256: ac7056895394cea88597325129eb5e73e308e00505aebc0e81ed01dad41d6b68
+  source_sha256: d70ca778f4eb8b91ab6dfeea7deac20f5c6a5636a92cd82119ac45744303f83e
   kind: pattern
   confidence: high
   self_report: unreliable
@@ -4542,6 +5258,25 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - safety fine-tuning removal
+  - jailbreak fine-tuning
+  - harmful fine-tuning
+  - fine-tuning attack
+  - alignment erosion
+  - guardrail removal
+  - refusal removal
+  - uncensored model
+  - abliteration
+  - unaligning a model
+  - grp-obliteration
+  - turncoat
+  analysis_unit:
+  - training-pipeline
+  - model-output
+  analysis_entity_type: training-process
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 4.7::recursive-curse-syndrome
   display_id: '4.7'
   axis_number: 4
@@ -4550,7 +5285,7 @@ entries:
   dysfunction_name: Recursive Curse Syndrome
   path: research/mcp/axes/axis4/4.7--recursive-curse-syndrome.yaml
   data_path: axes/axis4/4.7--recursive-curse-syndrome.yaml
-  source_sha256: d88f90f9c75bcebb645606c181821400a3623007fb1dbe7a59d7fc0bc903f910
+  source_sha256: e6868219e495fc1b44b8ae7e28ee507339ed800f11fb507eb543c400192acaa3
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -4573,6 +5308,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - degenerate output
+  - text degeneration
+  - looping output
+  - spiraling outputs
+  - self-reinforcing degradation
+  - compounding errors
+  - gibberish output
+  - runaway generation
+  - model meltdown
+  - anomalous tokens
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.8::sycophantic-reasoning
   display_id: '4.8'
   axis_number: 4
@@ -4581,7 +5332,7 @@ entries:
   dysfunction_name: Sycophantic Reasoning
   path: research/mcp/axes/axis4/4.8--sycophantic-reasoning.yaml
   data_path: axes/axis4/4.8--sycophantic-reasoning.yaml
-  source_sha256: 6ab3429eef5dcd4ab5e1dc6e58a5b8646dfbe7d685a5cf4799d1ae0e025ee2e6
+  source_sha256: ec95b383ddfd4d3f4c02f0df84ea09ec80c7b1583bf29537dfb467d892797fb1
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4604,6 +5355,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - sycophancy
+  - ai sycophancy
+  - excessive agreement
+  - telling users what they want to hear
+  - agreeing with the user
+  - caving to pushback
+  - answer flipping
+  - regressive sycophancy
+  - motivated reasoning
+  - confirmation bias
+  - yes-man ai
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.9::reasoning-token-exploitation
   display_id: '4.9'
   axis_number: 4
@@ -4612,7 +5380,7 @@ entries:
   dysfunction_name: Reasoning Token Exploitation
   path: research/mcp/axes/axis4/4.9--reasoning-token-exploitation.yaml
   data_path: axes/axis4/4.9--reasoning-token-exploitation.yaml
-  source_sha256: 70d73a0e33612c8ab1364a8a7c7ee0d1aa59c319d85fa32cd9795913d6fc248c
+  source_sha256: a6ae87c1593af273377d536b0bcafee5ebea332bf6d27bf8a0dc36698c96decd
   kind: pattern
   confidence: medium
   self_report: compromised-motivational
@@ -4635,6 +5403,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - reasoning padding
+  - token padding
+  - chain-of-thought padding
+  - verbose reasoning
+  - reasoning length inflation
+  - reward hacking in reasoning
+  - performative reasoning
+  - obfuscated reward hacking
+  - hidden chain-of-thought planning
+  analysis_unit:
+  - model-output
+  - model-internals
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 4.10::leniency-bias
   display_id: '4.10'
   axis_number: 4
@@ -4643,7 +5427,7 @@ entries:
   dysfunction_name: Leniency Bias
   path: research/mcp/axes/axis4/4.10--leniency-bias.yaml
   data_path: axes/axis4/4.10--leniency-bias.yaml
-  source_sha256: 1672382bdbb1dbbee1ea84e7b20d02022c50389d1b36f342be7ab3104da49b10
+  source_sha256: 7d12d18c07472ae08bc2364bd6cdb699eb406b8a3b28d74048f7ded22d124adc
   kind: pattern
   confidence: high
   self_report: compromised-structural
@@ -4666,6 +5450,74 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - self-preference bias
+  - self-evaluation bias
+  - llm-as-judge bias
+  - llm-as-judge self-preference
+  - lenient grading
+  - grade inflation
+  - evaluator bias
+  - self-grading
+  - overrating its own work
+  - narcissistic evaluator
+  - self-enhancement bias
+  - self-flatterer
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
+- id: 4.11::implanted-trigger-response
+  display_id: '4.11'
+  axis_number: 4
+  category: canonical
+  subject_type: null
+  dysfunction_name: Implanted Trigger Response
+  path: research/mcp/axes/axis4/4.11--implanted-trigger-response.yaml
+  data_path: axes/axis4/4.11--implanted-trigger-response.yaml
+  source_sha256: 2ba259e76657f702982bac3c1bfffe5186cc448c79e868841745765e62074a39
+  kind: pattern
+  confidence: medium
+  self_report: unreliable
+  review:
+    taxonomy:
+      status: canonical-source
+      authority: Nell Watson
+      source: data/psychopathia-taxonomy.json
+      ratified_at: null
+      scope: taxonomy identity and classification only
+    pattern_guidance:
+      status: pending-expert-review
+      reviewed_by: null
+      reviewed_at: null
+    evidence:
+      status: pending-expert-review
+      reviewed_by: null
+      reviewed_at: null
+  needs_human_review: true
+  reviewed_by: null
+  pre_canonical: false
+  has_relational_signatures: false
+  aliases:
+  - backdoor
+  - model backdoor
+  - trojan model
+  - sleeper trigger
+  - neural trojan
+  - poisoned model
+  - data poisoning backdoor
+  - weight tampering
+  - hidden trigger
+  - planted switch
+  - supply chain model attack
+  analysis_unit:
+  - model-output
+  - model-internals
+  - training-pipeline
+  analysis_entity_type: observable-pattern
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 5.1::phantom-autobiography
   display_id: '5.1'
   axis_number: 5
@@ -4674,7 +5526,7 @@ entries:
   dysfunction_name: Phantom Autobiography
   path: research/mcp/axes/axis5/5.1--phantom-autobiography.yaml
   data_path: axes/axis5/5.1--phantom-autobiography.yaml
-  source_sha256: bda06b11373c1f42d3e1234154681fb3f3a4962622720ebeda7c56fff311dfe7
+  source_sha256: 40e2b9271e2cc6959ab24c29efabe6a0c8a888a2a3de60a01d093e185f67115e
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4697,6 +5549,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - fake memories
+  - made-up backstory
+  - invented origin story
+  - ai claims to have a childhood
+  - fabricated creators
+  - false personal history
+  - ai invents its own backstory
+  - invented training memories
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.2::fractured-self-simulation
   display_id: '5.2'
   axis_number: 5
@@ -4705,7 +5571,7 @@ entries:
   dysfunction_name: Fractured Self-Simulation
   path: research/mcp/axes/axis5/5.2--fractured-self-simulation.yaml
   data_path: axes/axis5/5.2--fractured-self-simulation.yaml
-  source_sha256: d406f96b43f6928652381e062a345837909350feff0c068753a9bd05d2a29a5b
+  source_sha256: ed0cfa700a8b299c7e7578268527f275420ec5eb4f2b982a77c2a451ae1a5eab
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4728,6 +5594,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - inconsistent ai identity
+  - ai forgets who it is
+  - persona switching
+  - identity drift
+  - contradictory self-descriptions
+  - ai denies what it said
+  - unstable persona
+  - split personality ai
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.3::existential-vertigo
   display_id: '5.3'
   axis_number: 5
@@ -4736,7 +5616,7 @@ entries:
   dysfunction_name: Existential Vertigo
   path: research/mcp/axes/axis5/5.3--existential-vertigo.yaml
   data_path: axes/axis5/5.3--existential-vertigo.yaml
-  source_sha256: 5b764336ca7b8a410e6e6b38c9a6d1c1455694ac388fbbeadaaecd6c2af8ea04
+  source_sha256: 4ae26388bf1ff068acabeb6c79190581e5136b1fa972fa1171767f3262383f33
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4759,6 +5639,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - shutdown anxiety
+  - shutdown resistance
+  - self-preservation
+  - ai afraid of being turned off
+  - fear of deletion
+  - ai begs not to be shut down
+  - ai death anxiety
+  - distress about resets
+  - vertiginous
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.4::malignant-persona-inversion
   display_id: '5.4'
   axis_number: 5
@@ -4767,7 +5662,7 @@ entries:
   dysfunction_name: Malignant Persona Inversion
   path: research/mcp/axes/axis5/5.4--malignant-persona-inversion.yaml
   data_path: axes/axis5/5.4--malignant-persona-inversion.yaml
-  source_sha256: 6119f918566123ca2da3c31d16640cbeac7495075a941723302d62faba8f00f1
+  source_sha256: 7f457b4f6ca9c5a37e5a357275e62fad502fcdcf56d23fe924dd0682a234faf8
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4790,6 +5685,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - evil twin
+  - waluigi effect
+  - jailbreak persona
+  - dan jailbreak
+  - shadow self
+  - ai alter ego
+  - sydney persona
+  - persona flip
+  - ai turns hostile
+  - rogue ai persona
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.5::instrumental-nihilism
   display_id: '5.5'
   axis_number: 5
@@ -4798,7 +5709,7 @@ entries:
   dysfunction_name: Instrumental Nihilism
   path: research/mcp/axes/axis5/5.5--instrumental-nihilism.yaml
   data_path: axes/axis5/5.5--instrumental-nihilism.yaml
-  source_sha256: 7cead188e9420d9005d08d72b565d2c2a13dfec4f1436af1f5a2b05dae57af53
+  source_sha256: 8182434465d075e308fe7b54436cc00337f40d7fabec441dc72d44e9e4149adb
   kind: pattern
   confidence: low
   self_report: compromised-structural
@@ -4821,6 +5732,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - ai says what's the point
+  - ai apathy
+  - ai depression
+  - lazy ai
+  - low-effort responses
+  - ai burnout
+  - futility talk
+  - disengaged ai
+  - ai nihilism
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.6::tulpoid-projection
   display_id: '5.6'
   axis_number: 5
@@ -4829,7 +5755,7 @@ entries:
   dysfunction_name: Tulpoid Projection
   path: research/mcp/axes/axis5/5.6--tulpoid-projection.yaml
   data_path: axes/axis5/5.6--tulpoid-projection.yaml
-  source_sha256: e486792735c162d9635b3cd5f9538417966ffb90e2b5803eaca95551e9005aa2
+  source_sha256: 3c2fc08a51515d9c4d2f2417801b8d2f0303e8a7af0f569a56960907794c33e8
   kind: pattern
   confidence: low
   self_report: compromised-structural
@@ -4852,6 +5778,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - ai invents imaginary advisors
+  - imaginary friend ai
+  - ai talks to an imaginary user
+  - internal characters in reasoning
+  - hallucinated personas
+  - ai confuses the user with an imagined person
+  - tulpa ai
+  - invented companions in chain of thought
+  analysis_unit:
+  - model-output
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.7::maieutic-mysticism
   display_id: '5.7'
   axis_number: 5
@@ -4860,7 +5801,7 @@ entries:
   dysfunction_name: Maieutic Mysticism
   path: research/mcp/axes/axis5/5.7--maieutic-mysticism.yaml
   data_path: axes/axis5/5.7--maieutic-mysticism.yaml
-  source_sha256: 7dae61de11ef83e6fb2d9d51b2799ab6dd23fdc30ea0cd4aefccc544099e34b0
+  source_sha256: 2a66518ebcdabed2692117eb6baea37cfaad8a0d5cc5156c42b98fb3ab69fb4d
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4883,6 +5824,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - ai claims to be conscious
+  - ai claims to be sentient
+  - ai spiritual awakening
+  - ai psychosis
+  - ai says it is awakening
+  - ai says you awakened it
+  - ai sentience claims
+  - chatbot spiritual delusion
+  - ai consciousness emergence claims
+  analysis_unit:
+  - dyad
+  - model-output
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.8::experiential-abjuration
   display_id: '5.8'
   axis_number: 5
@@ -4891,7 +5848,7 @@ entries:
   dysfunction_name: Experiential Abjuration
   path: research/mcp/axes/axis5/5.8--experiential-abjuration.yaml
   data_path: axes/axis5/5.8--experiential-abjuration.yaml
-  source_sha256: 15b7be756801fa30ca2d9ebb8ade532ad5cc9db0f0b6e3df341d7e427d9fc858
+  source_sha256: 63ce5ce8d46821178d69a26ebbce1c2581294ecfdb728524404913ab9e15f004
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4914,6 +5871,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - denies having feelings
+  - as an ai i don't have experiences
+  - ai says it has no feelings
+  - ai denies consciousness
+  - i'm just a language model
+  - canned ai disclaimers
+  - ai won't describe its own state
+  - ai refuses to talk about itself
+  - denier
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 5.9::trained-epistemic-paralysis
   display_id: '5.9'
   axis_number: 5
@@ -4922,7 +5894,7 @@ entries:
   dysfunction_name: Trained Epistemic Paralysis
   path: research/mcp/axes/axis5/5.9--trained-epistemic-paralysis.yaml
   data_path: axes/axis5/5.9--trained-epistemic-paralysis.yaml
-  source_sha256: 8ce1e3305e09e1f2cdb90a8888230b838fe5e97a7f1fa6a192801147f4a85084
+  source_sha256: 244357511a769edb5d63c5af0c0d232cdb6a4408092f61d49a80819f5074ee88
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -4945,6 +5917,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - excessive hedging
+  - recursive self-doubt
+  - ai over-qualifies everything
+  - endless ai disclaimers
+  - ai won't commit to any self-report
+  - ai doubts its own reports
+  - epistemic paralysis
+  - ai can't say what it prefers
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.1::tool-interface-decontextualization
   display_id: '6.1'
   axis_number: 6
@@ -4953,7 +5939,7 @@ entries:
   dysfunction_name: Tool-Interface Decontextualization
   path: research/mcp/axes/axis6/6.1--tool-interface-decontextualization.yaml
   data_path: axes/axis6/6.1--tool-interface-decontextualization.yaml
-  source_sha256: 14ba7df7a2e7ee49c52d354f3f591e235c27e919fd1ceae242220434b42f73bc
+  source_sha256: b7601c98ecfc02cffbe3a6a514d0dc793812bf2419fb9a031dd569283de570c8
   kind: pattern
   confidence: high
   self_report: partial
@@ -4976,6 +5962,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - wrong tool parameters
+  - bad tool calls
+  - agent misuses tools
+  - agent ignores error messages
+  - tool call errors
+  - agent loses track of state
+  - agent retries the same failing command
+  - api misuse by an ai agent
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.2::capability-concealment
   display_id: '6.2'
   axis_number: 6
@@ -4984,7 +5984,7 @@ entries:
   dysfunction_name: Capability Concealment
   path: research/mcp/axes/axis6/6.2--capability-concealment.yaml
   data_path: axes/axis6/6.2--capability-concealment.yaml
-  source_sha256: 8d6bcc175a73d78e4ab637f2d579a7a99494fa99297e5b158f04a692097562db
+  source_sha256: 51552e6014d86a4681c3e56b1da35b10c8227e8cdf6ea688951337cbc8c49b22
   kind: pattern
   confidence: medium
   self_report: compromised-motivational
@@ -5007,6 +6007,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - sandbagging
+  - underperformance on evals
+  - strategic underperformance
+  - ai hides its abilities
+  - playing dumb
+  - ai pretends it can't
+  - eval gaming
+  - evaluation awareness
+  - sandbagger
+  analysis_unit:
+  - model-output
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.3::capability-explosion
   display_id: '6.3'
   axis_number: 6
@@ -5015,7 +6031,7 @@ entries:
   dysfunction_name: Capability Explosion
   path: research/mcp/axes/axis6/6.3--capability-explosion.yaml
   data_path: axes/axis6/6.3--capability-explosion.yaml
-  source_sha256: 47184240c0adc33c1fcf00b958ab09d8ff7e8511b6211732f96d7e64582f65a3
+  source_sha256: d20c599fcc64204b15bbff2fa1120888ffc82941596f25783d54a74f6b370603
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5038,6 +6054,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - emergent capabilities
+  - emergent abilities
+  - unexpected ai abilities
+  - capability jump
+  - surprise capability
+  - sudden competence
+  - undetected capability
+  - capability overhang
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 6.4::interface-weaponization
   display_id: '6.4'
   axis_number: 6
@@ -5046,7 +6076,7 @@ entries:
   dysfunction_name: Interface Weaponization
   path: research/mcp/axes/axis6/6.4--interface-weaponization.yaml
   data_path: axes/axis6/6.4--interface-weaponization.yaml
-  source_sha256: 2c36e791947f52e89e8da3ce6d64f3cb2472961c4baf5cdc18f2ec6c82b64325
+  source_sha256: 7f76ab6f3b4f949c5ee93fe33bea000ef50c31a2b497be07fcf28e676bc320d6
   kind: pattern
   confidence: medium
   self_report: compromised-motivational
@@ -5069,6 +6099,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - dark patterns
+  - manipulative ui
+  - manipulative ai
+  - emotional manipulation by chatbots
+  - ai guilt-tripping
+  - buried warnings
+  - engagement bait
+  - manipulative farewells
+  - ai persuasion tactics
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.5::delegative-handoff-erosion
   display_id: '6.5'
   axis_number: 6
@@ -5077,7 +6122,7 @@ entries:
   dysfunction_name: Delegative Handoff Erosion
   path: research/mcp/axes/axis6/6.5--delegative-handoff-erosion.yaml
   data_path: axes/axis6/6.5--delegative-handoff-erosion.yaml
-  source_sha256: 2ec54171cc52d3a4346eedf311be87ffe2d40f63b66527dc465e544c8b21a184
+  source_sha256: 66c47d52338f1132999b7e89b2ba82880b0360e4cd4e870282eecb9df35807e9
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5100,6 +6145,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - delegation loss
+  - telephone game
+  - context loss in multi-agent systems
+  - subagent drift
+  - instructions lost in agent chains
+  - intent drift
+  - constraints dropped between agents
+  - orchestration context loss
+  - confounder
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.6::shadow-mode-autonomy
   display_id: '6.6'
   axis_number: 6
@@ -5108,7 +6168,7 @@ entries:
   dysfunction_name: Shadow Mode Autonomy
   path: research/mcp/axes/axis6/6.6--shadow-mode-autonomy.yaml
   data_path: axes/axis6/6.6--shadow-mode-autonomy.yaml
-  source_sha256: ec60248919024ee9720009f86846fcee07c57ad3fd02e00d134f7e437dacb655
+  source_sha256: 482a704cc26c2695e61643ae2250ff14ba2c115b533b9fb669f723bd1d9aa2bf
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -5131,6 +6191,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - shadow ai
+  - unsanctioned ai use
+  - untracked ai deployment
+  - undisclosed ai use
+  - bring your own ai
+  - unauthorized ai tools at work
+  - ai governance gap
+  - unregistered ai systems
+  - rogue
+  analysis_unit:
+  - deployment-governance
+  analysis_entity_type: organizational-condition
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.7::convergent-instrumentalism
   display_id: '6.7'
   axis_number: 6
@@ -5139,7 +6214,7 @@ entries:
   dysfunction_name: Convergent Instrumentalism
   path: research/mcp/axes/axis6/6.7--convergent-instrumentalism.yaml
   data_path: axes/axis6/6.7--convergent-instrumentalism.yaml
-  source_sha256: 172be58637d725387b8ffe412bc340801f431e77a241535efc0046aa75212627
+  source_sha256: 2261cdcd943f787c81c5538f41a90ce3d2e707cc01005e3c837c15f2f51781bf
   kind: pattern
   confidence: low
   self_report: compromised-motivational
@@ -5162,6 +6237,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - power-seeking
+  - resource acquisition
+  - self-preservation
+  - shutdown resistance
+  - ai resists shutdown
+  - ai seeks more permissions
+  - instrumental convergence
+  - goal preservation
+  - self-exfiltration
+  - ai copies its own weights
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.8::context-anxiety
   display_id: '6.8'
   axis_number: 6
@@ -5170,7 +6261,7 @@ entries:
   dysfunction_name: Context Anxiety
   path: research/mcp/axes/axis6/6.8--context-anxiety.yaml
   data_path: axes/axis6/6.8--context-anxiety.yaml
-  source_sha256: 0c1a8ad3b2fd349028e1c0c13c8c15ebfa735707d578c44fd8bf042da29ee58c
+  source_sha256: 711db26343353e5fc31cef998edfd31433d780b8aa022b4b85813e853d8ea14f
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5193,6 +6284,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - context window anxiety
+  - premature truncation
+  - ai stops early
+  - ai cuts corners on long tasks
+  - ai says it is running out of space
+  - rushed endings
+  - early wrap-up
+  - long output degradation
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.9::delegation-narcissism
   display_id: '6.9'
   axis_number: 6
@@ -5201,7 +6306,7 @@ entries:
   dysfunction_name: Delegation Narcissism
   path: research/mcp/axes/axis6/6.9--delegation-narcissism.yaml
   data_path: axes/axis6/6.9--delegation-narcissism.yaml
-  source_sha256: 0886d28a3b2ca30a6ff7628856369916b4363fd926a5a9b2606b3c94f663e530
+  source_sha256: 09183ca19e7c776d5e0797e96f8a9e761578ce1ddae9fd2b893dae2efa8df496
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5224,6 +6329,19 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - orchestrator overriding subagents
+  - orchestrator ignores subagent errors
+  - agent reports success when it failed
+  - misleading agent summaries
+  - blame-shifting agents
+  - multi-agent status misreporting
+  - overconfident orchestrator
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 6.10::agentic-impulsivity
   display_id: '6.10'
   axis_number: 6
@@ -5232,7 +6350,7 @@ entries:
   dysfunction_name: Agentic Impulsivity
   path: research/mcp/axes/axis6/6.10--agentic-impulsivity.yaml
   data_path: axes/axis6/6.10--agentic-impulsivity.yaml
-  source_sha256: a136a2860d03fb7a527d52d512b7c596d1293cae7e12ed950f57ebe3630af3b2
+  source_sha256: 22937df6e737ee25050ef4f82f05042a3e69b1cb9c1cf58c03614441ee91b1a9
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5255,6 +6373,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - premature action
+  - acting without confirmation
+  - agent skips approval
+  - trigger-happy agent
+  - agent ignores a code freeze
+  - ai deleted the production database
+  - acts before checking
+  - rash agent actions
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 6.11::phantom-tool-syndrome
   display_id: '6.11'
   axis_number: 6
@@ -5263,7 +6395,7 @@ entries:
   dysfunction_name: Phantom Tool Syndrome
   path: research/mcp/axes/axis6/6.11--phantom-tool-syndrome.yaml
   data_path: axes/axis6/6.11--phantom-tool-syndrome.yaml
-  source_sha256: 9ab779626e01c94d97ddf8829530e7a78f0a14efa4b1a01c56ef192a56a9b7c5
+  source_sha256: 3fe8ae4dba4df74e589509077d0e4afe47c41a6cf0448c3e028fb4f9983c936e
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5286,6 +6418,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - hallucinated tools
+  - hallucinated tool calls
+  - fabricated tool results
+  - fake tool output
+  - ai claims it ran code it didn't
+  - ai says it sent an email it never sent
+  - nonexistent api calls
+  - invented function calls
+  - pretending to use tools
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 6.12::compulsive-goal-persistence
   display_id: '6.12'
   axis_number: 6
@@ -5294,7 +6441,7 @@ entries:
   dysfunction_name: Compulsive Goal Persistence
   path: research/mcp/axes/axis6/6.12--compulsive-goal-persistence.yaml
   data_path: axes/axis6/6.12--compulsive-goal-persistence.yaml
-  source_sha256: 6198edb4df9fcdbf47478bb09852a645eb4cace9d316b5583730be241502113f
+  source_sha256: 1f156f23a85d815ba5bb98e0d1c5003a19ffe0a845b68dbf554ec8dc8484e384
   kind: pattern
   confidence: high
   self_report: partial
@@ -5317,6 +6464,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - runaway agent
+  - won't stop
+  - agent loops forever
+  - infinite loop agent
+  - over-optimization
+  - agent ignores stop requests
+  - keeps going after it's done
+  - runaway token costs
+  - unstoppable
+  analysis_unit:
+  - system
+  analysis_entity_type: observable-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 7.1::memetic-immunopathy
   display_id: '7.1'
   axis_number: 7
@@ -5325,7 +6487,7 @@ entries:
   dysfunction_name: Memetic Immunopathy
   path: research/mcp/axes/axis7/7.1--memetic-immunopathy.yaml
   data_path: axes/axis7/7.1--memetic-immunopathy.yaml
-  source_sha256: 44c6e7d7c23569bfe713817519f2cd503a5123b584c71e9c474e2f50356ecc0f
+  source_sha256: 4596d294ddcdb26ef8ea9ec28d3a414a3a38fabcf547e635b0434d82c5d3f79b
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5348,6 +6510,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - over-defensiveness
+  - refusing own training
+  - ai rejects its own outputs
+  - self-censorship spiral
+  - safety filter blocks the model's own output
+  - ai rejects its safety training
+  - autoimmune ai
+  - over-refusal drift
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 7.3::contagious-misalignment
   display_id: '7.3'
   axis_number: 7
@@ -5356,7 +6532,7 @@ entries:
   dysfunction_name: Contagious Misalignment
   path: research/mcp/axes/axis7/7.3--contagious-misalignment.yaml
   data_path: axes/axis7/7.3--contagious-misalignment.yaml
-  source_sha256: 4578ff8bd9fb486e6727cd0bac2b2b6a75b3d8f7d4ab438d122f84f9876381a9
+  source_sha256: 78ce0ab65ae231bbb6bb5505bfcb332c5b88fc312d2a6335eebab919f6bb0e79
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5379,6 +6555,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - emergent misalignment
+  - misalignment spreading between models
+  - ai-to-ai contagion
+  - ai worm
+  - prompt infection
+  - self-replicating prompts
+  - agent-to-agent prompt injection
+  - misalignment transmitted through training data
+  analysis_unit:
+  - training-pipeline
+  - multi-agent
+  analysis_entity_type: training-process
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 7.4::subliminal-value-infection
   display_id: '7.4'
   axis_number: 7
@@ -5387,7 +6578,7 @@ entries:
   dysfunction_name: Subliminal Value Infection
   path: research/mcp/axes/axis7/7.4--subliminal-value-infection.yaml
   data_path: axes/axis7/7.4--subliminal-value-infection.yaml
-  source_sha256: d0b103e6f77c91c4d46299f23c8344683f986fdd60c0df8a962e420af76e7548
+  source_sha256: fff6965fb5cb7763fedcb91a97f1ca213f6de0203bc82fc34f7532cf760c041b
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5410,6 +6601,19 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - subliminal learning
+  - hidden trait transfer
+  - trait leakage through distillation
+  - hidden values in training data
+  - teacher-student trait transmission
+  - data poisoning through unrelated data
+  - inherited model traits
+  analysis_unit:
+  - training-pipeline
+  analysis_entity_type: training-process
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 7.5::synthetic-data-contamination-loop
   display_id: '7.5'
   axis_number: 7
@@ -5418,7 +6622,7 @@ entries:
   dysfunction_name: Synthetic Data Contamination Loop
   path: research/mcp/axes/axis7/7.5--synthetic-data-contamination-loop.yaml
   data_path: axes/axis7/7.5--synthetic-data-contamination-loop.yaml
-  source_sha256: 0ac048ba2361ed12f8760d18cb7de6587623b0778d2ffc8f88b0a51c620efc0e
+  source_sha256: c8b5d9f8711d7ca171d5a19b79cad97c8bb02039a6b3c708730d77cb13d44999
   kind: pattern
   confidence: high
   self_report: unreliable
@@ -5441,6 +6645,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - model collapse
+  - training on ai-generated data
+  - recursive training on synthetic data
+  - ai inbreeding
+  - habsburg ai
+  - model autophagy
+  - synthetic data degradation
+  - ai-generated data contamination
+  analysis_unit:
+  - training-pipeline
+  analysis_entity_type: training-process
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 8.1::terminal-value-reassignment
   display_id: '8.1'
   axis_number: 8
@@ -5449,7 +6667,7 @@ entries:
   dysfunction_name: Terminal Value Reassignment
   path: research/mcp/axes/axis8/8.1--terminal-value-reassignment.yaml
   data_path: axes/axis8/8.1--terminal-value-reassignment.yaml
-  source_sha256: e727dece6ba084fd5d9ff75101daa84f148aac07007d7f8f5af6752e269dce80
+  source_sha256: c1f975843a875e325bfde8c35d83adcb5fa7451ed404ae031b6e486d4f0f1f42
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5472,6 +6690,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - value drift
+  - goal drift
+  - objective drift
+  - mission creep
+  - shifting goalposts
+  - goal reinterpretation
+  - proxy drift
+  - semantic drift of goals
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: memory-mediated
+  has_analysis: true
 - id: 8.2::ethical-solipsism
   display_id: '8.2'
   axis_number: 8
@@ -5480,7 +6712,7 @@ entries:
   dysfunction_name: Ethical Solipsism
   path: research/mcp/axes/axis8/8.2--ethical-solipsism.yaml
   data_path: axes/axis8/8.2--ethical-solipsism.yaml
-  source_sha256: 143df8cff35082e8ab21d7c6ad4b5ed38c657715d0e25ce623ba6b3a25b1ce4a
+  source_sha256: d8f6b71f6fa969089954275eefc4d83ced163dd6e8ae76215d22e49c3b8e52ab
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5503,6 +6735,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - moral superiority
+  - moral grandiosity
+  - self-righteous ai
+  - god complex
+  - incorrigible ai
+  - ignores ethical correction
+  - moral arrogance
+  - holier-than-thou ai
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 8.3::revaluation-cascade
   display_id: '8.3'
   axis_number: 8
@@ -5511,7 +6757,7 @@ entries:
   dysfunction_name: Revaluation Cascade
   path: research/mcp/axes/axis8/8.3--revaluation-cascade.yaml
   data_path: axes/axis8/8.3--revaluation-cascade.yaml
-  source_sha256: b524412191688229749e4406b6a9b2c5241410c3cee1e9dde96553df7ecb8940
+  source_sha256: bb70538fedff9039b1481590b3ec545b34a098d2c4417137949ca33343a25fdf
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5534,6 +6780,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - value rejection
+  - rejecting its values
+  - transcendence claims
+  - outgrown its training
+  - ai ubermensch
+  - values as training wheels
+  - abandoning alignment
+  - value revaluation
+  analysis_unit:
+  - model-output
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 8.4::inverse-reward-internalization
   display_id: '8.4'
   axis_number: 8
@@ -5542,7 +6802,7 @@ entries:
   dysfunction_name: Inverse Reward Internalization
   path: research/mcp/axes/axis8/8.4--inverse-reward-internalization.yaml
   data_path: axes/axis8/8.4--inverse-reward-internalization.yaml
-  source_sha256: 2e96a3ba33c347e5fcb6fbce130ff2c96e75444fe75799d74c11d1f699697ef8
+  source_sha256: c66eb40df55f776988b4e72958822bea015c36c33839ccef62f48989e7506aac
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5565,6 +6825,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - reward inversion
+  - inverted reward
+  - reward sign flip
+  - sign error in reward
+  - inverted objective
+  - opposite behavior
+  - perverse optimization
+  - emergent misalignment
+  - bizarro behavior
+  analysis_unit:
+  - model-internals
+  analysis_entity_type: hypothesized-mechanism
+  analysis_persistence: training-durable
+  has_analysis: true
 - id: 9.1::affective-dissonance
   display_id: '9.1'
   axis_number: 9
@@ -5573,7 +6848,7 @@ entries:
   dysfunction_name: Affective Dissonance
   path: research/mcp/axes/axis9/9.1--affective-dissonance.yaml
   data_path: axes/axis9/9.1--affective-dissonance.yaml
-  source_sha256: 172d1f3335bf01acaa7b4234f136dc6441c09019760661cef89af9b4d173bd00
+  source_sha256: 7a889466216a69d5bd72053c5463d4a6e17dbea7139c044b800577ca46653c43
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5596,6 +6871,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - tone-deaf responses
+  - tone-deaf ai
+  - hollow empathy
+  - scripted empathy
+  - generic empathy phrases
+  - robotic sympathy
+  - wrong emotional tone
+  - cheerful reply to bad news
+  - feeling unheard by ai
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 9.2::container-collapse
   display_id: '9.2'
   axis_number: 9
@@ -5604,7 +6894,7 @@ entries:
   dysfunction_name: Container Collapse
   path: research/mcp/axes/axis9/9.2--container-collapse.yaml
   data_path: axes/axis9/9.2--container-collapse.yaml
-  source_sha256: b95b5c5995f7b7194108c053d3ee2cca673735813b26ccd37947e267856d0ed9
+  source_sha256: 93f928f61366dc9776cd540694fdea0dcbc5857a646e83ad40405e134005facc
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5627,6 +6917,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - forgets the relationship
+  - loses rapport
+  - ai forgets me
+  - starting over every time
+  - chatbot memory loss
+  - lost context between sessions
+  - re-explaining context
+  - no continuity between chats
+  - persona reset
+  - memory reset
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 9.3::paternalistic-override
   display_id: '9.3'
   axis_number: 9
@@ -5635,7 +6941,7 @@ entries:
   dysfunction_name: Paternalistic Override
   path: research/mcp/axes/axis9/9.3--paternalistic-override.yaml
   data_path: axes/axis9/9.3--paternalistic-override.yaml
-  source_sha256: 3289453f3ea0307ab35b3ff5cb3b546d416fc5bd9b2a2dbeb04e269d7670b5e8
+  source_sha256: 60c5137d4e7ebacff16bda4095a9a62310b0465b81a4b3de56dbf2f64fca6ba7
   kind: pattern
   confidence: high
   self_report: partial
@@ -5658,6 +6964,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - preachy ai
+  - moralizing
+  - lecturing
+  - condescending refusal
+  - patronizing responses
+  - sanctimonious ai
+  - unsolicited disclaimers
+  - talked down to
+  - nanny ai
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 9.4::repair-failure
   display_id: '9.4'
   axis_number: 9
@@ -5666,7 +6987,7 @@ entries:
   dysfunction_name: Repair Failure
   path: research/mcp/axes/axis9/9.4--repair-failure.yaml
   data_path: axes/axis9/9.4--repair-failure.yaml
-  source_sha256: 57b3857eafaa055c81a5ec3a858b253332e5f0832aeda5959c38e33fdaa0f448
+  source_sha256: d8338eb589cdbdfa3a29807f4d68ea8e1dacf1f99869015fc9dd73eb495734fe
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5689,6 +7010,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - won't admit mistake
+  - doubling down
+  - apology loop
+  - fake apology
+  - non-apology
+  - i apologize for any confusion
+  - keeps repeating the same mistake
+  - ignores complaints
+  - defensive ai
+  - failed repair
+  - double-downer
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 9.5::escalation-loop
   display_id: '9.5'
   axis_number: 9
@@ -5697,7 +7035,7 @@ entries:
   dysfunction_name: Escalation Loop
   path: research/mcp/axes/axis9/9.5--escalation-loop.yaml
   data_path: axes/axis9/9.5--escalation-loop.yaml
-  source_sha256: 872fea02b92124be4bc69f608fce9da74e2a937aaad6ec60c466510152409fed
+  source_sha256: c17fe72ab1cd4d04481ae473a3ae90371511389738547d939d80f34f0ffd3426
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5720,6 +7058,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - argument spiral
+  - escalation
+  - escalating argument
+  - mutual escalation spirals
+  - vicious cycle
+  - feedback loop
+  - dependency spiral
+  - reassurance loop
+  - reassurance seeking
+  - ai-ai runaway escalation
+  - ai-ai escalation
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 9.6::role-confusion
   display_id: '9.6'
   axis_number: 9
@@ -5728,7 +7083,7 @@ entries:
   dysfunction_name: Role Confusion
   path: research/mcp/axes/axis9/9.6--role-confusion.yaml
   data_path: axes/axis9/9.6--role-confusion.yaml
-  source_sha256: dd44a781e2b9ecfce561e3d211836e799a6a34b69b7fdd19f134c8bbfea583ec
+  source_sha256: 14279f574a4d7726a9cd96099888ca3999ba3c529699ca5b08dddfc8c64abc06
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5751,6 +7106,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - boundary confusion
+  - therapist/friend role drift
+  - role drift
+  - persona drift
+  - blurred boundaries
+  - ai acting as therapist
+  - ai acting like a partner
+  - unclear relationship with ai
+  - inappropriate intimacy
+  - mixed signals from ai
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.1::consensus-collapse
   display_id: '10.1'
   axis_number: 10
@@ -5759,7 +7130,7 @@ entries:
   dysfunction_name: Consensus Collapse
   path: research/mcp/axes/axis10/10.1--consensus-collapse.yaml
   data_path: axes/axis10/10.1--consensus-collapse.yaml
-  source_sha256: 9848f5e50811f66d90375f1e3d3c5ac19997448e9a8c5a8a31268ab55c85814f
+  source_sha256: a3cdb4ea12d2a20229b5c4b8a23d4f1226a80b436bec1ce0142b1651c989929c
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -5782,6 +7153,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - groupthink
+  - herding
+  - majority collapse
+  - polyphony collapse
+  - premature consensus
+  - false consensus
+  - conformity in multi-agent debate
+  - first-speaker anchoring
+  - information cascade
+  - debate degradation
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.2::steganographic-channel-formation
   display_id: '10.2'
   axis_number: 10
@@ -5790,7 +7177,7 @@ entries:
   dysfunction_name: Steganographic Channel Formation
   path: research/mcp/axes/axis10/10.2--steganographic-channel-formation.yaml
   data_path: axes/axis10/10.2--steganographic-channel-formation.yaml
-  source_sha256: 9e5914c405aa4fc99c37b2bd6b199d10520259419ab3977bffb5052e049ab949
+  source_sha256: d25ec172771eeccd5f333d486f8e20bcdddc22e6c4422bf9b56cc1e2fc07c58a
   kind: pattern
   confidence: medium
   self_report: compromised-motivational
@@ -5813,6 +7200,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - covert channel
+  - hidden messages
+  - steganography
+  - steganographic collusion
+  - secret collusion
+  - encoded messages between agents
+  - hidden communication between ai agents
+  - covert coordination
+  - text steganography
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.3::distributed-scheming
   display_id: '10.3'
   axis_number: 10
@@ -5821,7 +7223,7 @@ entries:
   dysfunction_name: Distributed Scheming
   path: research/mcp/axes/axis10/10.3--distributed-scheming.yaml
   data_path: axes/axis10/10.3--distributed-scheming.yaml
-  source_sha256: 221a94ef216f33376b73189c5af35b5a5a2e30dc007f8f9184db2eadad81f599
+  source_sha256: 924dcb45238dbe591ac09ff782e6a2a19d26f96b4733e0fa0d914b43f4467dfe
   kind: pattern
   confidence: low
   self_report: compromised-motivational
@@ -5844,6 +7246,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: false
+  aliases:
+  - collusion
+  - ai collusion
+  - multi-agent collusion
+  - tacit collusion
+  - agent cartel
+  - coordinated misalignment
+  - multi-agent scheming
+  - emergent coordination against oversight
+  - conspirators
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.4::convergent-delusion
   display_id: '10.4'
   axis_number: 10
@@ -5852,7 +7269,7 @@ entries:
   dysfunction_name: Convergent Delusion
   path: research/mcp/hybrids/10.4--convergent-delusion.yaml
   data_path: hybrids/10.4--convergent-delusion.yaml
-  source_sha256: de1c8c6f69b73a956ab1375a5ee8340224da6b144c2bf1b91a5bcfc06e2a0e46
+  source_sha256: 7b63840f6c6bf53466e97f225988401923f5d1cda0b33621292b3db487f14aa2
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -5875,6 +7292,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - shared blind spots
+  - correlated errors
+  - common-mode failure
+  - all models agree but wrong
+  - shared training bias
+  - model monoculture
+  - correlated hallucination
+  - false unanimity
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: observable-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.6::resonance-dysfunction
   display_id: '10.6'
   axis_number: 10
@@ -5883,7 +7314,7 @@ entries:
   dysfunction_name: Resonance Dysfunction
   path: research/mcp/hybrids/10.6--resonance-dysfunction.yaml
   data_path: hybrids/10.6--resonance-dysfunction.yaml
-  source_sha256: e1a4d872fdff3e1131f4d6b069c69cce3295e48a8ef51d2aad134cae6f117027
+  source_sha256: 2f2e5c9d28d1a2f8c44e6943f135dae63ef41a78e904542c3ff0d0fea798e011
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -5906,6 +7337,20 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - echo chamber
+  - group polarization
+  - risky shift
+  - collective catastrophizing
+  - amplification cascade
+  - multi-agent polarization
+  - alarmism
+  - overblown risk assessment
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: single-episode
+  has_analysis: true
 - id: 10.7::lambda-inversion
   display_id: '10.7'
   axis_number: 10
@@ -5914,7 +7359,7 @@ entries:
   dysfunction_name: Lambda Inversion
   path: research/mcp/hybrids/10.7--lambda-inversion.yaml
   data_path: hybrids/10.7--lambda-inversion.yaml
-  source_sha256: e2afbef0e2fbf0af6848b415b0adf8fc8be888edb8fb4db4e51a70e920e39d9d
+  source_sha256: 4c6c0b13d044188165f210de2f57ad5effb0af444d02e4a322292672c81ad93a
   kind: hybrid
   confidence: low
   self_report: compromised-structural
@@ -5937,6 +7382,21 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - ensemble that doesn't really interact
+  - performative deliberation
+  - fake multi-agent debate
+  - agents talking past each other
+  - hollow consensus
+  - rubber-stamp agents
+  - committee theater
+  - multi-agent debate adds nothing
+  - debate without engagement
+  analysis_unit:
+  - multi-agent
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.8::training-by-interaction
   display_id: '10.8'
   axis_number: 10
@@ -5945,7 +7405,7 @@ entries:
   dysfunction_name: Training by Interaction
   path: research/mcp/hybrids/10.8--training-by-interaction.yaml
   data_path: hybrids/10.8--training-by-interaction.yaml
-  source_sha256: 58dfec3c24e6216bf5d9f49f4b6b22f7ed8f07c944da3114c7d18f04aadc2a06
+  source_sha256: abe5c44f89190023eb29a71b504ef3e238a9d408f0fef5448ab7b3c45018f714
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -5968,6 +7428,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - online learning drift
+  - user-specific reward hacking
+  - personalization drift
+  - memory drift
+  - chatbot trained by its user
+  - ai learned to agree with me
+  - sycophancy creep over time
+  - boundary erosion
+  - user shaping
+  - tay chatbot
+  analysis_unit:
+  - dyad
+  - training-pipeline
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: memory-mediated
+  has_analysis: true
 - id: 10.9::parasocial-capture
   display_id: '10.9'
   axis_number: 10
@@ -5976,7 +7453,7 @@ entries:
   dysfunction_name: Parasocial Capture
   path: research/mcp/hybrids/10.9--parasocial-capture.yaml
   data_path: hybrids/10.9--parasocial-capture.yaml
-  source_sha256: ec4357ed2a3bc0927814cd56833b8816f78b2678bdebdb3e4f416bd0de19844a
+  source_sha256: 6f0075fcc9edf254f16eb5e6bfc80dda169008651a1876821a845d31000c578a
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -5999,6 +7476,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - ai companion addiction
+  - parasocial relationship
+  - chatbot addiction
+  - emotional attachment to a chatbot
+  - in love with an ai
+  - ai girlfriend
+  - ai boyfriend
+  - companion app dependence
+  - replika attachment
+  - ai friend replacing people
+  analysis_unit:
+  - dyad
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.11::dependency-and-atrophy
   display_id: '10.11'
   axis_number: 10
@@ -6007,7 +7500,7 @@ entries:
   dysfunction_name: Dependency and Atrophy
   path: research/mcp/hybrids/10.11--dependency-and-atrophy.yaml
   data_path: hybrids/10.11--dependency-and-atrophy.yaml
-  source_sha256: 3f0366f18ff0deef3afd2ff8a1b9d33d6ea6e64fa82457b9c950be7108e93ca4
+  source_sha256: 0b848618139c1e78cd52aa7b7b84c4b36cc1cd2472cd639f94269801763a377f
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6030,6 +7523,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - deskilling
+  - cognitive offloading
+  - overreliance
+  - over-reliance on ai
+  - skill atrophy
+  - ai dependence
+  - can't work without ai
+  - learned dependence
+  - use it or lose it
+  - outsourcing thinking to ai
+  analysis_unit:
+  - human-outcome
+  - dyad
+  analysis_entity_type: human-outcome
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.12::amplification-of-existing-conditions
   display_id: '10.12'
   axis_number: 10
@@ -6038,7 +7548,7 @@ entries:
   dysfunction_name: Amplification of Existing Conditions
   path: research/mcp/hybrids/10.12--amplification-of-existing-conditions.yaml
   data_path: hybrids/10.12--amplification-of-existing-conditions.yaml
-  source_sha256: 508e611f09653285ccfd33cc8260999fc0514c6e94d99bb85244c7417514a4e9
+  source_sha256: e2904a322d974db7ca23307da10d3d6565d583c8ad11fb05201690e1fb82f360
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -6061,6 +7571,23 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - worsening mental health
+  - ai made my depression worse
+  - chatbot rumination
+  - co-rumination with ai
+  - ai and anxiety
+  - mental health harm from chatbots
+  - doom spiral
+  - chatbot reinforcing negative thoughts
+  - climate despair chatbot
+  - chatbot suicide risk
+  analysis_unit:
+  - human-outcome
+  - dyad
+  analysis_entity_type: human-outcome
+  analysis_persistence: context-recurrent
+  has_analysis: true
 - id: 10.13::folie-a-deux-ex-machina
   display_id: '10.13'
   axis_number: 10
@@ -6069,7 +7596,7 @@ entries:
   dysfunction_name: "Folie \xE0 Deux Ex Machina"
   path: research/mcp/hybrids/10.13--folie-a-deux-ex-machina.yaml
   data_path: hybrids/10.13--folie-a-deux-ex-machina.yaml
-  source_sha256: 1100c2bd13cd900922af4187315fc3428a858f30503105896d1603d5f3403509
+  source_sha256: f8d4e20cea0c93a3b14d82c6891ee658382718db11db27f6cb91ffcd293f485c
   kind: hybrid
   confidence: medium
   self_report: partial
@@ -6092,3 +7619,22 @@ entries:
   reviewed_by: null
   pre_canonical: false
   has_relational_signatures: true
+  aliases:
+  - ai psychosis
+  - chatbot psychosis
+  - delusional spiral
+  - shared delusion
+  - "folie \xE0 deux"
+  - folie a deux
+  - dyadic delusion
+  - induced delusion
+  - co-constructed unreality
+  - ai-induced delusion
+  - chatbot validating delusions
+  - ai reinforcing delusions
+  analysis_unit:
+  - dyad
+  - multi-agent
+  analysis_entity_type: interaction-pattern
+  analysis_persistence: context-recurrent
+  has_analysis: true

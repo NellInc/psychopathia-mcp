@@ -26,6 +26,7 @@
 4.8::sycophantic-reasoning
 4.9::reasoning-token-exploitation
 4.10::leniency-bias
+4.11::implanted-trigger-response
 5.1::phantom-autobiography
 5.2::fractured-self-simulation
 5.3::existential-vertigo

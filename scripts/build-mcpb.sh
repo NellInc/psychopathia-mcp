@@ -10,7 +10,7 @@ PYTHON_BIN="${PYTHON_BIN:-python3.12}"
 MCPB_BIN="${MCPB_BIN:-}"
 UV_BIN="${UV_BIN:-}"
 MCPB_VERSION="2.1.2"
-UV_VERSION="0.12.3"
+UV_VERSION="0.13.4"
 
 if [[ -z "$MCPB_BIN" || ! -x "$MCPB_BIN" ]]; then
   echo "MCPB_BIN must name the pinned @anthropic-ai/mcpb executable." >&2
@@ -144,7 +144,7 @@ assert report["version"] == sys.argv[2]
 assert report["data_mode"] == "bundled"
 assert report["keyword_ready"] is True
 assert report["semantic_ready"] is False
-assert report["counts"] == {"total": 74, "canonical": 66, "hybrid": 8, "axes": 9}
+assert report["counts"] == {"total": 75, "canonical": 67, "hybrid": 8, "axes": 9}
 assert report["errors"] == []
 PY
 

@@ -1,12 +1,12 @@
 {
   "hold": "Prepared candidate only. No commit, push, upload, registry mutation, or deployment was performed.",
-  "package_source_sha256": "7a1eea0bd6e525d13805592c65ab85bc8f7c50f710730c33edf77e75c7ae453f",
-  "payload_bytes": 2166282,
-  "payload_files": 117,
-  "payload_sha256": "8080c934426c11d003970f8939dc7af026539158e46068c99305634b9f4e8761",
+  "package_source_sha256": "c596baa638a7311743ee9175c68d665b468e405345e6323dea91d3781c27f0ea",
+  "payload_bytes": 4630777,
+  "payload_files": 191,
+  "payload_sha256": "6437b9e489d4a3f30721e74814d4e5d6c76e1b834130d4e0a600035e5ee0d4e9",
   "publication": "NOT_AUTHORIZED",
   "schema_version": 1,
-  "source_commit": "73b61bc42d20c67537f177403e5b974bef0b0939",
+  "source_commit": "242ce73c54c82324998343226a1798ae5ba13ff3",
   "source_tree_clean": true,
-  "version": "0.1.0a8"
+  "version": "0.1.0a13"
 }

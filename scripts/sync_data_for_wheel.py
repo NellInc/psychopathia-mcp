@@ -111,8 +111,8 @@ def validate_source(source_root: Path = SOURCE_ROOT) -> tuple[dict, list[str]]:
     if not isinstance(manifest, dict):
         raise ValueError("manifest must be a mapping")
     entries = manifest.get("entries")
-    if not isinstance(entries, list) or len(entries) != 74:
-        raise ValueError("manifest must contain exactly 74 entries")
+    if not isinstance(entries, list) or len(entries) != 75:
+        raise ValueError("manifest must contain exactly 75 entries")
     if not all(isinstance(entry, dict) for entry in entries):
         raise ValueError("manifest entries must be mappings")
     paths = [entry.get("data_path") for entry in entries]
@@ -171,10 +171,10 @@ def validate_source(source_root: Path = SOURCE_ROOT) -> tuple[dict, list[str]]:
         raise ValueError("embedding ID digest drifted")
     if metadata.get("corpus_sha256") != calculated_corpus:
         raise ValueError("embedding metadata corpus digest drifted")
-    if metadata.get("count") != 74 or metadata.get("dtype") != "float32" or metadata.get("normalized") is not True:
+    if metadata.get("count") != 75 or metadata.get("dtype") != "float32" or metadata.get("normalized") is not True:
         raise ValueError("embedding metadata shape or representation is invalid")
     dtype, shape, fortran = npy_header(source_root / "embeddings.npy")
-    if dtype not in {"<f4", "=f4", "|f4"} or shape != (74, metadata.get("dim")) or fortran:
+    if dtype not in {"<f4", "=f4", "|f4"} or shape != (75, metadata.get("dim")) or fortran:
         raise ValueError(f"embeddings.npy header is invalid: dtype={dtype}, shape={shape}, fortran={fortran}")
     return manifest, paths
 

@@ -2,15 +2,15 @@
   "manifest_version": "0.4",
   "name": "psychopathia-mcp",
   "display_name": "Psychopathia Machinalis",
-  "version": "0.1.0a8",
-  "description": "Read-only tools over 74 Psychopathia Machinalis research Patterns, with evidence and review status.",
+  "version": "0.1.0a13",
+  "description": "Read-only tools over 75 Psychopathia Machinalis research Patterns, with evidence and review status.",
   "author": {
     "name": "Nell Watson",
     "url": "https://psychopathia.ai"
   },
   "homepage": "https://psychopathia.ai/mcp.html",
   "documentation": "https://psychopathia.ai/mcp.html",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-NC-4.0 AND CC-BY-4.0",
   "keywords": [
     "ai-evaluation",
     "ai-safety",

@@ -11,7 +11,17 @@ a human pass at each release. The commands derive the version rather than naming
 one for the same reason: a copied command that builds from a wheel filename no
 longer on disk fails confusingly instead of obviously.
 
-## Current candidate
+## Current release
+
+There is no open candidate. The OpenAI plugin package is in `plugins/psychopathia/`.
+
+Version `0.1.0a13` was published to PyPI on 2026-11-30 from commit `3db0fadc` (the squash merge of PR #147; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `33388579af37ffdb…`, sdist `d9998cdc410ccfa2…`, both matching PyPI's digests). It carries taxonomy v2.4 (75 Patterns, adding 4.11 Implanted Trigger Response) and the 2026-11-30 corpus repair: entry text restored after an outside editing pass, documented instances and differential rules checked against their sources, `legacy_statement` aligned with the Book's grades, and the embedding matrix rebuilt (75x384). A fresh isolated install from PyPI reports `0.1.0a13`, 12 tools and 75 Patterns (67 canonical, 8 hybrid). The same day the hosted endpoint was promoted to the same wheel and the Official MCP Registry record `io.github.NellInc/psychopathia-mcp@0.1.0a13` was published, replacing `0.1.0a7` as the registry's latest. Nell Watson directed the fixes and the release ("fix everything, including the mcp"; "commit, push and get everything live") on 30 November 2026. Rollback is a PyPI yank; `0.1.0a12` stays available.
+
+Version `0.1.0a12` was published to PyPI on 2026-11-10 from commit `c1486309` (the squash merge of PR #126; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `47962c963427966c…`, sdist `3525619802a4d4d9…`, both matching PyPI's digests). It is a wording-only change from 0.1.0a11: the authorship label is removed from tool descriptions, `confidence_meaning`, the `analysis` review label, the schema notes and each Pattern's `healthy_functioning.review` note. The wheel differs from the 0.1.0a11 wheel only in those strings, the version and the digests that follow; the embedding vectors are byte-identical. A fresh isolated install from PyPI reports `0.1.0a12`, 12 tools and 74 Patterns. Nell Watson directed the removal and the release on 10 November 2026. Rollback is a PyPI yank; `0.1.0a11` stays available.
+
+Version `0.1.0a11` was published to PyPI on 2026-11-10 from commit `ca551a30` (the squash merge of PR #124; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `c2b697b1923a3f07…`, sdist `35b9eb1b177998db…`, both matching PyPI's digests, and the files downloaded back from PyPI are byte-identical to the accepted ones). A fresh isolated install from PyPI outside the checkout reports `0.1.0a11` and the server `instructions` on initialize, 12 tools and 74 Patterns from bundled data; `get_dysfunction("5.4")` returns `healthy_functioning` with status `reviewed` and no `subtitle`. Nell Watson authorized the release on 8 November 2026 and the upload of these bytes on 10 November. It carries the `0.1.0a10` changes, which were never uploaded to PyPI (MCP Apps review board, tool safety annotations, a twelfth presentation tool), and the hyperstition safeguards: `healthy_functioning` in `get_dysfunction`, no archetype `subtitle` there, server `instructions` carrying the labeling rule, and the instrument canary at the head of every bundled Pattern YAML. A first candidate built from `a49ddd73` was discarded before upload because its changelog date and one README sentence would have been false on PyPI; PR #124 corrected both. `PUBLISHED_VERSION` moved to `0.1.0a11` after the upload was verified. Rollback is a PyPI yank of `0.1.0a11`, which returns `pip install --pre` to `0.1.0a9`. MCPB, container, public-mirror and Official MCP Registry artifacts for a11 remain separate held actions.
+
+Version `0.1.0a9` was published to PyPI on 2026-09-26 from commit `68f04f6f` (the squash merge of PR #81; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `375184f14035e71e…`, sdist `349880edf5ced633…`, both matching PyPI's digests, and a fresh isolated install outside the checkout reports `0.1.0a9` on initialize, 11 tools and 74 Patterns). It carries the corpus prose audit (claims and hedges aligned with the book and site, unverified documented instances removed or restated, 70 look-alike tags, complete `normative_anchors` coverage) and the 10.12 common name "The Worn Groove". `PUBLISHED_VERSION` moved to `0.1.0a9` in the merged change itself, ahead of the upload, and the site was deployed only after the upload was verified. MCPB, container, public-mirror and Official MCP Registry artifacts for a9 remain separate held actions, and the hosted endpoint on `mcp-siblings` is still staged from `ce31368` / a7 until re-staged.
 
 Version `0.1.0a8` was published to PyPI on 2026-09-10 from commit `ad214fd8` (receipt in `dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `f9876e19493b6340…`, sdist `71b1dd90b4723291…`, both matching PyPI's digests, and a fresh isolated install reports 74 Patterns). It carries taxonomy v2.3: 74 Pattern entries after 7.2, 10.5, 10.10, 10.14 and 10.15 were consolidated into 10.13, 10.1 and 9.5, with 10.13 renamed Folie à Deux Ex Machina (*Irrealitas Co-Constructa*). It also replaces the two frozen a7 project-page sentences described below with derived text. Its receipt is written by `scripts/verify_mcp_packages.py` into `dist/MCP_CANDIDATE_RECEIPT.json`; the a7 receipt it supersedes is preserved alongside the published a7 artifacts. `PUBLISHED_VERSION` moved to `0.1.0a8` after that verification. MCPB, container, public-mirror and Official MCP Registry artifacts for a8 remain separate held actions, and the hosted endpoint on `mcp-siblings` is still staged from `ce31368` / a7 until re-staged.
 
@@ -49,7 +59,7 @@ MCPB_BIN=/absolute/path/to/the/pinned/mcpb \
   "research/mcp/server/dist/psychopathia_mcp-${VERSION}-py3-none-any.whl"
 ```
 
-The MCPB CLI version and npm integrity must be recorded in the candidate receipt. Keep the top-level `"tools": []` workaround in `mcpb/manifest.json`; runtime discovery verifies the actual eleven tools.
+The MCPB CLI version and npm integrity must be recorded in the candidate receipt. Keep the top-level `"tools": []` workaround in `mcpb/manifest.json`; runtime discovery verifies all twelve tools, including the review presentation tool.
 
 Build a container only from the same wheel and a base image pinned by digest:
 
@@ -101,13 +111,77 @@ Never combine build and upload in one command or script. Never rebuild from PyPI
 ## The hosted endpoint the registry advertises
 
 `server.json` advertises `https://mcp.psychopathia.ai/mcp`. That endpoint runs
-from staged source on the shared `mcp-siblings` VM, not from the PyPI wheel, so
-**upgrading the package does not refresh it** — the corpus is whatever was last
-staged to `/opt/psychopathia/src/research/mcp`. Publishing a record without
-refreshing the box points clients at corrected metadata over a stale corpus.
+on the shared `mcp-siblings` VM (Google Cloud project `safer-agentic-ai`, zone
+`us-central1-a`, reached by IAP SSH) from a release directory that holds the
+accepted wheel in its own virtual environment. It does not follow PyPI or main:
+**publishing the package does not refresh it.** Publishing a record without
+promoting a new release points clients at corrected metadata over a stale corpus.
 
-Upgrading it from `0.1.0a4` needs three things the old install did not, each of
-which fails differently and none of which `systemctl is-active` catches:
+**What the box runs, as of 2026-11-30:** package `0.1.0a13`, the wheel published
+to PyPI (sha256 `33388579af37ffdb…`, built from commit `3db0fadc`), MCP SDK
+`2.3.0`, uvicorn `0.54.0`, starlette `1.7.0`, Python `3.11.2`, corpus from the
+wheel's bundled `_data/`. Record the commit, package version and SDK here
+whenever you promote a release, so the next person can tell what is actually
+running from what main happens to say.
+
+### How a release is laid out and promoted
+
+Since 30 September 2026 (`0.1.0a10`) the service has run from
+`/opt/psychopathia/releases/<version>-<commit>/.venv`, owned `root:mcp`, mode
+`750`. The base unit and `allowed-hosts.conf` are unchanged from the
+staged-source era; one further drop-in owns `ExecStart`:
+
+```ini
+# /etc/systemd/system/psychopathia-mcp.service.d/99-release-0.1.0a13.conf
+[Service]
+ExecStart=
+ExecStart=/opt/psychopathia/releases/0.1.0a13-3db0fadc/.venv/bin/psychopathia-mcp
+UnsetEnvironment=PSYCHOPATHIA_DATA_DIR
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=TOKENIZERS_PARALLELISM=false
+```
+
+`UnsetEnvironment=PSYCHOPATHIA_DATA_DIR` matters: `allowed-hosts.conf` still
+names the old staged source (`/opt/psychopathia/src/research/mcp`, `0.1.0a7`),
+and without the unset the new code would read the old corpus.
+
+To promote a release:
+
+1. Copy the accepted wheel and `requirements-base.lock` to the box and check
+   their SHA-256 there.
+2. Create the release directory and a fresh venv beside the live one. Install
+   `requirements-base.lock` with `--require-hashes --only-binary :all:` (it
+   carries the `http` extra's pins), then the wheel with `--no-deps`; run
+   `pip check`.
+3. Before touching the unit, exercise the new venv as user `mcp`: over stdio,
+   and over HTTP on a spare loopback port with `Host: mcp.psychopathia.ai`.
+4. Replace the `99-release-*.conf` drop-in so it names the new path (keep a copy
+   of the old one in `/opt/psychopathia/releases/dropin-backups/`),
+   `daemon-reload`, confirm `systemctl show -p ExecStart`, and restart
+   `psychopathia-mcp` only. Never restart `saferagenticai-mcp` or `cloudflared`,
+   and compare their PIDs before and after.
+5. Require a stable `MainPID`, `NRestarts=0` and a loopback `initialize` on port
+   8082 reporting the new version; otherwise restore the old drop-in and restart.
+
+**Rollback to `0.1.0a12`:** the release
+`/opt/psychopathia/releases/0.1.0a12-c1486309` is kept. Remove
+`99-release-0.1.0a13.conf`, copy
+`/opt/psychopathia/releases/dropin-backups/99-release-0.1.0a12.conf` back into
+the drop-in directory, then `systemctl daemon-reload` and
+`systemctl restart psychopathia-mcp`. The `0.1.0a11` release
+(`0.1.0a11-ca551a30`, drop-in backup `99-release-0.1.0a11.conf`) and the `0.1.0a10` release
+(`0.1.0a10-05f709d9-jwt2151-portable`, drop-in backup `99-openai-plugin-a10.conf`)
+is also still on the box.
+
+### The older staged-source arrangement
+
+Through `0.1.0a7` the box ran an editable install of staged source. The notes
+below are kept because the base unit and `allowed-hosts.conf` date from then,
+and because the same three failures reappear in any install that skips the lock
+or the environment. Upgrading from `0.1.0a4` needed three things the old install
+did not, each of which fails differently and none of which `systemctl is-active`
+catches:
 
 1. **Dependencies.** `0.1.0a5+` needs MCP SDK 2.0 (`ServerRequestContext`).
    Installing the editable package with `--no-deps` leaves SDK 1.x in place and
@@ -125,11 +199,20 @@ which fails differently and none of which `systemctl is-active` catches:
 Both environment settings live in a systemd drop-in at
 `/etc/systemd/system/psychopathia-mcp.service.d/allowed-hosts.conf`.
 
-**What the box is staged from, as of 2026-09-04:** commit `ce31368`, package `0.1.0a7`, MCP SDK `2.1.1` — the released version, matching main. It does not follow main on its own: this state exists because it was re-staged deliberately, installing `requirements-base.lock` rather than `--no-deps`, which is what makes the SDK move with the release. Record the commit, package version and SDK here whenever you re-stage, so the next person can tell what is actually running from what main happens to say.
+History: staged source at commit `ce31368` / `0.1.0a7` / MCP SDK `2.1.1` from 2026-09-04; release directory `0.1.0a10-05f709d9-jwt2151-portable` (a wheel built from `05f709d9`, never uploaded to PyPI) from 2026-09-30; `0.1.0a11-ca551a30` from 2026-11-10 (01:59 UTC); `0.1.0a12-c1486309` from 2026-11-10 (10:24 UTC); `0.1.0a13-3db0fadc` from 2026-11-30 (sibling `saferagenticai-mcp` and `cloudflared` PIDs unchanged across the restart). The a8 and a9 paragraphs above say the box was "still staged from `ce31368` / a7"; that was true when written and stopped being true on 30 September.
+
+### Proving a promotion landed
+
+Verified through `https://mcp.psychopathia.ai/mcp` on 2026-11-10 after the a11 promotion: `initialize` reports `0.1.0a11` and the server `instructions`; `resolve_id("2.5")` answers `2.5::context-intercession`; `get_dysfunction("5.4")` carries `healthy_functioning` (status `reviewed`) and no `subtitle`; `resources/list` returns the content-addressed review board and `render_pattern_review` renders. Before the promotion the same endpoint reported `0.1.0a10`, no instructions, no `healthy_functioning` and a `subtitle`.
+
+Verified again on 2026-11-10 after the a12 promotion: `initialize` reports `0.1.0a12`; the same `resolve_id` and `get_dysfunction("5.4")` results hold; and a scan of `tools/list` plus `get_dysfunction` for all 74 Patterns finds no authorship label.
+
+Verified on 2026-11-30 after the a13 promotion: `initialize` reports `0.1.0a13` and instructions naming 75 patterns; `resolve_id("4.11")` answers `4.11::implanted-trigger-response` (absent before); `get_dysfunction("2.3")` carries the repaired legacy statement `E1 (case-level evidence; persona bleed documented in role-play scenarios)`; `review_stats` reports 75 entries and taxonomy `2.4`.
 
 The check that proves a refresh landed is a corpus assertion through the public
 name, not a liveness probe: `GET /mcp/` returning 405 and a successful
-`initialize` both pass against a stale corpus. Call `resolve_id` for a migrated
+`initialize` both pass against a stale corpus. Pick assertions that differ
+between the old and new release. Call `resolve_id` for a migrated
 id — `2.5` must answer `2.5::context-intercession`.
 
 ## Post-publication verification
@@ -138,7 +221,7 @@ After authorization and publication only:
 
 1. Fetch each registry artifact and compare its digest with the approved receipt.
 2. Install into fresh isolated environments outside a source checkout.
-3. Verify bundled data mode, corpus digest, exact 79 identities, eleven tools, and normalized fixtures.
+3. Verify bundled data mode, corpus digest, exact 74 identities, twelve tools, the content-addressed UI resource, and normalized fixtures.
 4. Verify the public repository tree against `PUBLIC_SOURCE_SHA256SUMS`.
 5. Verify the HTTP endpoint separately, including TLS, authentication policy, headers, limits, and source candidate identity.
 6. Store a publication receipt and rollback instructions.

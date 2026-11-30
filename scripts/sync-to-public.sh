@@ -57,12 +57,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
-rsync -a \
-  --exclude '.venv/' --exclude 'dist/' --exclude 'build/' --exclude '*.egg-info/' \
-  --exclude '__pycache__/' --exclude '.pytest_cache/' --exclude '.benchmarks/' \
-  --exclude 'node_modules/' --exclude 'mcpb/server/' --exclude '*.mcpb' \
-  --exclude '*.pyc' --exclude '.git/' --exclude '.DS_Store' \
-  "$SERVER_DIR/" "$STAGING/"
+# Only git-tracked files: an untracked local artifact (a hook log, a scratch
+# file) must never reach the public mirror just because it sits in the tree.
+# The file list comes from the verifier itself, so what is copied and what is
+# later checked are one definition (rsync ignores --exclude for --files-from).
+python3 "$MONO_ROOT/scripts/verify_mcp_public_candidate.py" --list-source \
+  | rsync -a --files-from=- "$SERVER_DIR/" "$STAGING/"
 [[ -f "$MONO_ROOT/glama.json" ]] && cp "$MONO_ROOT/glama.json" "$STAGING/glama.json"
 
 cat > "$STAGING/.gitignore" <<'EOF'

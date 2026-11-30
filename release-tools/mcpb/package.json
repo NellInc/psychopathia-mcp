@@ -4,9 +4,12 @@
   "version": "0.0.0",
   "packageManager": "npm@11.17.0",
   "dependencies": {
-    "@anthropic-ai/mcpb": "2.1.2"
+    "@anthropic-ai/mcpb": "2.1.2",
+    "node-forge": "file:vendor/node-forge"
   },
   "overrides": {
-    "tmp": "0.2.7"
+    "tmp": "0.2.7",
+    "node-forge": "$node-forge",
+    "zod": "4.6.7"
   }
 }

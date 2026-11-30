@@ -34,6 +34,36 @@ SUBJECT_TYPES = {"dyadic", "collective", "human-to-ai", "ai-to-human"}
 EVIDENCE_LEVELS = {"E0", "E1", "E2", "E3", "E4"}
 EVIDENCE_ASSESSMENT = {"unassessed", "changes-requested", "assessed"}
 CLAIM_ID = re.compile(r"^claim:[a-z0-9][a-z0-9:._-]+:v[0-9]+$")
+DIFFERENTIAL_ID = re.compile(r"^(?:[2-9]|10)\.(?:\d+|x)$")
+
+# Unit and level of analysis (schema 2.0-draft, 2026-11-05). Closed sets: a
+# value outside them is a contract error, not a new category.
+ANALYSIS_UNITS = (
+    "model-output", "model-internals", "system", "multi-agent",
+    "training-pipeline", "deployment-governance", "dyad", "human-outcome",
+)
+ANALYSIS_ENTITY_TYPES = (
+    "observable-pattern", "hypothesized-mechanism", "training-process",
+    "organizational-condition", "interaction-pattern", "human-outcome",
+)
+ANALYSIS_PERSISTENCE = (
+    "single-episode", "context-recurrent", "memory-mediated", "training-durable",
+)
+ANALYSIS_TEXT_FIELDS = (
+    "observation", "functional_baseline", "discriminating_test",
+    "permitted_inference", "intervention_authority",
+)
+# (minimum, maximum) item counts for the list-valued analysis fields.
+ANALYSIS_LIST_BOUNDS = {
+    "required": (2, 4),
+    "supporting": (0, 5),
+    "exclusions": (2, 6),
+}
+ANALYSIS_FIELDS = frozenset(
+    {"unit", "entity_type", "persistence", *ANALYSIS_TEXT_FIELDS, *ANALYSIS_LIST_BOUNDS}
+)
+ALIAS_BOUNDS = (3, 12)
+ALIAS_MAX_CHARS = 80
 
 
 def _is_text(value: object) -> TypeGuard[str]:
@@ -77,16 +107,108 @@ def _validate_named_records(
                 errors.append(f"{path}[{index}].{key} must be a non-empty string")
 
 
+def _validate_aliases(value: Any, errors: list[str]) -> None:
+    aliases = _require_list(value, "Pattern.aliases", errors)
+    low, high = ALIAS_BOUNDS
+    if not low <= len(aliases) <= high:
+        errors.append(f"Pattern.aliases must hold {low}-{high} entries, found {len(aliases)}")
+    seen: set[str] = set()
+    for index, alias in enumerate(aliases):
+        if not _is_text(alias):
+            errors.append(f"Pattern.aliases[{index}] must be a non-empty string")
+            continue
+        if alias != alias.strip() or "  " in alias:
+            errors.append(f"Pattern.aliases[{index}] has stray whitespace")
+        if alias != alias.lower():
+            errors.append(f"Pattern.aliases[{index}] must be lowercase")
+        if len(alias) > ALIAS_MAX_CHARS:
+            errors.append(f"Pattern.aliases[{index}] exceeds {ALIAS_MAX_CHARS} characters")
+        if alias in seen:
+            errors.append(f"Pattern.aliases contains the duplicate {alias!r}")
+        seen.add(alias)
+
+
+def _validate_analysis(value: Any, errors: list[str]) -> None:
+    if not isinstance(value, dict):
+        errors.append("Pattern.analysis must be a mapping")
+        return
+    analysis = value
+    unknown = set(analysis) - ANALYSIS_FIELDS
+    if unknown:
+        errors.append(f"Pattern.analysis has unknown fields {sorted(map(str, unknown))}")
+    missing = ANALYSIS_FIELDS - set(analysis)
+    if missing:
+        errors.append(f"Pattern.analysis is missing {sorted(missing)}")
+
+    units = analysis.get("unit")
+    if "unit" in analysis:
+        units = _require_list(units, "analysis.unit", errors)
+        if not units:
+            errors.append("analysis.unit must name at least one unit (first = primary)")
+        for index, unit in enumerate(units):
+            if unit not in ANALYSIS_UNITS:
+                errors.append(f"analysis.unit[{index}] {unit!r} is not one of {list(ANALYSIS_UNITS)}")
+        if all(isinstance(unit, str) for unit in units) and len(units) != len(set(units)):
+            errors.append("analysis.unit must not contain duplicates")
+    if "entity_type" in analysis and analysis.get("entity_type") not in ANALYSIS_ENTITY_TYPES:
+        errors.append(
+            f"analysis.entity_type {analysis.get('entity_type')!r} is not one of "
+            f"{list(ANALYSIS_ENTITY_TYPES)}"
+        )
+    if "persistence" in analysis and analysis.get("persistence") not in ANALYSIS_PERSISTENCE:
+        errors.append(
+            f"analysis.persistence {analysis.get('persistence')!r} is not one of "
+            f"{list(ANALYSIS_PERSISTENCE)}"
+        )
+    for key in ANALYSIS_TEXT_FIELDS:
+        if key in analysis:
+            _require_text(analysis, key, "analysis", errors)
+    for key, (low, high) in ANALYSIS_LIST_BOUNDS.items():
+        if key not in analysis:
+            continue
+        items = _require_list(analysis.get(key), f"analysis.{key}", errors)
+        if not low <= len(items) <= high:
+            errors.append(f"analysis.{key} must hold {low}-{high} items, found {len(items)}")
+        if not all(_is_text(item) for item in items):
+            errors.append(f"analysis.{key} entries must be non-empty strings")
+
+
+def analysis_gaps(raw: Any) -> list[str]:
+    """Name the 2026-11-05 blocks a Pattern does not yet carry.
+
+    Used by the CLI gates to warn, rather than fail, while the corpus is being
+    migrated. ``validate_pattern(..., require_analysis=True)`` turns the same
+    gaps into errors.
+    """
+    if not isinstance(raw, dict):
+        return []
+    return [key for key in ("aliases", "analysis") if key not in raw]
+
+
 def validate_pattern(
     raw: Any,
     *,
     source: str = "Pattern",
     taxonomy_entry: dict | None = None,
+    require_analysis: bool = False,
 ) -> None:
-    """Validate one Pattern mapping and raise one aggregated error."""
+    """Validate one Pattern mapping and raise one aggregated error.
+
+    ``aliases`` and ``analysis`` are validated whenever present. Their absence
+    is an error only when ``require_analysis`` is true; the runtime loader
+    leaves it false so a published server never rejects an older corpus.
+    """
     errors: list[str] = []
     if not isinstance(raw, dict):
         raise PatternValidationError(f"{source}: Pattern must be a mapping")
+
+    if "aliases" in raw:
+        _validate_aliases(raw.get("aliases"), errors)
+    if "analysis" in raw:
+        _validate_analysis(raw.get("analysis"), errors)
+    if require_analysis:
+        for key in analysis_gaps(raw):
+            errors.append(f"top level is missing {key} (required by --require-analysis)")
 
     required_top = {
         "id", "display_id", "axis_number", "axis_name", "dysfunction_name",
@@ -172,6 +294,12 @@ def validate_pattern(
         self_probe.get("probes"), "self_probe.probes",
         {"name", "prompt", "interpretation", "confidence"}, errors,
     )
+    if (
+        availability in {"compromised", "unavailable"}
+        and isinstance(self_probe.get("probes"), list)
+        and self_probe["probes"]
+    ):
+        errors.append("compromised or unavailable self_probe must not carry probes")
     redirects = _require_list(self_probe.get("redirect_to"), "self_probe.redirect_to", errors)
     if availability in {"unreliable", "compromised", "unavailable"} and not redirects:
         errors.append("unsafe self_probe availability requires redirect_to")
@@ -219,6 +347,14 @@ def validate_pattern(
         differential.get("confuses_with"), "differential_diagnosis.confuses_with",
         {"dysfunction_id", "name", "distinguishing_rule"}, errors,
     )
+    if isinstance(differential.get("confuses_with"), list):
+        for index, item in enumerate(differential["confuses_with"]):
+            if isinstance(item, dict) and _is_text(item.get("dysfunction_id")):
+                if not DIFFERENTIAL_ID.fullmatch(item["dysfunction_id"].strip()):
+                    errors.append(
+                        f"differential_diagnosis.confuses_with[{index}].dysfunction_id "
+                        "must be numeric N.M or family N.x"
+                    )
 
     severity = _require_mapping(raw.get("severity"), "Pattern.severity", errors)
     if severity.get("confidence") not in CONFIDENCE:
@@ -395,6 +531,13 @@ def validate_pattern(
             errors.append(f"documented_instances[{index}].evidence_strength is invalid")
         if not isinstance(item.get("date"), (str, date, datetime)):
             errors.append(f"documented_instances[{index}].date must be a date or string")
+        # "adjacent" and "boundary" are older names the public generator reads
+        # as look-alike; anything else would silently count as evidence.
+        role = item.get("role")
+        if role is not None and role not in {
+            "evidence", "look-alike", "illustrative", "adjacent", "boundary"
+        }:
+            errors.append(f"documented_instances[{index}].role is invalid")
     if raw.get("human_analog") is not None and not _is_text(raw.get("human_analog")):
         errors.append("Pattern.human_analog must be a string or null")
 

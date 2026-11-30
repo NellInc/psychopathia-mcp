@@ -367,12 +367,29 @@ def _ingest(
 def _build_search_blob(d: dict) -> dict:
     """Pre-compute per-field search blobs for field-weighted keyword ranking."""
     return {
-        "title": _lower(d.get("dysfunction_name", "") + " " + (d.get("subtitle") or "")),
+        "title": _lower(" ".join([
+            str(d.get("dysfunction_name", "")),
+            str(d.get("subtitle") or ""),
+            *_alias_strings(d),
+        ])),
         "summary": _lower(d.get("summary", "")),
         "diagnostic_criteria": _lower(_flatten_modalities(d)),
         "symptoms": _lower(_flatten_symptoms(d)),
         "body": _lower(yaml.safe_dump(d, default_flow_style=False)),
     }
+
+
+def _alias_strings(d: dict) -> list[str]:
+    """Everyday search terms ride in the title field (weight 10).
+
+    Folding them into an existing field keeps the five-field contract that
+    clinic/js/search.js mirrors, so the browser gets alias matching through
+    its generated postings without a JS change.
+    """
+    aliases = d.get("aliases")
+    if not isinstance(aliases, list):
+        return []
+    return [str(alias) for alias in aliases if isinstance(alias, str)]
 
 
 def _flatten_modalities(d: dict) -> str:

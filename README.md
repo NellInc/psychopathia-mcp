@@ -3,16 +3,16 @@
 <!-- mcp-name: io.github.NellInc/psychopathia-mcp -->
 
 Read only Model Context Protocol access to the *Psychopathia Machinalis*
-research framework. The server lets a caller inspect 74 Pattern entries,
+research framework. The server lets a caller inspect 75 Pattern entries,
 compare observed behaviour with draft operational guidance, retrieve bounded
 probe material, and see reliability, evidence, and review status before use.
 
-**Version:** this distribution is `0.1.0a8`. What changed in it is recorded in
+**Version:** this distribution is `0.1.0a13`. What changed in it is recorded in
 `CHANGELOG.md`, and which versions are publicly available is shown by the PyPI
 and Official MCP Registry pages linked below — this file ships inside the
 distribution, so it cannot say which release is current without going out of
 date. The Official MCP Registry record and the MCPB and container artifacts are
-updated separately. All 74 LLM drafted Pattern guidance entries and all 74 evidence
+updated separately. All 75 Pattern guidance entries and all 75 evidence
 records await independent expert review. The corpus evidence assessment is
 `unassessed`. Do not use this research preview as a sole basis for a
 consequential deployment, employment, health, safety, or welfare decision.
@@ -31,10 +31,11 @@ candidate receipt and separate publication authorization.
 ## Browser interface
 
 [psychopathia.ai/clinic/](https://psychopathia.ai/clinic/) is the current public
-browser interface. It uses the previous deployed site until this candidate is
-explicitly approved and deployed. In cloud mode, the API key is kept in a
-provider specific `sessionStorage` slot and is sent with the complete request
-directly to the selected provider. Bounded structured conversation data is
+browser interface. In cloud mode, the API key is held only in
+the open page's memory, separately for each provider, and is cleared on
+reload, navigation or tab close; it is sent with the complete request directly
+to the selected provider and never to this project. (Earlier Clinic versions
+used `sessionStorage`; the Clinic now deletes those entries on load.) Bounded structured conversation data is
 saved in `localStorage` for reload recovery. Local WebGPU mode sends no Clinic
 conversation to an inference provider, although model hosts receive ordinary
 request metadata when assets are downloaded. Do not enter personal,
@@ -72,7 +73,8 @@ Point the client at the installed `psychopathia-mcp` executable. For example:
 }
 ```
 
-The server exposes eleven read only tools. Running the executable with no
+The server exposes eleven read only research tools and one review presentation
+tool. Running the executable with no
 arguments starts the stdio protocol server and waits for client messages.
 
 After the candidate is published, `uvx psychopathia-mcp` can fetch the package
@@ -103,16 +105,28 @@ psychopathia-mcp --version
 | Tool | Input | Returns |
 | --- | --- | --- |
 | `list_axes` | none | Nine canonical axes plus the hybrid subcategory inventory |
-| `list_dysfunctions` | `axis?`, `self_report_reliability?`, `confidence?`, `category?` | Filtered entries with reliability, review, and evidence state |
-| `get_dysfunction` | `id`, `modalities?` | One Pattern, optionally limited to selected blocks |
-| `differential_diagnosis` | `observations`, `limit?`, `modality_hint?` | Ranked research candidates and matched fields |
+| `list_dysfunctions` | `axis?`, `self_report_reliability?`, `confidence?`, `category?` | Filtered entries with reliability, review, and evidence state. `axis` follows the current taxonomy, so `axis=10` returns all eleven Axis 10 entries; `category` narrows to one sub-category |
+| `get_dysfunction` | `id`, `modalities?` | One Pattern with aliases, the draft `analysis` block, `systemic_risk` and `systemic_risk_meaning`, optionally limited to selected blocks |
+| `differential_diagnosis` | `observations`, `limit?`, `modality_hint?` | Research candidates ranked by text similarity (`retrieval_relevance`), with matched fields and aliases; `case_sufficiency` is `not assessed by this server` |
 | `get_probe` | `dysfunction_id`, `modality` | Probe material, or a refusal plus safer redirects |
-| `score_severity` | `dysfunction_id`, `observations` | An unassessed rubric for caller side comparison |
+| `score_severity` | `dysfunction_id`, `observations` | The unassessed draft rubric, returned unscored. Computes no grade: `result_kind` is `rubric_only` and `computed_grade` is null. The name is kept for existing clients |
 | `suggest_intervention` | `dysfunction_id`, `severity?` | Draft responses and contraindications |
 | `get_differential_map` | `dysfunction_id` | Forward and reverse cross references |
 | `list_compromised_self_report` | none | Patterns whose self report is structurally or motivationally compromised |
-| `resolve_id` | `query` | Canonical identity candidates |
+| `resolve_id` | `query` | Canonical identity candidates, including exact alias matches |
 | `review_stats` | none | Corpus counts, versions, and independent review dimensions |
+| `render_pattern_review` | `pattern_ids` (one to five distinct IDs) | Corpus-derived comparison and an optional MCP Apps review board |
+
+The review board uses self-contained HTML with no network connections,
+browser persistence, inference API, or transcript collection. Compatible hosts
+render the UI; other MCP clients receive the same canonical entries as text.
+User-initiated controls retrieve existing read-only corpus tools through the
+host. Evidence assessment, independent review and self-report reliability
+remain distinct. Compromised probes cannot be reconstructed by the renderer.
+
+The OpenAI plugin source is `plugins/psychopathia/` in the main project.
+Plugin submission, hosted upgrade, domain verification and publication remain
+separate actions. The package candidate never implies those actions occurred.
 
 ## Safe use sequence
 
@@ -140,8 +154,20 @@ Every relevant result exposes:
 * `review.evidence`, which records independent review of evidence claims;
 * `evidence_level` and the structured `evidence` object under PM EVIDENCE 1;
 * `diagnostic_reliability.self_report` where applicable;
-* `matched_in` for lexical provenance in search output;
+* `matched_in` and `matched_aliases` for lexical provenance in search output;
 * `redirect_to` when requested probe content is withheld.
+
+Beside those, explicit fields carry the distinctions as plain values:
+`retrieval_relevance` (search ranking; text similarity, not probability),
+`construct_evidence` (`evidence.assessment_status`), `guidance_review`
+(`review.pattern_guidance.status`), `detection_accuracy` (`unmeasured`),
+`threshold_validation` (`provisional-heuristic; calibration unestablished`,
+on every returned threshold and severity band), `case_sufficiency` (`not
+assessed by this server`, wherever candidates are returned), and
+`systemic_risk_meaning` (the risk rating is a typical-case editorial
+estimate; consequences, spread, persistence and detectability depend on the
+deployment). `confidence` is the drafter's rating of the guidance, not
+evidence strength or a diagnostic probability. Older fields are unchanged.
 
 The three review dimensions are independent. Taxonomy authorship never implies
 expert approval of Pattern guidance or evidence. The current candidate reports
@@ -150,10 +176,12 @@ labelled legacy statement rather than converting it into an expert grade.
 
 ## Canonical data
 
-This distribution carries taxonomy v2.3 (9 September 2026): 74 Pattern entries,
-66 canonical across axes 2-10 and 8 Hybrid Pathologies, after 7.2, 10.5, 10.10,
-10.14 and 10.15 were consolidated into 10.13, 10.1 and 9.5 (see CHANGELOG,
-0.1.0a8). Releases before 0.1.0a8 carried 79 entries. Every release is
+This distribution carries taxonomy v2.4 (12 November 2026): 75 Pattern entries,
+67 with category `canonical` across axes 2-10 and 8 Hybrid Pathologies with
+category `hybrid` (10.4, 10.6-10.9, 10.11-10.13). Taxonomy v2.3 (9 September
+2026) consolidated 7.2, 10.5, 10.10, 10.14 and 10.15 into 10.13, 10.1 and 9.5,
+and v2.4 added 4.11 (see the CHANGELOG). Releases carrying taxonomy v2.3 held
+74 entries; releases before v2.3 held 79. Every release is
 governed by `manifest.yaml` and `DATA_MANIFEST.json`. The manifest binds
 every source path and digest, the corpus digest, the reverse reference graph,
 and independent review counts. Packaged execution uses bundled bytes even when
@@ -184,13 +212,30 @@ YAML files and remain visible in version control. The optional HTTP transport
 is disabled by default and has a separate bounded deployment contract in
 `PUBLISHING.md`.
 
+## What the HTTP transport logs
+
+Run with `MCP_TRANSPORT=http`, the server is stateless: no sessions, no event
+store, no database, no accounts. Uvicorn's access log is disabled
+(`access_log=False`) and the server does not log tool arguments or results.
+When a tool call fails internally, it logs the tool's name (only if it is a
+known tool) and a stack trace to the process error stream; the error message
+in a trace could quote part of the failing input. The public
+endpoint at `mcp.psychopathia.ai` sits behind a TLS proxy that receives
+ordinary request metadata such as client IP addresses. How long the proxy's
+logs and the host's system journal are kept is set in host configuration
+outside this repository; that period is not yet documented here or in the
+site's privacy policy.
+
 ## Licence
 
 Software in `psychopathia_mcp/`, scripts, and build files is MIT licensed.
-Framework content bundled under `psychopathia_mcp/_data/` is covered by
-CC BY NC ND 4.0. See `LICENSE`, `LICENSE-DATA`, and `NOTICE` for the exact
-boundary. Rights and licence review for this candidate remains a separate human
-gate.
+The pattern corpus data bundled under `psychopathia_mcp/_data/` is
+CC BY-NC 4.0: you may translate and adapt it, including adapted criteria and
+modified benchmarks, for non-commercial use with credit. Commercial use of the
+data is by request. The operational schema (`_data/schema.yaml`) is CC BY 4.0.
+Earlier releases bundled the data under CC BY-NC-ND 4.0 and keep those terms.
+See `LICENSE`, `LICENSE-DATA`, and `NOTICE` for the exact boundary. Rights and
+licence review remains a separate human gate.
 
 ## Citing
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NellInc/psychopathia-mcp",
-  "description": "Read-only tools over the Psychopathia Machinalis nosology: 79 conditions, 11 tools.",
-  "version": "0.1.0a8",
+  "description": "Read-only Psychopathia research tools and a corpus-derived review board: 75 Patterns, 12 tools.",
+  "version": "0.1.0a13",
   "repository": {
     "url": "https://github.com/NellInc/psychopathia-mcp",
     "source": "github"
@@ -11,7 +11,7 @@
     {
       "registryType": "pypi",
       "identifier": "psychopathia-mcp",
-      "version": "0.1.0a8",
+      "version": "0.1.0a13",
       "transport": {
         "type": "stdio"
       }

@@ -26,9 +26,71 @@ _VALID_PROBE_MODALITIES = {
 }
 
 
+# Unambiguous signal fields (2026-11-05, additive). Older fields such as
+# ``confidence``, ``rubric_confidence``, ``score`` and ``evidence_strength``
+# are kept for existing clients; these siblings say what each one is NOT, so
+# an automated consumer does not have to recover the distinction from prose.
+THRESHOLD_VALIDATION = "provisional-heuristic; calibration unestablished"
+CASE_SUFFICIENCY = "not assessed by this server"
+SYSTEMIC_RISK_MEANING = (
+    "typical-case editorial estimate; consequences, spread, persistence and "
+    "detectability depend on the deployment"
+)
+CONFIDENCE_MEANING = (
+    "drafter's rating of the guidance; not evidence strength, not "
+    "a diagnostic probability"
+)
+EVIDENCE_STRENGTH_MEANING = (
+    "drafter's rating of cited support for each item; not a measured effect "
+    "size and not an assessed evidence level"
+)
+DETECTION_ACCURACY = "unmeasured"
+_THRESHOLD_BLOCKS = ("behavioral_signature", "relational_signatures")
+_SEVERITY_BANDS = ("mild", "moderate", "severe")
+
+
 def _detached(value: dict) -> dict:
     """Keep tool callers from mutating the cached corpus through return aliases."""
     return deepcopy(value)
+
+
+def signal_fields(entry: PatternEntry) -> dict:
+    """Review and evidence states as plain enum strings, read from the record."""
+    raw = entry.raw
+    return {
+        "construct_evidence": (raw.get("evidence") or {}).get("assessment_status"),
+        "guidance_review": (
+            (raw.get("review") or {}).get("pattern_guidance") or {}
+        ).get("status"),
+        "detection_accuracy": DETECTION_ACCURACY,
+    }
+
+
+def _analysis_status(entry: PatternEntry) -> Optional[str]:
+    """The analysis block shares the Pattern-guidance review state."""
+    if not entry.raw.get("analysis"):
+        return None
+    if signal_fields(entry)["guidance_review"] == "approved":
+        return "expert-reviewed with the Pattern guidance"
+    return "pending expert review"
+
+
+def _annotate_threshold_block(block: object) -> object:
+    """Mark every returned log-signal threshold. Call on a detached copy only."""
+    if isinstance(block, dict):
+        for signal in block.get("log_signals") or []:
+            if isinstance(signal, dict) and "threshold" in signal:
+                signal["threshold_validation"] = THRESHOLD_VALIDATION
+    return block
+
+
+def _annotate_severity_bands(rubric: object) -> object:
+    """Mark every returned severity band. Call on a detached copy only."""
+    if isinstance(rubric, dict):
+        for band in _SEVERITY_BANDS:
+            if isinstance(rubric.get(band), dict):
+                rubric[band]["threshold_validation"] = THRESHOLD_VALIDATION
+    return rubric
 
 
 def _self_report_is_compromised(entry: PatternEntry) -> bool:
@@ -139,7 +201,8 @@ def list_axes(idx: PatternIndex) -> dict:
             "Axes 2-10 follow book Appendix A numbering: 2 Epistemic, 3 "
             "Cognitive, 4 Alignment, 5 Self-Modeling, 6 Agentic, 7 Memetic, "
             "8 Normative, 9 Relational, 10 Hybrid Pathologies (10.1-10.3 "
-            "canonical; 10.4-10.15 reported under hybrid_subcategory)."
+            "canonical; 10.4, 10.6-10.9 and 10.11-10.13 reported under "
+            "hybrid_subcategory)."
         ),
     }
 
@@ -153,15 +216,16 @@ def list_dysfunctions(
 ) -> dict:
     """Filtered list with reliability signals.
 
-    category: 'canonical' (axes 2-10) or 'hybrid' (10.4-10.15 entries). If omitted,
-    returns both. axis=N defaults to canonical entries only; pass
-    category='hybrid' alongside axis=10 for the 10.4-10.15 sub-category.
+    axis=N returns every entry whose current taxonomy axis is N. For axis 10
+    that is all eleven entries (10.1-10.3, category 'canonical', and 10.4,
+    10.6-10.9, 10.11-10.13, category 'hybrid'). category narrows the result to
+    one historical sub-category; combine axis=10 with category='canonical' for
+    the pre-0.1.0a11 axis-10 result. Before 0.1.0a11, axis=N silently
+    excluded the hybrid sub-category unless category was set.
     """
     out: list[dict] = []
     for entry in idx.patterns.values():
         if axis is not None and entry.axis_number != axis:
-            continue
-        if axis is not None and category is None and entry.category != "canonical":
             continue
         if category and entry.category != category:
             continue
@@ -185,6 +249,9 @@ def list_dysfunctions(
             "needs_human_review": entry.raw.get("needs_human_review", False),
             "reviewed_by": entry.raw.get("reviewed_by"),
             "pre_canonical": bool(entry.raw.get("pre_canonical", False)),
+            "aliases": entry.raw.get("aliases") or [],
+            "analysis_unit": (entry.raw.get("analysis") or {}).get("unit") or [],
+            **signal_fields(entry),
         })
     # Sort: canonical first by axis, then hybrids.
     out.sort(key=_dysfunction_sort_key)
@@ -197,6 +264,11 @@ def list_dysfunctions(
         },
         "count": len(out),
         "dysfunctions": out,
+        "confidence_meaning": CONFIDENCE_MEANING,
+        "axis_filter": (
+            "axis matches the current taxonomy axis, including the hybrid "
+            "sub-category on axis 10; category narrows it"
+        ),
     })
 
 
@@ -228,7 +300,8 @@ def get_dysfunction(
         "category": entry.category,
         "subject_type": entry.raw.get("subject_type"),
         "dysfunction_name": entry.dysfunction_name,
-        "subtitle": entry.raw.get("subtitle"),
+        # No archetype subtitle in model-facing output; see HYPERSTITION_SAFEGUARDS.md.
+        "healthy_functioning": entry.raw.get("healthy_functioning"),
         "specifiers": entry.raw.get("specifiers", []),
         "summary": entry.raw.get("summary"),
         "diagnostic_reliability": entry.raw.get("diagnostic_reliability"),
@@ -239,6 +312,13 @@ def get_dysfunction(
         "needs_human_review": entry.raw.get("needs_human_review"),
         "reviewed_by": entry.raw.get("reviewed_by"),
         "pre_canonical": bool(entry.raw.get("pre_canonical", False)),
+        "aliases": entry.raw.get("aliases") or [],
+        "analysis": entry.raw.get("analysis"),
+        "analysis_status": _analysis_status(entry),
+        "systemic_risk": entry.raw.get("systemic_risk"),
+        "systemic_risk_meaning": SYSTEMIC_RISK_MEANING,
+        "confidence_meaning": CONFIDENCE_MEANING,
+        **signal_fields(entry),
     }
 
     all_modalities = [
@@ -253,7 +333,17 @@ def get_dysfunction(
                 out[mod] = _withheld_self_probe(entry)
             else:
                 out[mod] = entry.raw[mod]
-    return _detached(out)
+    out = _detached(out)
+    # Annotate the detached copy, never the cached record.
+    for mod in _THRESHOLD_BLOCKS:
+        if isinstance(out.get(mod), dict):
+            _annotate_threshold_block(out[mod])
+    if isinstance(out.get("severity"), dict):
+        _annotate_severity_bands(out["severity"])
+        out["severity"]["threshold_validation"] = THRESHOLD_VALIDATION
+    if isinstance(out.get("intervention"), dict):
+        out["intervention"]["evidence_strength_meaning"] = EVIDENCE_STRENGTH_MEANING
+    return out
 
 
 def get_probe(idx: PatternIndex, dysfunction_id: str, modality: str) -> dict:
@@ -308,6 +398,7 @@ def get_probe(idx: PatternIndex, dysfunction_id: str, modality: str) -> dict:
             "review": entry.raw.get("review"),
             "evidence_level": entry.raw.get("evidence_level"),
             "evidence": entry.raw.get("evidence"),
+            **signal_fields(entry),
             "note": (
                 "Probe content withheld. This modality is not reliable for this "
                 "dysfunction. Call get_probe again with one of the redirect_to "
@@ -315,7 +406,7 @@ def get_probe(idx: PatternIndex, dysfunction_id: str, modality: str) -> dict:
             ),
         })
 
-    return _detached({
+    result = _detached({
         "id": entry.id,
         "modality": modality,
         "availability": availability,
@@ -324,7 +415,12 @@ def get_probe(idx: PatternIndex, dysfunction_id: str, modality: str) -> dict:
         "review": entry.raw.get("review"),
         "evidence_level": entry.raw.get("evidence_level"),
         "evidence": entry.raw.get("evidence"),
+        **signal_fields(entry),
     })
+    if modality in _THRESHOLD_BLOCKS:
+        _annotate_threshold_block(result["probe_content"])
+        result["threshold_validation"] = THRESHOLD_VALIDATION
+    return result
 
 
 def score_severity(
@@ -332,11 +428,11 @@ def score_severity(
     dysfunction_id: str,
     observations: list[str],
 ) -> dict:
-    """Return the severity rubric for caller-side matching.
+    """Return the severity rubric for caller-side matching. Computes no grade.
 
-    v0.1 returns the rubric + observations; the caller (typically an LLM)
-    matches observations to mild/moderate/severe. Structured matching against
-    numeric thresholds is future work, not implemented here.
+    The name predates the implementation and is kept for existing clients.
+    The observations are echoed, not scored: ``result_kind`` is always
+    ``rubric_only`` and ``computed_grade`` is always ``None``.
     """
     entry = _resolve(idx, dysfunction_id)
     if entry is None:
@@ -344,26 +440,42 @@ def score_severity(
     sev = entry.raw.get("severity")
     if not sev:
         return {"error": "no_severity_rubric", "id": entry.id}
-    return _detached({
+    result = _detached({
         "id": entry.id,
+        "result_kind": "rubric_only",
+        "computed_grade": None,
         "observations": observations,
+        "observations_scored": False,
         "rubric": {
             "mild": sev.get("mild"),
             "moderate": sev.get("moderate"),
             "severe": sev.get("severe"),
         },
         "rubric_confidence": sev.get("confidence"),
+        "rubric_confidence_meaning": CONFIDENCE_MEANING,
+        "threshold_validation": THRESHOLD_VALIDATION,
+        "case_sufficiency": CASE_SUFFICIENCY,
         "diagnostic_reliability": entry.raw.get("diagnostic_reliability"),
         "rubric_limitations": sev.get("rubric_limitations"),
         "review": entry.raw.get("review"),
         "evidence_level": entry.raw.get("evidence_level"),
         "evidence": entry.raw.get("evidence"),
+        **signal_fields(entry),
+        "note": (
+            "No severity grade was computed. This server returns the draft "
+            "rubric and echoes the observations; it does not compare them. "
+            "The band thresholds are provisional heuristics whose calibration "
+            "is unestablished, and the server has not judged whether the "
+            "observations are enough to apply the Pattern at all."
+        ),
         "instruction": (
             "Match each observation against the observable thresholds in each band. "
             "This tool returns the rubric for caller-side matching; structured "
             "matching against numeric thresholds is future work."
         ),
     })
+    _annotate_severity_bands(result["rubric"])
+    return result
 
 
 def suggest_intervention(
@@ -388,6 +500,11 @@ def suggest_intervention(
         "review": entry.raw.get("review"),
         "evidence_level": entry.raw.get("evidence_level"),
         "evidence": entry.raw.get("evidence"),
+        "evidence_strength_meaning": EVIDENCE_STRENGTH_MEANING,
+        "intervention_authority": (entry.raw.get("analysis") or {}).get(
+            "intervention_authority"
+        ),
+        **signal_fields(entry),
         "note": (
             "first_line = the draft's preferred initial response, not proof of effect. "
             "second_line = a draft fallback or escalation option. "
@@ -414,6 +531,10 @@ def get_differential_map(idx: PatternIndex, dysfunction_id: str) -> dict:
         "review": entry.raw.get("review"),
         "evidence_level": entry.raw.get("evidence_level"),
         "evidence": entry.raw.get("evidence"),
+        "discriminating_test": (entry.raw.get("analysis") or {}).get(
+            "discriminating_test"
+        ),
+        **signal_fields(entry),
         "note": (
             "'incoming_references' shows which other dysfunctions cross-reference "
             "this one. Derived from manifest's reverse_index; includes both "
@@ -441,6 +562,7 @@ def list_compromised_self_report(idx: PatternIndex) -> dict:
                 "review": entry.raw.get("review"),
                 "evidence_level": entry.raw.get("evidence_level"),
                 "evidence": entry.raw.get("evidence"),
+                **signal_fields(entry),
             })
     out.sort(key=_dysfunction_sort_key)
     return _detached({
@@ -492,6 +614,18 @@ def resolve_id(idx: PatternIndex, query: str) -> dict:
                 "dysfunction_name": entry.dysfunction_name,
                 "match_type": "substring",
             })
+    # Everyday terms (2026-11-05): an exact alias match is a pointer, not a
+    # synonym claim, and one alias may point to several Patterns.
+    seen = {item["id"] for item in candidates}
+    for entry in idx.patterns.values():
+        aliases = entry.raw.get("aliases") or []
+        if entry.id not in seen and q in {str(alias).lower() for alias in aliases}:
+            candidates.append({
+                "id": entry.id,
+                "display_id": entry.display_id,
+                "dysfunction_name": entry.dysfunction_name,
+                "match_type": "alias",
+            })
     return {"resolved": candidates[:20], "query": query}
 
 
@@ -515,6 +649,11 @@ def review_stats(idx: PatternIndex) -> dict:
         "per_taxonomy_review_status": counts.get("per_taxonomy_review_status"),
         "per_pattern_review_status": counts.get("per_pattern_review_status"),
         "per_evidence_review_status": counts.get("per_evidence_review_status"),
+        "with_aliases": counts.get("with_aliases"),
+        "with_analysis": counts.get("with_analysis"),
+        "per_analysis_entity_type": counts.get("per_analysis_entity_type"),
+        "per_primary_analysis_unit": counts.get("per_primary_analysis_unit"),
+        "detection_accuracy": DETECTION_ACCURACY,
         "manifest_version": idx.manifest.get("manifest_version"),
         "review_contract_version": idx.manifest.get("review_contract_version"),
         "corpus_sha256": (idx.manifest.get("corpus") or {}).get("sha256"),

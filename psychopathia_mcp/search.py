@@ -18,6 +18,7 @@ import threading
 from typing import Any, Optional
 
 from .loader import PatternIndex, _read_stable_bytes
+from .tools import CASE_SUFFICIENCY, CONFIDENCE_MEANING, signal_fields
 
 # bge-small retrieval instruction, applied to the QUERY only (passages are
 # embedded raw in precompute_embeddings.py). Improves asymmetric retrieval.
@@ -110,20 +111,34 @@ def search(idx: PatternIndex, query: str, limit: int = 10) -> list[dict]:
                 matched_fields.append(field)
         if score == 0:
             continue
+        # Aliases ride in the title field; name the aliases a query hit so a
+        # title match on an everyday term is not mistaken for a name match.
+        term_set = set(terms)
+        matched_aliases = [
+            alias for alias in (entry.raw.get("aliases") or [])
+            if isinstance(alias, str)
+            and (tokens := [t for t in re.findall(r"[a-z0-9]+", alias.lower())
+                            if len(t) > 1 and t not in _STOPWORDS])
+            and set(tokens) <= term_set
+        ]
         scored.append({
             "id": entry.id,
             "display_id": entry.display_id,
             "axis_number": entry.axis_number,
             "dysfunction_name": entry.dysfunction_name,
             "score": round(score, 4),
+            "retrieval_relevance": round(score, 4),
             "matched_in": matched_fields[0] if matched_fields else None,
             "all_matched_fields": matched_fields,
+            "matched_aliases": matched_aliases,
             "confidence": entry.raw.get("confidence"),
             "evidence_level": entry.raw.get("evidence_level"),
             "evidence": entry.raw.get("evidence"),
             "review": entry.raw.get("review"),
             "self_report": entry.raw.get("diagnostic_reliability", {}).get("self_report"),
             "needs_human_review": entry.raw.get("needs_human_review", False),
+            **signal_fields(entry),
+            "case_sufficiency": CASE_SUFFICIENCY,
         })
 
     scored.sort(key=lambda r: -r["score"])
@@ -247,9 +262,11 @@ def differential_diagnosis(
             "axis_number": entry.axis_number,
             "dysfunction_name": entry.dysfunction_name,
             "combined_score": round(combined, 4),
+            "retrieval_relevance": round(combined, 4),
             "keyword_score": kw_score,
             "cosine_score": round(cos, 4) if use_cosine else None,
             "matched_in": kw_hit["matched_in"] if kw_hit else None,
+            "matched_aliases": kw_hit["matched_aliases"] if kw_hit else [],
             "confidence": entry.raw.get("confidence"),
             "evidence_level": entry.raw.get("evidence_level"),
             "evidence": entry.raw.get("evidence"),
@@ -257,6 +274,8 @@ def differential_diagnosis(
             "self_report": entry.raw.get("diagnostic_reliability", {}).get("self_report"),
             "needs_human_review": entry.raw.get("needs_human_review", False),
             "pre_canonical": bool(entry.raw.get("pre_canonical", False)),
+            **signal_fields(entry),
+            "case_sufficiency": CASE_SUFFICIENCY,
         })
 
     scored.sort(key=lambda r: -r["combined_score"])
@@ -281,6 +300,13 @@ def differential_diagnosis(
         "search_method": method,
         "semantic_active": use_cosine,
         "embedding_metadata": embedding_meta,
+        "result_kind": "retrieval_candidates",
+        "retrieval_relevance_meaning": (
+            "lexical/semantic similarity between the observations and the "
+            "corpus text; not a diagnostic probability"
+        ),
+        "confidence_meaning": CONFIDENCE_MEANING,
+        "case_sufficiency": CASE_SUFFICIENCY,
         "note": note,
         "warning": (
             "Query exceeded MAX_QUERY_CHARS "

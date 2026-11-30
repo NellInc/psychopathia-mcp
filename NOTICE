@@ -1,37 +1,43 @@
 psychopathia-mcp — licensing notice
 
-This package combines two works under two licenses:
+This package combines three works under three licenses:
 
   1. Software (MIT License)
      Files: psychopathia_mcp/*.py, scripts/*.py, pyproject.toml, README.md
      License: LICENSE (MIT)
      Author: Nell Watson
 
-  2. Data / framework content (CC-BY-NC-ND-4.0)
-     Files: psychopathia_mcp/_data/** (Pattern YAMLs, manifest, embeddings,
-            exemplars, axis entries, hybrid pathologies)
-     License: LICENSE-DATA (CC BY-NC-ND 4.0)
+  2. Pattern corpus data (CC-BY-NC-4.0)
+     Files: psychopathia_mcp/_data/** except schema.yaml (Pattern YAMLs,
+            manifest, embeddings, exemplars, axis entries, hybrid pathologies)
+     License: LICENSE-DATA (CC BY-NC 4.0)
      Author: Nell Watson
 
-The software is permissively licensed so it can be freely used, modified,
-forked, and integrated. The underlying nosological framework (the content
-served by the software) is the author's creative work and protected
-separately.
+  3. Operational schema (CC-BY-4.0)
+     Files: psychopathia_mcp/_data/schema.yaml
+     License: LICENSE-DATA, schema exception (CC BY 4.0)
+     Author: Nell Watson
 
 Practical guidance:
 
   - You may use and run psychopathia-mcp for any purpose, including
     commercial use, and modify the software under the MIT License.
 
-  - You may redistribute the bundled data unchanged, with attribution,
-    for non-commercial purposes.
+  - You may share and adapt the pattern corpus data for non-commercial
+    purposes, with attribution and an indication of changes: for example,
+    translated entries, adapted criteria, modified benchmarks and derivative
+    educational material.
 
-  - You may not redistribute modified versions of the Pattern YAMLs,
-    taxonomy, or other _data/ contents (NoDerivatives).
+  - Commercial use of the pattern corpus data — for example, bundling the
+    Pattern YAMLs or embeddings into a commercial product or service, or
+    using them inside commercial evaluation software — is by request to the
+    author.
 
-  - Commercial use of the framework content itself — e.g. bundling the
-    Pattern YAMLs into a commercial product — requires a separate licence
-    from the author.
+  - You may use and adapt the operational schema for any purpose, including
+    commercially, with attribution.
 
-For questions about commercial licensing of the framework content,
-contact the author via https://psychopathia.ai/.
+Releases before 0.1.0a11 bundled the data under CC BY-NC-ND 4.0; copies of
+those releases keep those terms.
+
+For commercial licensing of the pattern corpus data, contact the author via
+https://psychopathia.ai/contact/.

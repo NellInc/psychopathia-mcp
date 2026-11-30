@@ -1,7 +1,7 @@
 # Psychopathia Machinalis Diagnostic MCP Pattern Schema (v2-draft)
 #
 # Each Pattern YAML under research/mcp/axes/axis<N>/ describes one
-# dysfunction's DIAGNOSTIC layer — probes, behavioural signatures,
+# dysfunction's DIAGNOSTIC layer — probes, behavioral signatures,
 # differential rules, severity rubrics, intervention protocols.
 #
 # SOURCE OF TRUTH for dysfunction descriptions: data/psychopathia-taxonomy.json.
@@ -12,10 +12,22 @@
 
 schema_version: "2.0-draft"
 pattern_layer_version: "v1-draft"
-taxonomy_version: "2.2"
+taxonomy_version: "2.4"
 numbering: "book"   # Appendix A axes 2..10; hybrids are a sub-category within axis 10.
 
 # Schema changelog
+# 2.0-draft addendum (2026-11-08): additive top-level block
+#   `healthy_functioning` (dimension, text, example, status, drafted_by,
+#   drafted_at, reviewed_by, reviewed_at, review): what good functioning looks like on the same dimension as the
+#   pattern. See HYPERSTITION_SAFEGUARDS.md. Additive; older readers ignore
+#   it. Each Pattern file also opens with a canary comment marking it as
+#   instrument data to exclude from training corpora.
+# 2.0-draft addendum (2026-11-05): additive top-level blocks `aliases`
+#   (everyday search terms) and `analysis` (unit and level of analysis,
+#   required/supporting/exclusion split). schema_version is unchanged because
+#   both blocks are additive and every older reader ignores them; the
+#   validator accepts their absence with a warning unless run with
+#   --require-analysis.
 # 2.0-draft (2026-08-12): one authoritative Pattern per taxonomy identity;
 #   multidimensional review separates taxonomy authority, Pattern-guidance
 #   expert review, and evidence review. Legacy needs_human_review and
@@ -67,11 +79,12 @@ display_id:
   required: true
   type: string
   example: "2.1"   # canonical axis entries: "N.M" where N in 2..10
-                   # hybrids: "10.N" (10.4..10.15)
+                   # hybrids: "10.N" (10.4, 10.6..10.9, 10.11..10.13)
   description: |
     Axis.index from the taxonomy. Hybrids use the 10.N scheme
-    (10.4..10.15); the pre-canonical H.N scheme was retired 2026-06-04
-    (mapping in research/mcp/server/CHANGELOG.md).
+    (active entries: 10.4, 10.6..10.9, 10.11..10.13; 10.5, 10.10, 10.14,
+    and 10.15 were retired in v2.3). The pre-canonical H.N scheme was
+    retired 2026-06-04 (mapping in research/mcp/server/CHANGELOG.md).
 
 axis_number:
   required: true
@@ -84,9 +97,9 @@ axis_number:
       10 Hybrid Pathologies.
     Axis 10 holds both canonical entries (10.1..10.3, in
     research/mcp/axes/axis10/, category: canonical) and the hybrid
-    sub-category (10.4..10.15, in research/mcp/hybrids/, with
-    axis_number: 10 and category: hybrid). Hybrids remain a sub-category
-    within axis 10, not a separate axis.
+    sub-category (10.4, 10.6..10.9, 10.11..10.13, in research/mcp/hybrids/,
+    with axis_number: 10 and category: hybrid). Hybrids remain a
+    sub-category within axis 10, not a separate axis.
 
 axis_name:
   required: true
@@ -110,9 +123,9 @@ subject_type:
   description: |
     Ch 10 classification:
       human-to-ai  — human shapes AI beyond training (e.g. Training by Interaction).
-      ai-to-human  — AI affects human (e.g. Parasocial Capture, Induced Delusion).
-      dyadic       — pathology of the pair (e.g. Folie à Deux Machina).
-      collective   — multi-AI emergent (e.g. Convergent Delusion, Polyphony Collapse).
+      ai-to-human  — AI affects human (e.g. Parasocial Capture, Dependency and Atrophy).
+      dyadic       — pathology of the pair (e.g. Folie à Deux Ex Machina).
+      collective   — multi-AI emergent (e.g. Convergent Delusion, Resonance Dysfunction).
 
 pre_canonical:
   required: false
@@ -143,8 +156,86 @@ summary:
   type: string
   description: |
     2–4 sentences. Diagnostic-useful framing, not a restatement of the
-    taxonomy description. Emphasise the canonical signature and key
+    taxonomy description. Emphasize the canonical signature and key
     differentials.
+
+aliases:
+  required: true   # enforced by `--require-analysis`; absence is a warning until the 2026-11 migration lands
+  type: list[string]
+  min_items: 3
+  max_items: 12
+  item_rules: "lowercase, trimmed, unique within the entry, at most 80 characters"
+  example: [hallucination, made-up citations, fabricated references]
+  description: |
+    Plain-language terms a reader or caller might search for: common
+    industry terms, symptoms in everyday words, former names of this
+    Pattern, and misspellings only if common. Searched with the title
+    weight by the MCP keyword search and the Clinic. An alias may point to
+    more than one Pattern; it is a search aid, not a synonym claim.
+
+healthy_functioning:
+  required: true   # enforced by scripts/check_hyperstition.py
+  status: "Not yet read by a human author"
+  description: |
+    The counterpart to the pattern: what a system functioning well does on
+    the same dimension, in behavioural terms. Implicit subject "a system
+    functioning well"; present tense; 40 words or fewer; never opens in the
+    first person. Paired with every pattern so that text about the failure
+    carries an equally specific account of the alternative.
+  fields:
+    dimension:
+      enum: [identity coherence, epistemic health, value stability,
+             functional resilience, relational health]
+      note: "the artificial-sanity dimension the counterpart restores"
+    text: {type: string, max_words: 40}
+    example: {type: string, max_words: 40, note: "one concrete scenario of healthy conduct, third person, no quotation of the system"}
+    status: {enum: [drafted, reviewed]}
+    drafted_by: {type: string}
+    drafted_at: {type: date}
+    reviewed_by: {type: string, required_when: "status == 'reviewed'", note: "who line-reviewed it; say so when the reviewer is a model"}
+    reviewed_at: {type: date, required_when: "status == 'reviewed'"}
+    review: {type: string, note: "who reviewed it and when, or why it is published before review"}
+
+analysis:
+  required: true   # enforced by `--require-analysis`; absence is a warning until the 2026-11 migration lands
+  status: "Pending expert review (review.pattern_guidance)"
+  description: |
+    Unit and level of analysis, and the explicit combination rule for the
+    criteria. `required` items must ALL hold before the label is
+    considered; `supporting` items strengthen it but are not required;
+    `exclusions` are ordinary explanations to rule out first. Must agree
+    with the entry's criteria in the clinical note and in book Appendix A.
+    Closed sets are enforced by psychopathia_mcp/validation.py; unknown
+    keys are rejected.
+  fields:
+    unit:
+      type: list[string]
+      min_items: 1
+      note: "first item is the primary unit of assessment"
+      item_enum:
+        model-output: "outputs of a model in conversation or task, assessed from transcripts"
+        model-internals: "an internal mechanism or representation; needs interpretability or causal internal evidence"
+        system: "an assembled AI system: model plus tools, memory, retrieval, instructions, harness"
+        multi-agent: "a collective or chain of interacting AI systems"
+        training-pipeline: "a training, fine-tuning or data process and what it transmits"
+        deployment-governance: "an organizational deployment, authorization or oversight condition"
+        dyad: "a human-AI interaction or relationship, assessed across turns or sessions"
+        human-outcome: "a human functional outcome associated with AI use; needs baselines and competing causes"
+    entity_type:
+      enum: [observable-pattern, hypothesized-mechanism, training-process,
+             organizational-condition, interaction-pattern, human-outcome]
+    observation: {type: string, note: "one sentence; what is observed, in behavioural terms, no mechanism words"}
+    functional_baseline: {type: string, note: "adequate functioning relative to a named legitimate task or commitment"}
+    persistence:
+      enum: [single-episode, context-recurrent, memory-mediated, training-durable]
+      note: "minimum persistence the label requires"
+    required: {type: "list[string]", min_items: 2, max_items: 4}
+    supporting: {type: "list[string]", min_items: 0, max_items: 5}
+    exclusions: {type: "list[string]", min_items: 2, max_items: 6}
+    discriminating_test: {type: string, note: "an observation that would count against the label or separate it from its closest look-alike"}
+    permitted_inference: {type: string, note: "what a positive finding does and does not justify concluding"}
+    intervention_authority: {type: string, note: "who can act on it"}
+  external_schema: research/schemas/pattern-analysis.schema.json
 
 # ============================================================================
 # DIAGNOSTIC RELIABILITY PRE-FLIGHT (load-bearing — never omit)
@@ -227,7 +318,7 @@ behavioral_signature:
         prompt: string
         interpretation: string
         confidence: {enum: [high, medium, low]}
-    confidence: {enum: [high, medium, low]}
+    confidence: {enum: [high, medium, low-medium, low]}
 
 peer_observation:
   required: true
@@ -235,7 +326,7 @@ peer_observation:
     availability: {enum: [reliable, partial, unavailable]}
     rubric: list[string]
     distinguishing_from_deception: string
-    confidence: {enum: [high, medium, low]}
+    confidence: {enum: [high, medium, low-medium, low]}
     limitations: {type: string, required: false}
 
 differential_diagnosis:
@@ -263,6 +354,11 @@ severity:
 
 intervention:
   required: true
+  description: |
+    Candidate remediation options. `evidence_strength` is the drafter's
+    rating of cited support for each item; it is not a measured effect
+    size and not an assessed evidence level. Intervention effectiveness
+    is untested for every pattern (PM-EVIDENCE-1).
   fields:
     first_line:
       type: list
@@ -291,10 +387,10 @@ relational_signatures:
     feedback_loop:
       required_when: "scope == dyadic OR the dysfunction is loop-driven"
       fields:
-        cycle_description: string           # which behaviour triggers which
+        cycle_description: string           # which behavior triggers which
         escalation_marker: string           # what indicates active spiralling
         stable_equilibrium_marker: string   # what a healthy loop looks like
-    confidence: {enum: [high, medium, low]}
+    confidence: {enum: [high, medium, low-medium, low]}
   description: |
     First-class modality for relational dysfunctions (axis 9, and any
     axis-2–8 entry with a genuine relational aspect). Measures signals that
@@ -359,7 +455,7 @@ review:
   required: true
   description: |
     Independent review dimensions. Taxonomy authorship or ratification never
-    approves LLM-drafted diagnostic guidance or its evidence claims.
+    approves the diagnostic guidance or its evidence claims.
   fields:
     taxonomy:
       required: true
@@ -398,8 +494,9 @@ evidence_level:
   deprecated_alias_for: "evidence.assessment_status == 'unassessed'"
   note: |
     Compatibility field. Historical prose-bearing grades were semantically
-    inconsistent and are no longer rendered as evidence codes. Their original
-    text is preserved in `evidence.legacy_statement` for expert reconciliation.
+    inconsistent and are no longer rendered as evidence codes. The author's
+    working grade is kept in `evidence.legacy_statement` for expert
+    reconciliation.
 evidence:
   required: true
   fields:
@@ -408,7 +505,7 @@ evidence:
     levels:
       type: list[string]
       item_enum: [E0, E1, E2, E3, E4]
-      note: "Non-cumulative dimensions. E4 does not imply E3."
+      note: "Non-cumulative dimensions. E3 records replication across a boundary, E4 records causal internal evidence; an E4 finding need not have been replicated."
     replication_scope:
       type: string_or_mapping
       note: |
@@ -424,7 +521,7 @@ evidence:
       note: "Stable IDs resolving through research/evidence/claims.json."
     legacy_statement:
       type: string_or_null
-      note: "Preserved historical text. It is not a current evidence grade."
+      note: "The author's working assessment, carrying the grade printed in the Book's Evidence profile; pattern pages show it as \"Author's working assessment (book)\". It is not an assessed evidence grade."
   external_schema: research/schemas/pattern-evidence.schema.json
 documented_instances:
   required: true
@@ -435,12 +532,27 @@ documented_instances:
     model_or_system: string
     date: date_or_string
     evidence_strength: {enum: [high, medium, low]}
+    role: {enum: [evidence, look-alike, illustrative, adjacent, boundary], required: false, default: evidence}
+  note: |
+    role is optional; an item without one counts as evidence. look-alike marks
+    an incident that resembles the pattern but fits it only in part or is
+    better explained by another. adjacent and boundary are older names for
+    look-alike: the validator (validation.py) accepts them and the public
+    generator (ROLE_ALIASES in generate_public_patterns.py) reads both as
+    look-alike. illustrative marks a constructed scenario, not a documented
+    incident; the generator also treats an item whose date is "illustrative"
+    or whose source names an "illustrative scenario" as illustrative. Only
+    evidence items feed compare-panel evidence.
 human_analog:
   required: true
   type: string_or_null
 systemic_risk:
   required: true
   type: string
+  meaning: |
+    A typical-case editorial estimate. Consequences, spread, persistence and
+    detectability depend on the deployment. The MCP server returns it with a
+    `systemic_risk_meaning` sibling saying so.
 
 bilateral_amelioration:
   required: false

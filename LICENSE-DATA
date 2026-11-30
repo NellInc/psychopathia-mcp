@@ -1,38 +1,46 @@
-Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+and, for schema.yaml only, Creative Commons Attribution 4.0 International
+(CC BY 4.0)
 
 Copyright (c) Nell Watson
 
-The content bundled under psychopathia_mcp/_data/ — including the Pattern
-YAMLs (axis entries, exemplars, hybrid pathologies), the manifest, the
-cross-reference graph, pre-computed embeddings, and any accompanying
+The content bundled under psychopathia_mcp/_data/ — the Pattern YAMLs (axis
+entries, exemplars, hybrid pathologies), the manifest, the cross-reference
+graph, pre-computed embeddings, DATA_MANIFEST.json and any accompanying
 taxonomy metadata — is licensed under the Creative Commons
-Attribution-NonCommercial-NoDerivatives 4.0 International License.
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
 
 To view a copy of this license, visit:
-https://creativecommons.org/licenses/by-nc-nd/4.0/
+https://creativecommons.org/licenses/by-nc/4.0/
 
 You are free to:
   - Share: copy and redistribute the material in any medium or format.
+  - Adapt: remix, transform, and build upon the material, for example by
+    translating entries, adapting criteria, modifying benchmarks or writing
+    derivative educational material.
 
 Under the following terms:
   - Attribution: You must give appropriate credit, provide a link to the
     license, and indicate if changes were made.
   - NonCommercial: You may not use the material for commercial purposes.
-  - NoDerivatives: If you remix, transform, or build upon the material,
-    you may not distribute the modified material.
+    Commercial use is by request to the rights holder.
 
 No additional restrictions: You may not apply legal terms or technological
 measures that legally restrict others from doing anything the license permits.
 
+Schema exception: psychopathia_mcp/_data/schema.yaml, the operational schema,
+is licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0), which also permits commercial use, with credit and an indication
+of changes. To view a copy of this license, visit:
+https://creativecommons.org/licenses/by/4.0/
+
 ---
 
-Scope: This license applies only to the content under
-psychopathia_mcp/_data/ (the diagnostic framework's creative expression).
+Scope: This file covers only the content under psychopathia_mcp/_data/.
 
 The Python source code that serves this data (psychopathia_mcp/*.py) is
 licensed separately under the MIT License — see LICENSE.
 
-Querying, loading, and serving the data via the provided software does not
-constitute a derivative work of the data for the purposes of the
-NoDerivatives clause. Modifying the Pattern YAMLs themselves and
-redistributing the modified forms does.
+Earlier releases: psychopathia-mcp releases before 0.1.0a11 bundled this
+content under CC BY-NC-ND 4.0, and copies of those releases keep those terms.
+These terms apply from release 0.1.0a11 onward.

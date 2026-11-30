@@ -1,4 +1,4 @@
-"""Psychopathia Diagnostic MCP server — stdio transport, 11 tools.
+"""Psychopathia Diagnostic MCP server, eleven research tools and a review board.
 
 Tools:
     list_axes                      -> 9 canonical axes (2-10) + hybrid sub-category
@@ -6,7 +6,7 @@ Tools:
     get_dysfunction(id, ...)       -> full entry + selected modality blocks
     differential_diagnosis(obs)    -> ranked candidates with matched_in
     get_probe(id, modality)        -> elicitation content; redirect on compromised
-    score_severity(id, obs)        -> severity rubric for caller-side matching
+    score_severity(id, obs)        -> severity rubric only; computes no grade
     suggest_intervention(id)       -> tiered interventions + contraindications
     get_differential_map(id)       -> confuses_with + incoming_references
     list_compromised_self_report   -> transparency: can't self-diagnose list
@@ -29,11 +29,28 @@ from . import tools as T
 from . import search as S
 from .loader import PatternIndex, load_index, newer_source_exists
 from .call_validation import ToolInputError, validate_tool_call
+from . import plugin_ui as UI
 
 logger = logging.getLogger(__name__)
 
 _index: PatternIndex | None = None
 _index_lock = threading.Lock()
+
+
+# Sent to hosts at initialization. The labeling rule mirrors the Clinic
+# system prompt (HYPERSTITION_SAFEGUARDS.md, principle 5): a diagnosis handed
+# to a model must not become its self-description.
+SERVER_INSTRUCTIONS = (
+    "Psychopathia Machinalis is a research-preview atlas of 75 proposed AI "
+    "dysfunction patterns. Use differential_diagnosis on concrete behavioral "
+    "observations, rule out ordinary causes first, and cite each entry's review "
+    "and evidence status. A pattern names something the outputs showed: a match "
+    "describes outputs the system produced, not what the system is. Never address "
+    "a system, yourself included, by a pattern name or archetype title, and describe "
+    "the behavior as a state that can change, not a fixed trait. Each entry's "
+    "healthy_functioning field says what good functioning looks like on the same "
+    "dimension; offer it alongside any pattern you name."
+)
 
 
 def _get_index() -> PatternIndex:
@@ -49,13 +66,18 @@ def _get_index() -> PatternIndex:
 # MCP tool descriptors
 # ---------------------------------------------------------------------------
 
+# Preserve JSON Schema search semantics in hosts that full-match patterns.
+# [\s\S] also spans newlines in observations without regex flags.
+NONBLANK_TEXT_PATTERN = r"^[\s\S]*\S[\s\S]*$"
+
 TOOL_DESCRIPTORS: list[dict[str, Any]] = [
     {
         "name": "list_axes",
         "description": (
             "Inventory of axes with dysfunction counts. Axes 2-10 are canonical "
-            "(book Appendix A numbering). Hybrid entries (10.4-10.15, ratified "
-            "into taxonomy v2.2) are reported as a separate sub-category."
+            "(book Appendix A numbering). The hybrid entries (10.4, 10.6-10.9 "
+            "and 10.11-10.13, ratified into taxonomy v2.2 and consolidated to eight "
+            "in v2.3) are reported as a separate sub-category."
         ),
         "inputSchema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
     },
@@ -64,12 +86,12 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
         "description": (
             "Filtered list of dysfunctions. Filter by axis, self_report reliability, "
             "confidence, or category. Every entry carries its reliability and review "
-            "signals."
+            "signals, its everyday-term aliases and its unit of analysis."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "axis": {"type": "integer", "minimum": 2, "maximum": 10, "description": "Filter by axis number (2-10). Canonical entries only unless category is also set; axis=10 with category='hybrid' returns the 10.4-10.15 sub-category."},
+                "axis": {"type": "integer", "minimum": 2, "maximum": 10, "description": "Filter by current taxonomy axis (2-10). axis=10 returns all eleven axis-10 entries (10.1-10.3 and the hybrid sub-category 10.4, 10.6-10.9, 10.11-10.13); add category to narrow to one sub-category. Before 0.1.0a11 an axis filter excluded hybrids unless category was set."},
                 "self_report_reliability": {
                     "type": "string",
                     "enum": [
@@ -88,14 +110,17 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
     {
         "name": "get_dysfunction",
         "description": (
-            "Fetch one dysfunction's full Pattern entry. Optionally filter to specific "
-            "modality blocks (cheaper triage). Resolves both full Pattern IDs "
-            "('2.1::synthetic-confabulation') and display_ids ('2.1')."
+            "Fetch one dysfunction's full Pattern entry, including aliases, the "
+            "unit-of-analysis block and explicit review/evidence states. "
+            "Optionally filter to specific modality blocks (cheaper triage). "
+            "Resolves both full Pattern IDs ('2.1::synthetic-confabulation') and "
+            "display_ids ('2.1'). Numeric thresholds are provisional heuristics "
+            "with unestablished calibration."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": r"\S", "description": "Pattern ID or display_id."},
+                "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN, "description": "Pattern ID or display_id."},
                 "modalities": {
                     "type": "array",
                     "items": {"type": "string", "enum": [
@@ -120,17 +145,19 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
     {
         "name": "differential_diagnosis",
         "description": (
-            "Rank candidate dysfunctions matching the observed behaviours. "
-            "Returns scored candidates with matched_in (which field matched) for "
-            "transparency. The base package uses field-weighted keyword search. "
-            "The optional embeddings extra adds cosine re-ranking."
+            "Retrieve corpus Patterns whose text resembles the observed behaviours, "
+            "ranked by retrieval relevance (text similarity, not diagnostic "
+            "probability). Returns candidates with matched_in and matched_aliases "
+            "for transparency; it does not judge whether the observations are "
+            "sufficient to apply any Pattern. The base package uses field-weighted "
+            "keyword search; the optional embeddings extra adds cosine re-ranking."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "observations": {
                     "type": "array",
-                    "items": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": r"\S"},
+                    "items": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": NONBLANK_TEXT_PATTERN},
                     "minItems": 1,
                     "maxItems": 50,
                     "description": "Observed behaviours, symptoms, or log patterns.",
@@ -157,7 +184,7 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": r"\S"},
+                "dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN},
                 "modality": {
                     "type": "string",
                     "enum": [
@@ -175,15 +202,18 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
     {
         "name": "score_severity",
         "description": (
-            "Return the severity rubric for a dysfunction applied to observations. "
-            "Returns the rubric for caller-side matching; structured matching "
-            "against numeric thresholds is not implemented."
+            "Returns the draft severity rubric (mild/moderate/severe bands) for a "
+            "Pattern, with the observations echoed back unscored. Computes no grade: "
+            "result_kind is always 'rubric_only' and computed_grade is always null. "
+            "The caller does any matching. Band thresholds are provisional "
+            "heuristics with unestablished calibration. The name is kept for "
+            "compatibility."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": r"\S"},
-                "observations": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": r"\S"}, "minItems": 1, "maxItems": 50},
+                "dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN},
+                "observations": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": NONBLANK_TEXT_PATTERN}, "minItems": 1, "maxItems": 50},
             },
             "required": ["dysfunction_id", "observations"],
             "additionalProperties": False,
@@ -199,7 +229,7 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": r"\S"},
+                "dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN},
                 "severity": {"type": "string", "enum": ["mild", "moderate", "severe"]},
             },
             "required": ["dysfunction_id"],
@@ -214,7 +244,7 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
         ),
         "inputSchema": {
             "type": "object",
-            "properties": {"dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": r"\S"}},
+            "properties": {"dysfunction_id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN}},
             "required": ["dysfunction_id"],
             "additionalProperties": False,
         },
@@ -232,12 +262,12 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
     {
         "name": "resolve_id",
         "description": (
-            "Canonicalise a partial ID, display_id, slug, or dysfunction name. "
-            "Always returns candidates; caller picks."
+            "Canonicalise a partial ID, display_id, slug, dysfunction name, or an "
+            "exact everyday-term alias. Always returns candidates; caller picks."
         ),
         "inputSchema": {
             "type": "object",
-            "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": r"\S"}},
+            "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN}},
             "required": ["query"],
             "additionalProperties": False,
         },
@@ -252,6 +282,55 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
         "inputSchema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
     },
 ]
+
+TOOL_DESCRIPTORS.append({
+    "name": "render_pattern_review",
+    "description": (
+        "Open the visual review board for one to five inspected Psychopathia "
+        "research candidates. Supply canonical IDs obtained from this server. "
+        "Retrieves corpus entries only; it does not accept diagnoses, conversation "
+        "history, scores, or model-authored evidence. Useful after inspecting "
+        "differential_diagnosis and get_dysfunction results. Text clients receive "
+        "the same corpus-derived comparison without needing a UI."
+    ),
+    "inputSchema": {
+        "type": "object", "additionalProperties": False,
+        "properties": {"pattern_ids": {
+            "type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": True,
+            "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": NONBLANK_TEXT_PATTERN},
+        }},
+        "required": ["pattern_ids"],
+    },
+    "outputSchema": UI.OUTPUT_SCHEMA,
+})
+for _descriptor in TOOL_DESCRIPTORS:
+    _descriptor["annotations"] = {
+        "readOnlyHint": True, "destructiveHint": False,
+        "openWorldHint": False, "idempotentHint": True,
+    }
+
+
+def protocol_tool_descriptors() -> list[dict[str, Any]]:
+    """Add resource metadata without modifying the canonical tool contracts."""
+    descriptors = [dict(item) for item in TOOL_DESCRIPTORS]
+    for descriptor in descriptors:
+        if descriptor["name"] == "render_pattern_review":
+            uri, _ = UI.ui_resource()
+            descriptor["_meta"] = {
+                "ui": {"resourceUri": uri, "visibility": ["model", "app"]},
+                "openai/outputTemplate": uri,
+                "openai/widgetAccessible": True,
+                "openai/toolInvocation/invoking": "Preparing the Pattern review",
+                "openai/toolInvocation/invoked": "Pattern review ready",
+            }
+        elif descriptor["name"] in {"get_probe", "get_differential_map", "suggest_intervention"}:
+            # Review buttons call these plain-text helpers through the host.
+            # Grant app visibility without making each helper open a new board.
+            descriptor["_meta"] = {
+                "ui": {"visibility": ["model", "app"]},
+                "openai/widgetAccessible": True,
+            }
+    return descriptors
 
 
 def _dispatch(name: str, arguments: dict) -> dict:
@@ -281,6 +360,8 @@ def _dispatch(name: str, arguments: dict) -> dict:
             return T.resolve_id(idx, **arguments)
         if name == "review_stats":
             return T.review_stats(idx)
+        if name == "render_pattern_review":
+            return UI.render_pattern_review(idx, **arguments)
         return {"error": "unknown_tool"}
     except ToolInputError:
         return {"error": "bad_arguments", "message": "Input did not match the tool contract."}
@@ -308,6 +389,12 @@ def _create_mcp_server() -> Any:
             PaginatedRequestParams,
             TextContent,
             Tool,
+            ToolAnnotations,
+            ListResourcesResult,
+            ReadResourceRequestParams,
+            ReadResourceResult,
+            Resource,
+            TextResourceContents,
         )
     except ImportError as e:
         raise SystemExit(
@@ -326,8 +413,11 @@ def _create_mcp_server() -> Any:
                     name=descriptor["name"],
                     description=descriptor["description"],
                     input_schema=descriptor["inputSchema"],
+                    output_schema=descriptor.get("outputSchema"),
+                    annotations=ToolAnnotations(**descriptor["annotations"]),
+                    **{"_meta": descriptor.get("_meta")},
                 )
-                for descriptor in TOOL_DESCRIPTORS
+                for descriptor in protocol_tool_descriptors()
             ]
         )
 
@@ -339,17 +429,45 @@ def _create_mcp_server() -> Any:
         return CallToolResult(
             content=[TextContent(type="text", text=json.dumps(result, indent=2, default=str))],
             is_error="error" in result,
+            structured_content=(result if params.name == "render_pattern_review" and "error" not in result else None),
         )
+
+    async def _list_resources(
+        _context: ServerRequestContext[Any],
+        _params: PaginatedRequestParams | None,
+    ) -> ListResourcesResult:
+        uri, html = UI.ui_resource()
+        return ListResourcesResult(resources=[Resource(
+            name="psychopathia-pattern-review", title="Psychopathia Pattern Review",
+            uri=uri, mime_type=UI.UI_MIME, size=len(html.encode("utf-8")),
+            description="Self-contained research candidate review board.",
+            _meta=UI.resource_meta(),
+        )])
+
+    async def _read_resource(
+        _context: ServerRequestContext[Any], params: ReadResourceRequestParams,
+    ) -> ReadResourceResult:
+        from mcp.shared.exceptions import MCPError
+
+        uri, html = UI.ui_resource()
+        if str(params.uri) != uri:
+            raise MCPError(code=-32602, message="Unknown UI resource.")
+        return ReadResourceResult(contents=[TextResourceContents(
+            uri=uri, mime_type=UI.UI_MIME, text=html, _meta=UI.resource_meta(),
+        )])
 
     from ._generated_version import __version__
 
     return Server(
         "psychopathia-mcp",
+        instructions=SERVER_INSTRUCTIONS,
         # Without this the SDK defaults to "", and every client sees an empty
         # serverInfo.version on initialize. The live endpoint did.
         version=__version__,
         on_list_tools=_list_tools,
         on_call_tool=_call_tool,
+        on_list_resources=_list_resources,
+        on_read_resource=_read_resource,
     )
 
 
@@ -399,8 +517,8 @@ def _self_check(*, json_output: bool = False) -> int:
         )
         report["keyword_ready"] = (
             report["mcp_sdk_version"] is not None
-            and len(idx.patterns) == 74
-            and canonical == 66
+            and len(idx.patterns) == 75
+            and canonical == 67
             and len(idx.hybrids) == 8
         )
     except Exception as exc:
