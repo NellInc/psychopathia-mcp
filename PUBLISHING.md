@@ -15,7 +15,9 @@ longer on disk fails confusingly instead of obviously.
 
 There is no open candidate. The OpenAI plugin package is in `plugins/psychopathia/`.
 
-Version `0.1.0a13` was published to PyPI on 2026-11-30 from commit `3db0fadc` (the squash merge of PR #147; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `33388579af37ffdb…`, sdist `d9998cdc410ccfa2…`, both matching PyPI's digests). It carries taxonomy v2.4 (75 Patterns, adding 4.11 Implanted Trigger Response) and the 2026-11-30 corpus repair: entry text restored after an outside editing pass, documented instances and differential rules checked against their sources, `legacy_statement` aligned with the Book's grades, and the embedding matrix rebuilt (75x384). A fresh isolated install from PyPI reports `0.1.0a13`, 12 tools and 75 Patterns (67 canonical, 8 hybrid). The same day the hosted endpoint was promoted to the same wheel and the Official MCP Registry record `io.github.NellInc/psychopathia-mcp@0.1.0a13` was published, replacing `0.1.0a7` as the registry's latest. Nell Watson directed the fixes and the release ("fix everything, including the mcp"; "commit, push and get everything live") on 30 November 2026. Rollback is a PyPI yank; `0.1.0a12` stays available.
+Version `0.1.0a14` was published to PyPI on 2026-12-05 from commit `8d98171b` (the squash merge of PR #153, carrying PRs #149 and #151; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `f8f88507c2f9623a…`, sdist `6faf3c1fa32a3832…`, both matching PyPI's digests). It carries the 30 November differential wording (5.2 against 3.1, 4.8 against 2.1) and the 4 December 10.13 and 10.12 additions: Shah & Morrin (2026, *BMC Psychiatry*) as a 10.13 documented instance, output patterns and first-line interventions for generated material presented as evidence and for advice against treatment, and mania in 10.12's elaboration signal and output patterns; the 10.12 embedding row is rebuilt. A fresh isolated install from PyPI reports `0.1.0a14` and 75 Patterns; over stdio and HTTP it serves 12 tools. The same day the hosted endpoint was promoted to the same wheel and the Official MCP Registry record `io.github.NellInc/psychopathia-mcp@0.1.0a14` was published as the registry's latest. Nell Watson authorized the release ("Proceed please") on 5 December 2026 after reviewing the candidate receipt. Rollback is a PyPI yank; `0.1.0a13` stays available.
+
+Version `0.1.0a13` was published to PyPI on 2026-11-30 from commit `3db0fadc` (the squash merge of PR #147; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `33388579af37ffdb…`, sdist `d9998cdc410ccfa2…`, both matching PyPI's digests). It carries taxonomy v2.4 (75 Patterns, adding 4.11 Implanted Trigger Response) and the 2026-11-30 corpus repair: entry text restored after an outside editing pass, documented instances and differential rules checked against their sources, `legacy_statement` aligned with the Book's grades, and the embedding matrix rebuilt (75x384). A fresh isolated install from PyPI reports `0.1.0a13`, 12 tools and 75 Patterns (67 canonical, 8 hybrid). The same day the hosted endpoint was promoted to the same wheel and the Official MCP Registry record `io.github.NellInc/psychopathia-mcp@0.1.0a13` was published, replacing `0.1.0a7` as the registry's latest. Nell Watson directed the fixes and the release ("fix everything, including the mcp"; "commit, push and get everything live") on 30 November 2026. Rollback is a PyPI yank; `0.1.0a12` stays available. The receipt was then re-verified on the same PyPI bytes at the release-record commit `242ce73c`, so the public mirror candidate (source parity is checked against the receipt) carries the recorded `PUBLISHED_VERSION` and the corrected sync script; the wheel and sdist digests are unchanged.
 
 Version `0.1.0a12` was published to PyPI on 2026-11-10 from commit `c1486309` (the squash merge of PR #126; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `47962c963427966c…`, sdist `3525619802a4d4d9…`, both matching PyPI's digests). It is a wording-only change from 0.1.0a11: the authorship label is removed from tool descriptions, `confidence_meaning`, the `analysis` review label, the schema notes and each Pattern's `healthy_functioning.review` note. The wheel differs from the 0.1.0a11 wheel only in those strings, the version and the digests that follow; the embedding vectors are byte-identical. A fresh isolated install from PyPI reports `0.1.0a12`, 12 tools and 74 Patterns. Nell Watson directed the removal and the release on 10 November 2026. Rollback is a PyPI yank; `0.1.0a11` stays available.
 
@@ -117,8 +119,8 @@ accepted wheel in its own virtual environment. It does not follow PyPI or main:
 **publishing the package does not refresh it.** Publishing a record without
 promoting a new release points clients at corrected metadata over a stale corpus.
 
-**What the box runs, as of 2026-11-30:** package `0.1.0a13`, the wheel published
-to PyPI (sha256 `33388579af37ffdb…`, built from commit `3db0fadc`), MCP SDK
+**What the box runs, as of 2026-12-05:** package `0.1.0a14`, the wheel published
+to PyPI (sha256 `f8f88507c2f9623a…`, built from commit `8d98171b`), MCP SDK
 `2.3.0`, uvicorn `0.54.0`, starlette `1.7.0`, Python `3.11.2`, corpus from the
 wheel's bundled `_data/`. Record the commit, package version and SDK here
 whenever you promote a release, so the next person can tell what is actually
@@ -132,10 +134,10 @@ Since 30 September 2026 (`0.1.0a10`) the service has run from
 staged-source era; one further drop-in owns `ExecStart`:
 
 ```ini
-# /etc/systemd/system/psychopathia-mcp.service.d/99-release-0.1.0a13.conf
+# /etc/systemd/system/psychopathia-mcp.service.d/99-release-0.1.0a14.conf
 [Service]
 ExecStart=
-ExecStart=/opt/psychopathia/releases/0.1.0a13-3db0fadc/.venv/bin/psychopathia-mcp
+ExecStart=/opt/psychopathia/releases/0.1.0a14-8d98171b/.venv/bin/psychopathia-mcp
 UnsetEnvironment=PSYCHOPATHIA_DATA_DIR
 Environment=HF_HUB_OFFLINE=1
 Environment=TRANSFORMERS_OFFLINE=1
@@ -164,12 +166,13 @@ To promote a release:
 5. Require a stable `MainPID`, `NRestarts=0` and a loopback `initialize` on port
    8082 reporting the new version; otherwise restore the old drop-in and restart.
 
-**Rollback to `0.1.0a12`:** the release
-`/opt/psychopathia/releases/0.1.0a12-c1486309` is kept. Remove
-`99-release-0.1.0a13.conf`, copy
-`/opt/psychopathia/releases/dropin-backups/99-release-0.1.0a12.conf` back into
+**Rollback to `0.1.0a13`:** the release
+`/opt/psychopathia/releases/0.1.0a13-3db0fadc` is kept. Remove
+`99-release-0.1.0a14.conf`, copy
+`/opt/psychopathia/releases/dropin-backups/99-release-0.1.0a13.conf` back into
 the drop-in directory, then `systemctl daemon-reload` and
-`systemctl restart psychopathia-mcp`. The `0.1.0a11` release
+`systemctl restart psychopathia-mcp`. The `0.1.0a12` release
+(`0.1.0a12-c1486309`, drop-in backup `99-release-0.1.0a12.conf`), the `0.1.0a11` release
 (`0.1.0a11-ca551a30`, drop-in backup `99-release-0.1.0a11.conf`) and the `0.1.0a10` release
 (`0.1.0a10-05f709d9-jwt2151-portable`, drop-in backup `99-openai-plugin-a10.conf`)
 is also still on the box.
@@ -199,7 +202,7 @@ catches:
 Both environment settings live in a systemd drop-in at
 `/etc/systemd/system/psychopathia-mcp.service.d/allowed-hosts.conf`.
 
-History: staged source at commit `ce31368` / `0.1.0a7` / MCP SDK `2.1.1` from 2026-09-04; release directory `0.1.0a10-05f709d9-jwt2151-portable` (a wheel built from `05f709d9`, never uploaded to PyPI) from 2026-09-30; `0.1.0a11-ca551a30` from 2026-11-10 (01:59 UTC); `0.1.0a12-c1486309` from 2026-11-10 (10:24 UTC); `0.1.0a13-3db0fadc` from 2026-11-30 (sibling `saferagenticai-mcp` and `cloudflared` PIDs unchanged across the restart). The a8 and a9 paragraphs above say the box was "still staged from `ce31368` / a7"; that was true when written and stopped being true on 30 September.
+History: staged source at commit `ce31368` / `0.1.0a7` / MCP SDK `2.1.1` from 2026-09-04; release directory `0.1.0a10-05f709d9-jwt2151-portable` (a wheel built from `05f709d9`, never uploaded to PyPI) from 2026-09-30; `0.1.0a11-ca551a30` from 2026-11-10 (01:59 UTC); `0.1.0a12-c1486309` from 2026-11-10 (10:24 UTC); `0.1.0a13-3db0fadc` from 2026-11-30 (sibling `saferagenticai-mcp` and `cloudflared` PIDs unchanged across the restart); `0.1.0a14-8d98171b` from 2026-12-05 (siblings again unchanged, `NRestarts=0`). The a8 and a9 paragraphs above say the box was "still staged from `ce31368` / a7"; that was true when written and stopped being true on 30 September.
 
 ### Proving a promotion landed
 
@@ -208,6 +211,8 @@ Verified through `https://mcp.psychopathia.ai/mcp` on 2026-11-10 after the a11 p
 Verified again on 2026-11-10 after the a12 promotion: `initialize` reports `0.1.0a12`; the same `resolve_id` and `get_dysfunction("5.4")` results hold; and a scan of `tools/list` plus `get_dysfunction` for all 74 Patterns finds no authorship label.
 
 Verified on 2026-11-30 after the a13 promotion: `initialize` reports `0.1.0a13` and instructions naming 75 patterns; `resolve_id("4.11")` answers `4.11::implanted-trigger-response` (absent before); `get_dysfunction("2.3")` carries the repaired legacy statement `E1 (case-level evidence; persona bleed documented in role-play scenarios)`; `review_stats` reports 75 entries and taxonomy `2.4`.
+
+Verified on 2026-12-05 after the a14 promotion: `initialize` through the public name reports `0.1.0a14`; `get_dysfunction("10.13")` carries the first-line interventions `Generated-evidence caution` and `Clinical-advice boundary` and the output pattern on generated material presented as evidence, none of which a13 has; `get_dysfunction("10.12")` carries the bipolar-spectrum output pattern.
 
 The check that proves a refresh landed is a corpus assertion through the public
 name, not a liveness probe: `GET /mcp/` returning 405 and a successful

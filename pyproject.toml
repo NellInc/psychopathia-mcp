@@ -1,6 +1,6 @@
 [project]
 name = "psychopathia-mcp"
-version = "0.1.0a13"
+version = "0.1.0a14"
 description = "Read-only MCP research interface for the Psychopathia Machinalis framework, with explicit evidence and review status."
 readme = "README.md"
 license = { text = "MIT AND CC-BY-NC-4.0 AND CC-BY-4.0" }

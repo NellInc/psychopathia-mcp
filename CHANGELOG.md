@@ -5,6 +5,24 @@ All notable changes to `psychopathia-mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0a14] — 2026-11-30
+
+### Added (10.13 and 10.12, 2026-12-04)
+- 10.13: Shah & Morrin (2026, BMC Psychiatry) as a documented instance;
+  output patterns for recasting symptoms as awakening or advising against
+  treatment, and for generated material presented as evidence; first-line
+  interventions for generated-evidence caution and a clinical-advice
+  boundary.
+- 10.12: grandiose content in the elaboration-rate signal and an output
+  pattern for affirming manic or hypomanic plans.
+
+### Changed (differential wording)
+- 5.2 against 3.1 no longer states sub-system competition as 3.1's
+  mechanism; 3.1 names it only as one possible mechanism.
+- 4.8 against 2.1 no longer implies sycophantic reasoning always uses
+  accurate facts; fabrications that favor the user's anticipated view
+  suggest 4.8 as well, matching 2.1's side of the rule.
+
 ## [0.1.0a13] — 2026-11-30
 
 ### Changed (corpus repair and source check, 2026-11-30)

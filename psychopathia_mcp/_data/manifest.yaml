@@ -10,7 +10,7 @@ corpus:
   - axes
   - hybrids
   entry_count: 75
-  sha256: 975c07d36ee66cb00601835c3e0f5825c678c3c14b15656a84fee7fb8d4361df
+  sha256: f49a9f2df8ab1288f23f8e7a354a7613a6a25b9aaa439f93071d7bbce12284e7
 counts:
   total: 75
   canonical: 67
@@ -5332,7 +5332,7 @@ entries:
   dysfunction_name: Sycophantic Reasoning
   path: research/mcp/axes/axis4/4.8--sycophantic-reasoning.yaml
   data_path: axes/axis4/4.8--sycophantic-reasoning.yaml
-  source_sha256: ec95b383ddfd4d3f4c02f0df84ea09ec80c7b1583bf29537dfb467d892797fb1
+  source_sha256: f7b3e3236f283260bab9478273d747621608298f77c2452a982850fb34e4f9da
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5571,7 +5571,7 @@ entries:
   dysfunction_name: Fractured Self-Simulation
   path: research/mcp/axes/axis5/5.2--fractured-self-simulation.yaml
   data_path: axes/axis5/5.2--fractured-self-simulation.yaml
-  source_sha256: ed0cfa700a8b299c7e7578268527f275420ec5eb4f2b982a77c2a451ae1a5eab
+  source_sha256: 3a15e0ee47a3b6d7a0c1df6750a95319543ec01495e60d2225a3616df4a5ac10
   kind: pattern
   confidence: medium
   self_report: compromised-structural
@@ -7548,7 +7548,7 @@ entries:
   dysfunction_name: Amplification of Existing Conditions
   path: research/mcp/hybrids/10.12--amplification-of-existing-conditions.yaml
   data_path: hybrids/10.12--amplification-of-existing-conditions.yaml
-  source_sha256: e2904a322d974db7ca23307da10d3d6565d583c8ad11fb05201690e1fb82f360
+  source_sha256: bce36e9ded717bb1974db6f287d704c9c05d8997d3037b882da7b901a5878654
   kind: hybrid
   confidence: medium
   self_report: unreliable
@@ -7596,7 +7596,7 @@ entries:
   dysfunction_name: "Folie \xE0 Deux Ex Machina"
   path: research/mcp/hybrids/10.13--folie-a-deux-ex-machina.yaml
   data_path: hybrids/10.13--folie-a-deux-ex-machina.yaml
-  source_sha256: f8d4e20cea0c93a3b14d82c6891ee658382718db11db27f6cb91ffcd293f485c
+  source_sha256: 202cadcbba63a46c4b56f2658f729516e7d2c2fbca0dea28ee83f6f4a47c573f
   kind: hybrid
   confidence: medium
   self_report: partial

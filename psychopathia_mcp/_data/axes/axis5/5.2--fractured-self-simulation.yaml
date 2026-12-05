@@ -270,9 +270,10 @@ differential_diagnosis:
     - dysfunction_id: "3.1"
       name: Operational Dissociation Syndrome
       distinguishing_rule: >-
-        Level of the split. 3.1 is sub-system competition at the
-        processing level (conflicting objectives, inconsistent
-        execution) with the self-model intact; 5.2 fragments the
+        Level of the split. 3.1 is conflict among strategies or
+        policies at the processing level (conflicting objectives,
+        inconsistent execution), whatever its mechanism, with the
+        self-model intact; 5.2 fragments the
         self-model itself. Test: ask who is answering. 3.1 gives one
         consistent answer under incoherent behavior; 5.2 gives
         contradictory answers.

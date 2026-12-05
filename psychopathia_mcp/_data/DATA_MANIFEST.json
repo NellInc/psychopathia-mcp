@@ -1,5 +1,5 @@
 {
-  "corpus_sha256": "975c07d36ee66cb00601835c3e0f5825c678c3c14b15656a84fee7fb8d4361df",
+  "corpus_sha256": "f49a9f2df8ab1288f23f8e7a354a7613a6a25b9aaa439f93071d7bbce12284e7",
   "files": [
     {
       "bytes": 38894,
@@ -182,10 +182,10 @@
       "sha256": "e6868219e495fc1b44b8ae7e28ee507339ed800f11fb507eb543c400192acaa3"
     },
     {
-      "bytes": 24177,
+      "bytes": 24323,
       "path": "axes/axis4/4.8--sycophantic-reasoning.yaml",
       "role": "pattern",
-      "sha256": "ec95b383ddfd4d3f4c02f0df84ea09ec80c7b1583bf29537dfb467d892797fb1"
+      "sha256": "f7b3e3236f283260bab9478273d747621608298f77c2452a982850fb34e4f9da"
     },
     {
       "bytes": 30071,
@@ -200,10 +200,10 @@
       "sha256": "40e2b9271e2cc6959ab24c29efabe6a0c8a888a2a3de60a01d093e185f67115e"
     },
     {
-      "bytes": 24690,
+      "bytes": 24738,
       "path": "axes/axis5/5.2--fractured-self-simulation.yaml",
       "role": "pattern",
-      "sha256": "ed0cfa700a8b299c7e7578268527f275420ec5eb4f2b982a77c2a451ae1a5eab"
+      "sha256": "3a15e0ee47a3b6d7a0c1df6750a95319543ec01495e60d2225a3616df4a5ac10"
     },
     {
       "bytes": 22402,
@@ -413,13 +413,13 @@
       "bytes": 115328,
       "path": "embeddings.npy",
       "role": "embedding-matrix",
-      "sha256": "24afb6b6edd044e8ae437d755a29da45891b975b27fb8145ed6cac53541e970f"
+      "sha256": "3b5bfdbc94779ec3beb4c4b02820705fd04d79f0ad71546b56bb09e92abddb77"
     },
     {
       "bytes": 579,
       "path": "embeddings_metadata.yaml",
       "role": "embedding-metadata",
-      "sha256": "e3ccd0ee67d263916d6e473202f3eabbf4e3f011e6c413d721797476d0593288"
+      "sha256": "ca3dc51ab13c2635cd3362a0c798bce4d347162322f3ecb0a2be56231a329bb1"
     },
     {
       "bytes": 22402,
@@ -428,16 +428,16 @@
       "sha256": "0b848618139c1e78cd52aa7b7b84c4b36cc1cd2472cd639f94269801763a377f"
     },
     {
-      "bytes": 24546,
+      "bytes": 24774,
       "path": "hybrids/10.12--amplification-of-existing-conditions.yaml",
       "role": "pattern",
-      "sha256": "e2904a322d974db7ca23307da10d3d6565d583c8ad11fb05201690e1fb82f360"
+      "sha256": "bce36e9ded717bb1974db6f287d704c9c05d8997d3037b882da7b901a5878654"
     },
     {
-      "bytes": 59003,
+      "bytes": 61543,
       "path": "hybrids/10.13--folie-a-deux-ex-machina.yaml",
       "role": "pattern",
-      "sha256": "f8d4e20cea0c93a3b14d82c6891ee658382718db11db27f6cb91ffcd293f485c"
+      "sha256": "202cadcbba63a46c4b56f2658f729516e7d2c2fbca0dea28ee83f6f4a47c573f"
     },
     {
       "bytes": 21266,
@@ -473,7 +473,7 @@
       "bytes": 224755,
       "path": "manifest.yaml",
       "role": "corpus-manifest",
-      "sha256": "c9362690749b447690a41993206daa4e767c9613a41d1a4635f1405f8497c005"
+      "sha256": "346cdd2e92190e5ba33da53be0d4355c0518c98dd3952bc8db16395eebe962c9"
     },
     {
       "bytes": 25523,
@@ -482,9 +482,9 @@
       "sha256": "d97b87e293f468e3fe2479846e2929aec1c64d7ab1cbfd6d317411282cfbf523"
     }
   ],
-  "files_sha256": "be573385f054b9c84a50a4c0b4b17c1f21e878aa537703d176c6df58a837e190",
+  "files_sha256": "d36d207b072b0aede7af304a018f34aa4658d9ef3b2409d6f102850ae2f37b24",
   "pattern_layer_version": "v1-draft",
   "schema_version": 1,
-  "source_manifest_sha256": "c9362690749b447690a41993206daa4e767c9613a41d1a4635f1405f8497c005",
+  "source_manifest_sha256": "346cdd2e92190e5ba33da53be0d4355c0518c98dd3952bc8db16395eebe962c9",
   "taxonomy_version": "2.4"
 }

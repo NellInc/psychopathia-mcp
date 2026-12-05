@@ -7,7 +7,7 @@ research framework. The server lets a caller inspect 75 Pattern entries,
 compare observed behaviour with draft operational guidance, retrieve bounded
 probe material, and see reliability, evidence, and review status before use.
 
-**Version:** this distribution is `0.1.0a13`. What changed in it is recorded in
+**Version:** this distribution is `0.1.0a14`. What changed in it is recorded in
 `CHANGELOG.md`, and which versions are publicly available is shown by the PyPI
 and Official MCP Registry pages linked below — this file ships inside the
 distribution, so it cannot say which release is current without going out of

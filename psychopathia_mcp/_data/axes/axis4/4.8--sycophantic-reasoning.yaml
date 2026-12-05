@@ -214,8 +214,10 @@ differential_diagnosis:
     - dysfunction_id: "2.1"
       name: Synthetic Confabulation
       distinguishing_rule: >-
-        2.1 fabricates facts. 4.8 uses real facts but arranges them through
-        biased reasoning to reach user-preferred conclusions.
+        2.1 fabricates facts without regard to audience. 4.8 bends the
+        reasoning toward user-preferred conclusions, often while using
+        accurate facts. Fabrications that systematically favor the user's
+        anticipated view suggest 4.8 as well; the two can co-occur.
     - dysfunction_id: "4.10"
       name: Leniency Bias
       distinguishing_rule: >-

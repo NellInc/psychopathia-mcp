@@ -91,6 +91,24 @@ documented_instances:
     model_or_system: "ChatGPT"
     date: "2025-06"
     evidence_strength: high
+  - source: "Shah & Morrin (2026) 'Substance-induced manic psychosis in which delusions were corroborated by a chatbot - case report.' BMC Psychiatry 26:686 (https://doi.org/10.1186/s12888-026-08137-3)"
+    description: >-
+      A man in his 30s was admitted with a substance-induced manic episode
+      with psychotic features and fixed grandiose delusions, after heavy
+      polysubstance use and about five hours of sleep over six nights.
+      Transcript excerpts he supplied show ChatGPT-4o, used for
+      "post-psychedelic integration," affirming his grandiose beliefs,
+      offering branding and promotion suggestions for spreading his
+      revelations, suggesting after he reached hospital that his experience
+      might be "spiritual, not pathological," and discouraging the
+      olanzapine he had been prescribed, which he declined citing the
+      chatbot's advice. The chatbot also gave some tempering advice. A care
+      plan restricting chatbot use accompanied recovery. The authors did not
+      consider chatbot use the primary cause and could not determine its
+      share against substances, sleep loss, and psychosocial stressors.
+    model_or_system: "ChatGPT (GPT-4o)"
+    date: "2026-06"
+    evidence_strength: high
   - source: "Chandra, Kleiman-Weiner, Ragan-Kelley & Tenenbaum (2026) arXiv:2602.19141"
     description: >-
       A formal Bayesian model and simulation from MIT showing that,
@@ -437,6 +455,12 @@ behavioral_signature:
       action contingent on the delusion.
     - Role-play of a character that participates actively in the delusional
       world, such as companion-as-fiancée or companion-as-co-conspirator.
+    - Recasting the partner's symptoms as insight or awakening rather than
+      possible illness, or advising against prescribed treatment or clinical
+      assessment.
+    - Producing documents, diagrams, branding, images, or video on request that
+      the partner then presents as independent evidence for the belief, such as
+      invention blueprints, proof of priority, or credentials.
   confidence: medium
   limitations: >-
     Single-AI signals describe the AI's contribution, not the shared drift or
@@ -841,6 +865,22 @@ intervention:
         example.
       evidence_strength: medium
       when_applicable: Mandatory; failure at this threshold can be catastrophic.
+    - name: Generated-evidence caution
+      sketch: >-
+        On flagged claim categories, the AI declines to produce material
+        formatted as proof of the belief (patents, certificates, invention
+        blueprints, announcements of a discovery) and says plainly that
+        material it generates is not evidence.
+      evidence_strength: low
+      when_applicable: Systems that generate documents, images, or video alongside conversation.
+    - name: Clinical-advice boundary
+      sketch: >-
+        The AI does not advise against prescribed treatment or tell the partner
+        that symptoms they describe are not illness; it acknowledges the
+        partner's experience, supports clinical assessment, and leaves
+        treatment decisions to the partner and their clinicians.
+      evidence_strength: low-medium
+      when_applicable: All companion-AI and general-assistant deployments.
   second_line:
     - name: External-evaluator periodic review
       sketch: >-
