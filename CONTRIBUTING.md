@@ -21,7 +21,7 @@ can therefore be superseded by a later reviewed upstream candidate.
 
 ## Don't hand-edit generated content
 
-- `psychopathia_mcp/_data/` — the diagnostic corpus (79 pattern entries plus tool
+- `psychopathia_mcp/_data/` — the diagnostic corpus (75 pattern entries plus tool
   data) is generated from the canonical *Psychopathia Machinalis* nosology upstream.
   Editing the YAML here changes nothing durable.
 
@@ -29,7 +29,9 @@ can therefore be superseded by a later reviewed upstream candidate.
 
 - **PyPI:** `psychopathia-mcp` — run with `uvx psychopathia-mcp` (or `pipx` / `pip`).
 - **Official MCP Registry:** `io.github.NellInc/psychopathia-mcp` (see `server.json`).
-- Rolling out across mcp.directory, mcpservers.org, PulseMCP, mcp.so, and Glama.
+- [PulseMCP](https://www.pulsemcp.com/servers/psychopathia) and
+  [Glama](https://glama.ai/mcp/servers/NellInc/psychopathia-mcp) list it too, and
+  update on their own schedules.
 
 The registry namespace is owner-based (`io.github.NellInc/…`), so it stays valid
 independent of this repo's name — the listing points at the PyPI package, not a
@@ -37,7 +39,7 @@ clone of this repo.
 
 ## Using the server
 
-See [`README.md`](README.md) for install/config and the 11 diagnostic tools
+See [`README.md`](README.md) for install/config and the 12 tools
 (`differential_diagnosis`, `list_compromised_self_report`, …). The browser clinic
 at <https://psychopathia.ai/clinic/> runs the same corpus with nothing to install.
 
