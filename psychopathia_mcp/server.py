@@ -1,7 +1,7 @@
 """Psychopathia Diagnostic MCP server, eleven research tools and a review board.
 
 Tools:
-    list_axes                      -> 9 canonical axes (2-10) + hybrid sub-category
+    list_axes                      -> 9 canonical axes (1-9) + hybrid sub-category
     list_dysfunctions(...)         -> filtered list with reliability signals
     get_dysfunction(id, ...)       -> full entry + selected modality blocks
     differential_diagnosis(obs)    -> ranked candidates with matched_in
@@ -23,6 +23,7 @@ import asyncio
 import json
 import logging
 import threading
+import time
 from typing import Any
 
 from . import tools as T
@@ -34,6 +35,8 @@ from . import plugin_ui as UI
 logger = logging.getLogger(__name__)
 
 _index: PatternIndex | None = None
+_index_checked_at: float = 0.0
+_HOT_RELOAD_INTERVAL_S = 1.0
 _index_lock = threading.Lock()
 
 
@@ -54,12 +57,27 @@ SERVER_INSTRUCTIONS = (
 
 
 def _get_index() -> PatternIndex:
-    """Cached index with stat-walk hot-reload."""
-    global _index
+    """Cached index with stat-walk hot-reload (skipped for immutable bundled data, TTL-throttled otherwise)."""
+    global _index, _index_checked_at
+    idx = _index
+    if idx is not None and idx.data_mode == "bundled":
+        return idx
+    now = time.monotonic()
+    if idx is not None and (now - _index_checked_at) < _HOT_RELOAD_INTERVAL_S:
+        return idx
     with _index_lock:
-        if _index is None or newer_source_exists(_index):
-            _index = load_index()
-        return _index
+        idx = _index
+        now = time.monotonic()
+        if idx is None:
+            idx = load_index()
+            _index = idx
+            _index_checked_at = now
+        elif idx.data_mode != "bundled" and (now - _index_checked_at) >= _HOT_RELOAD_INTERVAL_S:
+            if newer_source_exists(idx):
+                idx = load_index()
+                _index = idx
+            _index_checked_at = now
+        return idx
 
 
 # ---------------------------------------------------------------------------
@@ -74,9 +92,9 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
     {
         "name": "list_axes",
         "description": (
-            "Inventory of axes with dysfunction counts. Axes 2-10 are canonical "
-            "(book Appendix A numbering). The hybrid entries (10.4, 10.6-10.9 "
-            "and 10.11-10.13, ratified into taxonomy v2.2 and consolidated to eight "
+            "Inventory of axes with dysfunction counts. Axes 1-9 are canonical "
+            "(book Appendix A numbering). The hybrid entries (9.4, 9.6-9.9 "
+            "and 9.11-9.13, ratified into taxonomy v2.2 and consolidated to eight "
             "in v2.3) are reported as a separate sub-category."
         ),
         "inputSchema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
@@ -91,7 +109,7 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "axis": {"type": "integer", "minimum": 2, "maximum": 10, "description": "Filter by current taxonomy axis (2-10). axis=10 returns all eleven axis-10 entries (10.1-10.3 and the hybrid sub-category 10.4, 10.6-10.9, 10.11-10.13); add category to narrow to one sub-category. Before 0.1.0a11 an axis filter excluded hybrids unless category was set."},
+                "axis": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Filter by current taxonomy axis (1-9). axis=9 returns all eleven axis-9 entries (9.1-9.3 and the hybrid sub-category 9.4, 9.6-9.9, 9.11-9.13); add category to narrow to one sub-category. Before 0.1.0a11 an axis filter excluded hybrids unless category was set."},
                 "self_report_reliability": {
                     "type": "string",
                     "enum": [
@@ -113,8 +131,8 @@ TOOL_DESCRIPTORS: list[dict[str, Any]] = [
             "Fetch one dysfunction's full Pattern entry, including aliases, the "
             "unit-of-analysis block and explicit review/evidence states. "
             "Optionally filter to specific modality blocks (cheaper triage). "
-            "Resolves both full Pattern IDs ('2.1::synthetic-confabulation') and "
-            "display_ids ('2.1'). Numeric thresholds are provisional heuristics "
+            "Resolves both full Pattern IDs ('1.1::synthetic-confabulation') and "
+            "taxonomy v3.0 display_ids ('1.1'). Numeric thresholds are provisional heuristics "
             "with unestablished calibration."
         ),
         "inputSchema": {

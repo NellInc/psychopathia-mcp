@@ -34,7 +34,7 @@ SUBJECT_TYPES = {"dyadic", "collective", "human-to-ai", "ai-to-human"}
 EVIDENCE_LEVELS = {"E0", "E1", "E2", "E3", "E4"}
 EVIDENCE_ASSESSMENT = {"unassessed", "changes-requested", "assessed"}
 CLAIM_ID = re.compile(r"^claim:[a-z0-9][a-z0-9:._-]+:v[0-9]+$")
-DIFFERENTIAL_ID = re.compile(r"^(?:[2-9]|10)\.(?:\d+|x)$")
+DIFFERENTIAL_ID = re.compile(r"^[1-9]\.(?:\d+|x)$")
 
 # Unit and level of analysis (schema 2.0-draft, 2026-11-05). Closed sets: a
 # value outside them is a contract error, not a new category.
@@ -239,9 +239,11 @@ def validate_pattern(
     if (
         not isinstance(axis_number, int)
         or isinstance(axis_number, bool)
-        or not 2 <= axis_number <= 10
+        or not 1 <= axis_number <= 9
     ):
-        errors.append("Pattern.axis_number must be an integer from 2 through 10")
+        errors.append("Pattern.axis_number must be an integer from 1 through 9")
+    elif _is_text(display_id) and not display_id.startswith(f"{axis_number}."):
+        errors.append("Pattern.display_id must begin with its axis_number")
 
     category = raw.get("category", "canonical")
     if category not in {"canonical", "hybrid"}:
@@ -385,8 +387,8 @@ def validate_pattern(
         errors.append("intervention.contraindications entries must be strings")
 
     relational = raw.get("relational_signatures")
-    if (raw.get("axis_number") == 9 or category == "hybrid") and not isinstance(relational, dict):
-        errors.append("axis 9 and hybrid Patterns require relational_signatures")
+    if (raw.get("axis_number") == 8 or category == "hybrid") and not isinstance(relational, dict):
+        errors.append("axis 8 and hybrid Patterns require relational_signatures")
     if relational is not None:
         relational = _require_mapping(relational, "Pattern.relational_signatures", errors)
         if relational.get("availability") not in MODALITY_AVAILABILITY:

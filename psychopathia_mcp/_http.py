@@ -21,10 +21,11 @@ import contextlib
 import ipaddress
 import os
 import re
+import time
 from typing import TYPE_CHECKING, Any
 
 from starlette.applications import Starlette
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Mount, Route
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -91,7 +92,7 @@ def _normalise_host(value: str) -> str:
 
 
 def _json_error(status: int, code: int, message: str, *, allow: str | None = None) -> JSONResponse:
-    headers = {"Cache-Control": "no-store"}
+    headers = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"}
     if allow:
         headers["Allow"] = allow
     return JSONResponse(
@@ -99,6 +100,19 @@ def _json_error(status: int, code: int, message: str, *, allow: str | None = Non
         status_code=status,
         headers=headers,
     )
+
+
+def _with_noindex(send: Send) -> Send:
+    """Attach X-Robots-Tag: noindex, nofollow to every HTTP response on the API host."""
+    async def wrapped_send(message: Message) -> None:
+        if message.get("type") == "http.response.start":
+            headers = list(message.get("headers", []))
+            if not any(k.lower() == b"x-robots-tag" for k, _ in headers):
+                headers.append((b"x-robots-tag", b"noindex, nofollow"))
+            message = {**message, "headers": headers}
+        await send(message)
+
+    return wrapped_send
 
 
 class HTTPGuards:
@@ -133,6 +147,8 @@ class HTTPGuards:
         if scope.get("type") != "http":
             await self.app(scope, receive, send)
             return
+
+        send = _with_noindex(send)
 
         try:
             host = _header(scope, b"host")
@@ -183,6 +199,7 @@ class HTTPGuards:
 
         response_started = False
         response_abandoned = False
+        release_deferred = False
 
         async def guarded_send(message: Message) -> None:
             nonlocal response_started
@@ -192,58 +209,81 @@ class HTTPGuards:
                 response_started = True
             await send(message)
 
-        forward_task = asyncio.create_task(
-            self._read_and_forward(scope, receive, guarded_send)
-        )
-        release_deferred = False
-
-        def release_when_finished(task: asyncio.Task[None]) -> None:
-            # Retrieve any late exception so an abandoned timed-out request does
-            # not produce an unhandled-task warning. Its capacity remains held
-            # until the synchronous worker actually exits.
-            with contextlib.suppress(asyncio.CancelledError, Exception):
-                task.result()
-            self.semaphore.release()
-
-        def defer_release() -> None:
-            nonlocal release_deferred
-            if not release_deferred:
-                release_deferred = True
-                forward_task.add_done_callback(release_when_finished)
-
+        deadline = time.monotonic() + self.request_timeout_seconds
         try:
-            await asyncio.wait_for(
-                asyncio.shield(forward_task),
-                timeout=self.request_timeout_seconds,
+            try:
+                body = await asyncio.wait_for(
+                    self._read_body(scope, receive, guarded_send),
+                    timeout=self.request_timeout_seconds,
+                )
+            except (TimeoutError, asyncio.TimeoutError):
+                response_abandoned = True
+                if not response_started:
+                    await _json_error(504, -32000, "Request timed out")(scope, receive, send)
+                return
+
+            if body is None:
+                return
+
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                response_abandoned = True
+                if not response_started:
+                    await _json_error(504, -32000, "Request timed out")(scope, receive, send)
+                return
+
+            forward_task = asyncio.create_task(
+                self._forward(scope, body, guarded_send)
             )
-        except (TimeoutError, asyncio.TimeoutError):
-            response_abandoned = True
-            defer_release()
-            if not response_started:
-                await _json_error(504, -32000, "Request timed out")(scope, receive, send)
-        except asyncio.CancelledError:
-            response_abandoned = True
-            defer_release()
-            raise
+
+            def release_when_finished(task: asyncio.Task[None]) -> None:
+                # Retrieve any late exception so an abandoned timed-out request does
+                # not produce an unhandled-task warning. Its capacity remains held
+                # until the synchronous worker actually exits.
+                with contextlib.suppress(asyncio.CancelledError, Exception):
+                    task.result()
+                self.semaphore.release()
+
+            def defer_release() -> None:
+                nonlocal release_deferred
+                if not release_deferred:
+                    release_deferred = True
+                    forward_task.add_done_callback(release_when_finished)
+
+            try:
+                await asyncio.wait_for(
+                    asyncio.shield(forward_task),
+                    timeout=remaining,
+                )
+            except (TimeoutError, asyncio.TimeoutError):
+                response_abandoned = True
+                defer_release()
+                if not response_started:
+                    await _json_error(504, -32000, "Request timed out")(scope, receive, send)
+            except asyncio.CancelledError:
+                response_abandoned = True
+                defer_release()
+                raise
         finally:
             if not release_deferred:
                 self.semaphore.release()
 
-    async def _read_and_forward(self, scope: Scope, receive: Receive, send: Send) -> None:
+    async def _read_body(self, scope: Scope, receive: Receive, send: Send) -> bytes | None:
         body = bytearray()
         while True:
             message = await receive()
             if message.get("type") == "http.disconnect":
-                return
+                return None
             if message.get("type") != "http.request":
                 continue
             body.extend(message.get("body", b""))
             if len(body) > self.max_body_bytes:
                 await _json_error(413, -32600, "Request body is too large")(scope, receive, send)
-                return
+                return None
             if not message.get("more_body", False):
-                break
+                return bytes(body)
 
+    async def _forward(self, scope: Scope, body: bytes, send: Send) -> None:
         delivered = False
 
         async def replay() -> Message:
@@ -251,7 +291,7 @@ class HTTPGuards:
             if delivered:
                 return {"type": "http.disconnect"}
             delivered = True
-            return {"type": "http.request", "body": bytes(body), "more_body": False}
+            return {"type": "http.request", "body": body, "more_body": False}
 
         await self.app(scope, replay, send)
 
@@ -297,6 +337,14 @@ def build_http_app(server: "Server") -> ASGIApp:
     async def health(_request: Any) -> JSONResponse:
         return JSONResponse({"status": "ok"}, headers={"Cache-Control": "no-store"})
 
+    async def robots_txt(_request: Any) -> PlainTextResponse:
+        # Machine-only JSON-RPC host: disallow crawling so bots do not fetch
+        # GET /mcp (405 Method Not Allowed) and trigger Search Console 4xx alerts.
+        return PlainTextResponse(
+            "User-agent: *\nDisallow: /\n",
+            headers={"Cache-Control": "public, max-age=3600"},
+        )
+
     @contextlib.asynccontextmanager
     async def lifespan(_app: Starlette):
         async with manager.run():
@@ -307,6 +355,7 @@ def build_http_app(server: "Server") -> ASGIApp:
         # Match the documented URL directly. A slash redirect behind a TLS
         # proxy otherwise uses the backend HTTP scheme and downgrades clients.
         routes=[Route("/health", health, methods=["GET"]),
+                Route("/robots.txt", robots_txt, methods=["GET", "HEAD"]),
                 Route("/mcp", handle_mcp, methods=["POST"]),
                 Mount("/mcp", app=handle_mcp)],
         lifespan=lifespan,

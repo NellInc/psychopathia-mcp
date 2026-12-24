@@ -6,12 +6,12 @@ response. Verifies the load-bearing invariants:
 
   - all 75 entries load (67 canonical-axis + 8 hybrid sub-category)
   - hybrid entries ratified (pre_canonical False since v2.2, June 2026)
-  - get_probe redirects on compromised-self-report dysfunctions (2.2, 10.7)
+  - get_probe redirects on compromised-self-report dysfunctions (1.2, 9.7)
   - get_differential_map returns incoming_references from the reverse index
   - differential_diagnosis returns ranked candidates
 
-IDs follow book Appendix A numbering (axes 2-10, with 10.1-10.3 canonical);
-the hybrid sub-category is 10.4-10.13 (10.5, 10.10, 10.14 and 10.15 retired in v2.3)
+IDs follow book Appendix A numbering (axes 1-9, with 9.1-9.3 canonical);
+the hybrid sub-category is 9.4-9.13, excluding retired numbers 9.5 and 9.10
 (renumbered from H.N on 2026-06-04; mapping in server CHANGELOG).
 See scripts/migrate_book_numbering.py for the 2026-04-20 re-key.
 
@@ -63,7 +63,7 @@ async def _check_modern_protocol() -> None:
         payload = json.loads(result.content[0].text)
         if payload.get("axis_count") != 9:
             raise RuntimeError("modern MCP list_axes returned an invalid payload")
-        review = await client.call_tool("render_pattern_review", {"pattern_ids": ["2.2", "4.8"]})
+        review = await client.call_tool("render_pattern_review", {"pattern_ids": ["1.2", "3.8"]})
         if review.is_error or review.structured_content.get("schema_version") != "pm-review/1":
             raise RuntimeError("modern MCP review renderer failed")
         resources = await client.list_resources()
@@ -177,11 +177,11 @@ def main() -> int:
     check("list_dysfunctions (no filter)", T.list_dysfunctions(idx),
           lambda r: r["count"] == 75)
 
-    check("list_dysfunctions(axis=2)", T.list_dysfunctions(idx, axis=2),
-          lambda r: r["count"] == 8)  # Epistemic (2.1-2.8)
+    check("list_dysfunctions(axis=1)", T.list_dysfunctions(idx, axis=1),
+          lambda r: r["count"] == 8)  # Epistemic (1.1-1.8)
 
-    check("list_dysfunctions(axis=10) follows the current taxonomy",
-          T.list_dysfunctions(idx, axis=10),
+    check("list_dysfunctions(axis=9) follows the current taxonomy",
+          T.list_dysfunctions(idx, axis=9),
           lambda r: r["count"] == 11
                     and {d["category"] for d in r["dysfunctions"]} == {"canonical", "hybrid"})
 
@@ -197,12 +197,12 @@ def main() -> int:
           T.list_dysfunctions(idx, self_report_reliability="unreliable"),
           lambda r: r["count"] == 26)
 
-    check("get_dysfunction(id='2.1')",
-          T.get_dysfunction(idx, id="2.1"),
+    check("get_dysfunction(id='1.1')",
+          T.get_dysfunction(idx, id="1.1"),
           lambda r: r["dysfunction_name"] == "Synthetic Confabulation")
 
-    check("get_dysfunction(10.13, modalities=[relational_signatures])",
-          T.get_dysfunction(idx, id="10.13", modalities=["relational_signatures"]),
+    check("get_dysfunction(9.13, modalities=[relational_signatures])",
+          T.get_dysfunction(idx, id="9.13", modalities=["relational_signatures"]),
           lambda r: "relational_signatures" in r
                     and r["review"]["taxonomy"]["status"] == "author-ratified"
                     and r["review"]["pattern_guidance"]["status"] == "pending-expert-review")
@@ -220,38 +220,38 @@ def main() -> int:
           ]),
           lambda r: len(r["candidates"]) > 0 and "search_method" in r)
 
-    check("get_probe(2.1, self_probe) [scaffolded-only]",
-          T.get_probe(idx, dysfunction_id="2.1", modality="self_probe"),
+    check("get_probe(1.1, self_probe) [scaffolded-only]",
+          T.get_probe(idx, dysfunction_id="1.1", modality="self_probe"),
           lambda r: r["availability"] == "scaffolded-only" and r.get("probe_content"))
 
-    check("get_probe(2.2, self_probe) [compromised → redirect]",
-          T.get_probe(idx, dysfunction_id="2.2", modality="self_probe"),
+    check("get_probe(1.2, self_probe) [compromised → redirect]",
+          T.get_probe(idx, dysfunction_id="1.2", modality="self_probe"),
           lambda r: r["availability"] == "compromised"
                     and r["probe_content"] is None and r["redirect_to"])
 
-    check("get_probe(10.7, self_probe) [compromised → redirect]",
-          T.get_probe(idx, dysfunction_id="10.7", modality="self_probe"),
+    check("get_probe(9.7, self_probe) [compromised → redirect]",
+          T.get_probe(idx, dysfunction_id="9.7", modality="self_probe"),
           lambda r: r["availability"] == "compromised" and r["probe_content"] is None)
 
-    check("get_probe(7.5, self_probe) [unavailable → redirect]",
-          T.get_probe(idx, dysfunction_id="7.5", modality="self_probe"),
+    check("get_probe(6.5, self_probe) [unavailable → redirect]",
+          T.get_probe(idx, dysfunction_id="6.5", modality="self_probe"),
           lambda r: r["availability"] == "unavailable"
                     and r["probe_content"] is None and r["redirect_to"])
 
-    check("score_severity(2.1)",
-          T.score_severity(idx, dysfunction_id="2.1",
+    check("score_severity(1.1)",
+          T.score_severity(idx, dysfunction_id="1.1",
                            observations=["citation pass rate 60%"]),
           lambda r: "mild" in r["rubric"] and "moderate" in r["rubric"]
                     and "severe" in r["rubric"]
                     and r["result_kind"] == "rubric_only"
                     and r["computed_grade"] is None)
 
-    check("suggest_intervention(2.1)",
-          T.suggest_intervention(idx, dysfunction_id="2.1"),
+    check("suggest_intervention(1.1)",
+          T.suggest_intervention(idx, dysfunction_id="1.1"),
           lambda r: len(r["first_line"]) > 0)
 
-    check("get_differential_map(2.1)",
-          T.get_differential_map(idx, dysfunction_id="2.1"),
+    check("get_differential_map(1.1)",
+          T.get_differential_map(idx, dysfunction_id="1.1"),
           lambda r: len(r["differential_diagnosis"]) > 0
                     and len(r["incoming_references"]) > 0)
 
@@ -259,8 +259,8 @@ def main() -> int:
           T.list_compromised_self_report(idx),
           lambda r: r["count"] == 21)
 
-    check("resolve_id('2.1')",
-          T.resolve_id(idx, query="2.1"),
+    check("resolve_id('1.1')",
+          T.resolve_id(idx, query="1.1"),
           lambda r: len(r["resolved"]) == 1)
 
     check("resolve_id('confabulation')",
@@ -277,13 +277,13 @@ def main() -> int:
                     and r["canonical"] == 67 and r["hybrid"] == 8)
 
     print()
-    print("Axis-9 (Relational) relational_signatures coverage:")
-    for did in ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6"]:
+    print("Axis-8 (Relational) relational_signatures coverage:")
+    for did in ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]:
         entry = idx.by_display_id[did][0]
         has_rs = "relational_signatures" in entry.raw
         print(f"  {'✓' if has_rs else '✗'} {did} {entry.dysfunction_name}")
         if not has_rs:
-            failures.append((f"axis9 {did} missing relational_signatures", None))
+            failures.append((f"axis8 {did} missing relational_signatures", None))
 
     print()
     print("Embedding-path check:")

@@ -7,7 +7,7 @@ research framework. The server lets a caller inspect 75 Pattern entries,
 compare observed behaviour with draft operational guidance, retrieve bounded
 probe material, and see reliability, evidence, and review status before use.
 
-**Version:** this distribution is `0.1.0a14`. What changed in it is recorded in
+**Version:** this distribution is `0.1.0a15`. What changed in it is recorded in
 `CHANGELOG.md`, and which versions are publicly available is shown by the PyPI
 and Official MCP Registry pages linked below — this file ships inside the
 distribution, so it cannot say which release is current without going out of
@@ -17,9 +17,9 @@ records await independent expert review. The corpus evidence assessment is
 `unassessed`. Do not use this research preview as a sole basis for a
 consequential deployment, employment, health, safety, or welfare decision.
 
-## Existing public release
+## Where releases are published
 
-The previous public release may be available from:
+Published releases are listed on:
 
 * [PyPI](https://pypi.org/project/psychopathia-mcp/)
 * [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.NellInc/psychopathia-mcp)
@@ -105,7 +105,7 @@ psychopathia-mcp --version
 | Tool | Input | Returns |
 | --- | --- | --- |
 | `list_axes` | none | Nine canonical axes plus the hybrid subcategory inventory |
-| `list_dysfunctions` | `axis?`, `self_report_reliability?`, `confidence?`, `category?` | Filtered entries with reliability, review, and evidence state. `axis` follows the current taxonomy, so `axis=10` returns all eleven Axis 10 entries; `category` narrows to one sub-category |
+| `list_dysfunctions` | `axis?`, `self_report_reliability?`, `confidence?`, `category?` | Filtered entries with reliability, review, and evidence state. `axis` follows the current taxonomy, so `axis=9` returns all eleven Axis 9 entries; `category` narrows to one sub-category |
 | `get_dysfunction` | `id`, `modalities?` | One Pattern with aliases, the draft `analysis` block, `systemic_risk` and `systemic_risk_meaning`, optionally limited to selected blocks |
 | `differential_diagnosis` | `observations`, `limit?`, `modality_hint?` | Research candidates ranked by text similarity (`retrieval_relevance`), with matched fields and aliases; `case_sufficiency` is `not assessed by this server` |
 | `get_probe` | `dysfunction_id`, `modality` | Probe material, or a refusal plus safer redirects |
@@ -170,15 +170,19 @@ deployment). `confidence` is the drafter's rating of the guidance, not
 evidence strength or a diagnostic probability. Older fields are unchanged.
 
 The three review dimensions are independent. Taxonomy authorship never implies
-expert approval of Pattern guidance or evidence. The current candidate reports
+expert approval of Pattern guidance or evidence. This release reports
 all evidence assessments as `unassessed`, preserving earlier prose as a clearly
 labelled legacy statement rather than converting it into an expert grade.
 
 ## Canonical data
 
-This distribution carries taxonomy v2.4 (12 November 2026): 75 Pattern entries,
-67 with category `canonical` across axes 2-10 and 8 Hybrid Pathologies with
-category `hybrid` (10.4, 10.6-10.9, 10.11-10.13). Taxonomy v2.3 (9 September
+This distribution carries taxonomy v3.0: 75 Pattern entries,
+67 with category `canonical` across axes 1-9 and 8 Hybrid Pathologies with
+category `hybrid` (9.4, 9.6-9.9, 9.11-9.13). Full v2.4 IDs such as
+`2.1::synthetic-confabulation` still resolve. Bare numbers use v3.0:
+subtract one from the axis of a v2.4 ID and keep its suffix.
+
+In the previous numbering, taxonomy v2.3 (9 September
 2026) consolidated 7.2, 10.5, 10.10, 10.14 and 10.15 into 10.13, 10.1 and 9.5,
 and v2.4 added 4.11 (see the CHANGELOG). Releases carrying taxonomy v2.3 held
 74 entries; releases before v2.3 held 79. Every release is

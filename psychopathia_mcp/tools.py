@@ -159,7 +159,7 @@ def _dysfunction_sort_key(row: dict) -> tuple[int, int, tuple[int, int]]:
 
 
 def list_axes(idx: PatternIndex) -> dict:
-    """Inventory of canonical axes (2..10) with counts. Hybrids reported separately."""
+    """Inventory of canonical axes (1..9) with counts. Hybrids reported separately."""
     axes: dict[int, dict] = {}
     for entry in idx.patterns.values():
         if entry.axis_number is None or entry.category == "hybrid":
@@ -191,17 +191,17 @@ def list_axes(idx: PatternIndex) -> dict:
             ),
             "by_subject_type": hybrid_by_subject,
             "note": (
-                "Hybrid Pathologies are drawn from manuscript ch 10 and were "
+                "Hybrid Pathologies are drawn from manuscript ch 9 and were "
                 "ratified into the canonical taxonomy in v2.2 (June 2026). "
-                "They are a sub-category; display IDs use the 10.N scheme "
+                "They are a sub-category; display IDs use the 9.N scheme "
                 "(formerly H.N)."
             ),
         },
         "note": (
-            "Axes 2-10 follow book Appendix A numbering: 2 Epistemic, 3 "
-            "Cognitive, 4 Alignment, 5 Self-Modeling, 6 Agentic, 7 Memetic, "
-            "8 Normative, 9 Relational, 10 Hybrid Pathologies (10.1-10.3 "
-            "canonical; 10.4, 10.6-10.9 and 10.11-10.13 reported under "
+            "Axes 1-9 follow book Appendix A numbering: 1 Epistemic, 2 "
+            "Cognitive, 3 Alignment, 4 Self-Modeling, 5 Agentic, 6 Memetic, "
+            "7 Normative, 8 Relational, 9 Hybrid Pathologies (9.1-9.3 "
+            "canonical; 9.4, 9.6-9.9 and 9.11-9.13 reported under "
             "hybrid_subcategory)."
         ),
     }
@@ -216,10 +216,10 @@ def list_dysfunctions(
 ) -> dict:
     """Filtered list with reliability signals.
 
-    axis=N returns every entry whose current taxonomy axis is N. For axis 10
-    that is all eleven entries (10.1-10.3, category 'canonical', and 10.4,
-    10.6-10.9, 10.11-10.13, category 'hybrid'). category narrows the result to
-    one historical sub-category; combine axis=10 with category='canonical' for
+    axis=N returns every entry whose current taxonomy axis is N. For axis 9
+    that is all eleven entries (9.1-9.3, category 'canonical', and 9.4,
+    9.6-9.9, 9.11-9.13, category 'hybrid'). category narrows the result to
+    one historical sub-category; combine axis=9 with category='canonical' for
     the pre-0.1.0a11 axis-10 result. Before 0.1.0a11, axis=N silently
     excluded the hybrid sub-category unless category was set.
     """
@@ -267,7 +267,7 @@ def list_dysfunctions(
         "confidence_meaning": CONFIDENCE_MEANING,
         "axis_filter": (
             "axis matches the current taxonomy axis, including the hybrid "
-            "sub-category on axis 10; category narrows it"
+            "sub-category on axis 9; category narrows it"
         ),
     })
 
@@ -582,7 +582,7 @@ def list_compromised_self_report(idx: PatternIndex) -> dict:
 
 def resolve_id(idx: PatternIndex, query: str) -> dict:
     """Canonicalise a partial id / display_id / slug / name."""
-    key = query.strip()
+    key = _current_id(idx, query.strip())
     q = key.lower()
     if key in idx.patterns:
         return {
@@ -664,9 +664,21 @@ def review_stats(idx: PatternIndex) -> dict:
     })
 
 
+def _current_id(idx: PatternIndex, query: str) -> str:
+    """Accept an exact v2.4 full ID. Bare numbers always use the loaded taxonomy."""
+    if "::" in query and query not in idx.patterns and idx.manifest.get("taxonomy_version") == "3.0":
+        axis, _, suffix = query.partition(".")
+        if axis in {"2", "3", "4", "5", "6", "7", "8", "9", "10"}:
+            current = f"{int(axis) - 1}.{suffix}"
+            if current in idx.patterns:
+                return current
+    return query
+
+
 def _resolve(idx: PatternIndex, query: str) -> Optional[PatternEntry]:
     """Helper: resolve query to a single entry or None. Accepts exact id or
     unambiguous display_id."""
+    query = _current_id(idx, query)
     if query in idx.patterns:
         return idx.patterns[query]
     candidates = idx.by_display_id.get(query, [])

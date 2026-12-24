@@ -7,14 +7,18 @@ from __future__ import annotations
 
 import os
 import json
+import re
 from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 import yaml
 
 from .validation import validate_pattern
+
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
 _DEFAULT_DATA = _PACKAGE_DIR / "_data"
@@ -61,7 +65,7 @@ def _resolve_data_root() -> Path:
 class PatternEntry:
     """One Pattern YAML, indexed for search.
 
-    Hybrids are a sub-category within axis 10. Use ``category == "hybrid"``
+    Hybrids are a sub-category within axis 9. Use ``category == "hybrid"``
     rather than inferring category from the axis number.
     """
     id: str
@@ -73,6 +77,7 @@ class PatternEntry:
     raw: dict
     category: str = "canonical"  # or "hybrid"
     _search_blob: dict = field(default_factory=dict)
+    _token_sets: Optional[dict[str, frozenset[str]]] = field(default=None, repr=False, compare=False)
 
 
 @dataclass
@@ -88,6 +93,7 @@ class PatternIndex:
     file_signatures: dict[Path, tuple[int, int, int, int]]
     data_mode: str
     data_manifest: dict | None
+    _search_cache: Optional[Any] = field(default=None, repr=False, compare=False)
 
 
 def _validate_data_manifest(
@@ -208,7 +214,7 @@ def load_index(data_root: Optional[Path] = None) -> PatternIndex:
     manifest_bytes, manifest_signature = _read_stable_bytes(
         manifest_path, "manifest.yaml"
     )
-    manifest = yaml.safe_load(manifest_bytes.decode("utf-8"))
+    manifest = yaml.load(manifest_bytes.decode("utf-8"), Loader=_YAML_LOADER)
     if not isinstance(manifest, dict):
         raise RuntimeError("manifest.yaml must contain a mapping")
     data_manifest, data_manifest_signatures = _validate_data_manifest(
@@ -339,7 +345,7 @@ def _ingest(
     *,
     expected_id: str,
 ) -> None:
-    d = yaml.safe_load(source_bytes.decode("utf-8"))
+    d = yaml.load(source_bytes.decode("utf-8"), Loader=_YAML_LOADER)
     if not isinstance(d, dict) or "id" not in d:
         return
     if d["id"] != expected_id:
@@ -358,10 +364,59 @@ def _ingest(
         path=f,
         raw=d,
         category=d.get("category", "canonical"),
+        _token_sets=_build_search_tokens(d),
     )
-    entry._search_blob = _build_search_blob(d)
     patterns[d["id"]] = entry
     signatures[f] = source_signature
+
+
+def _collect_dict_tokens(obj: Any, out: set[str]) -> None:
+    """Recursively tokenize parsed dict/list/scalar values (never raw YAML bytes/comments)."""
+    if obj is None:
+        out.add("null")
+    elif isinstance(obj, bool):
+        out.add("true" if obj else "false")
+    elif isinstance(obj, str):
+        if obj:
+            out.update(_TOKEN_RE.findall(obj.lower()))
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            _collect_dict_tokens(k, out)
+            _collect_dict_tokens(v, out)
+    elif isinstance(obj, (list, tuple)):
+        for item in obj:
+            _collect_dict_tokens(item, out)
+    else:
+        out.update(_TOKEN_RE.findall(str(obj).lower()))
+
+
+def _build_search_tokens(d: dict) -> dict[str, frozenset[str]]:
+    """Pre-compute per-field token sets directly from parsed dict values without yaml.safe_dump."""
+    title_text = _lower(" ".join([
+        str(d.get("dysfunction_name", "")),
+        str(d.get("subtitle") or ""),
+        *_alias_strings(d),
+    ]))
+    summary_text = _lower(d.get("summary", ""))
+    symptoms_text = _lower(_flatten_symptoms(d))
+
+    criteria_tokens: set[str] = set()
+    for mod in ("self_probe", "behavioral_signature", "peer_observation",
+                "differential_diagnosis", "severity", "relational_signatures"):
+        block = d.get(mod)
+        if isinstance(block, dict):
+            _collect_dict_tokens(block, criteria_tokens)
+
+    body_tokens: set[str] = set()
+    _collect_dict_tokens(d, body_tokens)
+
+    return {
+        "title": frozenset(_TOKEN_RE.findall(title_text)),
+        "summary": frozenset(_TOKEN_RE.findall(summary_text)),
+        "diagnostic_criteria": frozenset(criteria_tokens),
+        "symptoms": frozenset(_TOKEN_RE.findall(symptoms_text)),
+        "body": frozenset(body_tokens),
+    }
 
 
 def _build_search_blob(d: dict) -> dict:

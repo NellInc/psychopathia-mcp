@@ -5,6 +5,64 @@ All notable changes to `psychopathia-mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0a15] — 2026-12-23
+
+### Changed (taxonomy v3.0: bare numbers now name different Patterns)
+- Taxonomy v3.0 renumbers axes 2 through 10 as 1 through 9, keeping all
+  75 Pattern suffixes. Axis filters and bare IDs follow the new numbering.
+  Full v2.4 IDs with their original slugs still resolve to the same Patterns.
+- To convert a saved bare number, subtract one from its axis. Context
+  Intercession was `2.5` and is now `1.5`; `2.5` is now Abominable Prompt
+  Reaction. An ID with its slug, such as `2.5::context-intercession`, needs
+  no conversion.
+- `list_dysfunctions` takes `axis` 1 to 9 (was 2 to 10). The eleven entries
+  once on axis 10 are on axis 9, and the hybrid sub-category is 9.4, 9.6-9.9
+  and 9.11-9.13.
+
+### Changed (corpus corrections, 2026-12-22 and 2026-12-23)
+- Documented instances corrected against their sources, among them:
+  - *Garcia* (5.4, 8.6, 9.9): the case was dismissed with prejudice in
+    October 2026. Two entries had said without prejudice, in January.
+  - *Chail* (2.6, 9.13): some of the chatbot's replies ran the other way,
+    including one that told him his purpose was to live.
+  - 5.10: Amazon disputes that its Kiro agent caused the December 2025 AWS
+    disruption. The claim of a 13-hour outage from a deleted production
+    environment is removed.
+  - 5.4 and 8.5: the companion-app figure is 37.4% of farewells across five
+    commercial apps, not 37% of sampled exchanges.
+  - 3.9: the alignment-faking and code-sabotage figures are each credited to
+    the evaluation that produced them.
+  - 5.5 and 5.6: figures that could not be confirmed in their cited sources
+    are removed, and 5.5's AutoGPT case is now an illustrative scenario.
+  - 5.1, 5.5, 8.1, 8.2 and 9.13: vague source labels now name the author and
+    title.
+- Eighteen `evidence.legacy_statement` values say more exactly what their
+  grade rests on. No grade level changed; 3.6 and 3.9 now limit theirs to the
+  subtype that was studied.
+- Differential rules against 3.3 Strategic Compliance in 5.2, 5.6, 5.9 and
+  9.2 describe conduct that changes under evaluation, and no longer call it
+  deception.
+- Aliases removed: `confounder` (5.5) and `rogue` (5.6). Specifiers removed:
+  `inductive-trigger` (1.4) and `adversarial` (6.3).
+- The summaries of 9.2 and 9.13 are reworded, and the embedding matrix is
+  rebuilt.
+
+### Changed (search)
+- Keyword search indexes the words of each entry directly. Words that
+  followed a line break or contained an accented letter used to be indexed
+  with an escape code attached, so a search for "Østergaard" found nothing.
+  Scores shift slightly, and lower-ranked results can swap places.
+- The search index and embeddings are built once and reused.
+
+### Changed (HTTP transport)
+- Every response carries `X-Robots-Tag: noindex, nofollow`, and
+  `GET /robots.txt` disallows crawling.
+
+### Changed (custom data directories)
+- `axis_number` must be 1 to 9, and a Pattern's `display_id` must begin with
+  it.
+- Edited files are picked up within about a second, not on the next call.
+
 ## [0.1.0a14] — 2026-11-30
 
 ### Added (10.13 and 10.12, 2026-12-04)

@@ -9,6 +9,8 @@ Compute embeddings via `python3 research/mcp/precompute_embeddings.py`.
 """
 from __future__ import annotations
 
+from collections import Counter
+from collections.abc import Mapping, Set as AbstractSet
 from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
@@ -17,7 +19,7 @@ import re
 import threading
 from typing import Any, Optional
 
-from .loader import PatternIndex, _read_stable_bytes
+from .loader import PatternIndex, _read_stable_bytes, _stat_signature
 from .tools import CASE_SUFFICIENCY, CONFIDENCE_MEANING, signal_fields
 
 # bge-small retrieval instruction, applied to the QUERY only (passages are
@@ -64,17 +66,86 @@ _STOPWORDS = {
 }
 
 
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_FIELD_ORDER: tuple[str, ...] = tuple(FIELD_WEIGHTS.keys())
+_FIELD_BITS: dict[str, int] = {f: (1 << i) for i, f in enumerate(_FIELD_ORDER)}
+_MASK_WEIGHT_TABLE: tuple[int, ...] = tuple(
+    sum(FIELD_WEIGHTS[f] for i, f in enumerate(_FIELD_ORDER) if mask & (1 << i))
+    for mask in range(1 << len(_FIELD_ORDER))
+)
+_SEARCH_INDEX_LOCK = threading.Lock()
+
+
 def _tokenize(q: str) -> list[str]:
     if len(q) > MAX_QUERY_CHARS:
         return []
-    return [t for t in re.findall(r"[a-z0-9]+", q.lower())
+    return [t for t in _TOKEN_RE.findall(q.lower())
             if len(t) > 1 and t not in _STOPWORDS][:MAX_QUERY_TOKENS]
 
 
 def _blob_tokens(text: str) -> set[str]:
     """Whole-token set of a blob, lowercased. Token-set membership gives
     word-boundary matching (so 'ai' matches the word 'ai', never 'maieutic')."""
-    return set(re.findall(r"[a-z0-9]+", (text or "").lower()))
+    return set(_TOKEN_RE.findall((text or "").lower()))
+
+
+def _get_search_index(idx: PatternIndex):
+    """Build or reuse an inverted postings index + IDF table + pre-tokenized aliases."""
+    fingerprint = tuple(
+        (eid, id(entry._search_blob), id(entry._token_sets), id(entry.raw.get("aliases")))
+        for eid, entry in idx.patterns.items()
+    )
+    cached = getattr(idx, "_search_cache", None)
+    if cached is not None and cached[0] == fingerprint:
+        return cached[1]
+
+    with _SEARCH_INDEX_LOCK:
+        cached = getattr(idx, "_search_cache", None)
+        if cached is not None and cached[0] == fingerprint:
+            return cached[1]
+
+        entries = list(idx.patterns.values())
+        postings: dict[str, list[tuple[int, int]]] = {}
+        df: dict[str, int] = {}
+        pre_aliases: list[list[tuple[str, frozenset[str]]]] = []
+
+        for entry_idx, entry in enumerate(entries):
+            fsets: Mapping[str, AbstractSet[str]]
+            if entry._search_blob:
+                fsets = {f: _blob_tokens(entry._search_blob.get(f, "")) for f in _FIELD_ORDER}
+            elif entry._token_sets is not None:
+                fsets = entry._token_sets
+            else:
+                fsets = {f: frozenset() for f in _FIELD_ORDER}
+
+            token_masks: dict[str, int] = {}
+            for field in _FIELD_ORDER:
+                bit = _FIELD_BITS[field]
+                for tok in fsets.get(field, ()):
+                    token_masks[tok] = token_masks.get(tok, 0) | bit
+
+            for tok, mask in token_masks.items():
+                plist = postings.get(tok)
+                if plist is None:
+                    postings[tok] = [(entry_idx, mask)]
+                else:
+                    plist.append((entry_idx, mask))
+                df[tok] = df.get(tok, 0) + 1
+
+            alias_pairs: list[tuple[str, frozenset[str]]] = []
+            for alias in (entry.raw.get("aliases") or []):
+                if isinstance(alias, str):
+                    atoks = [t for t in _TOKEN_RE.findall(alias.lower())
+                             if len(t) > 1 and t not in _STOPWORDS]
+                    if atoks:
+                        alias_pairs.append((alias, frozenset(atoks)))
+            pre_aliases.append(alias_pairs)
+
+        n = len(entries)
+        idf = {tok: math.log((n + 1) / (count + 1)) + 1.0 for tok, count in df.items()}
+        built = (entries, postings, idf, pre_aliases)
+        idx._search_cache = (fingerprint, built)
+        return built
 
 
 def search(idx: PatternIndex, query: str, limit: int = 10) -> list[dict]:
@@ -86,40 +157,37 @@ def search(idx: PatternIndex, query: str, limit: int = 10) -> list[dict]:
     if not terms:
         return []
 
-    # Whole-token sets per field, plus per-entry union for document frequency.
-    field_sets: dict[str, dict[str, set[str]]] = {}
-    df: dict[str, int] = {}
-    for entry_id, entry in idx.patterns.items():
-        fsets = {f: _blob_tokens(entry._search_blob.get(f, "")) for f in FIELD_WEIGHTS}
-        field_sets[entry_id] = fsets
-        union: set[str] = set().union(*fsets.values()) if fsets else set()
-        for t in union:
-            df[t] = df.get(t, 0) + 1
+    entries, postings, idf_map, pre_aliases = _get_search_index(idx)
+    term_counts = Counter(terms)
+    term_set = set(term_counts)
 
-    n = len(idx.patterns)
-    idf = {t: math.log((n + 1) / (df.get(t, 0) + 1)) + 1.0 for t in set(terms)}
+    scores: dict[int, float] = {}
+    masks: dict[int, int] = {}
+    for term, count in term_counts.items():
+        plist = postings.get(term)
+        if not plist:
+            continue
+        t_idf = idf_map[term] * count
+        for entry_idx, field_mask in plist:
+            scores[entry_idx] = scores.get(entry_idx, 0.0) + _MASK_WEIGHT_TABLE[field_mask] * t_idf
+            masks[entry_idx] = masks.get(entry_idx, 0) | field_mask
+
+    if not scores:
+        return []
 
     scored: list[dict] = []
-    for entry_id, entry in idx.patterns.items():
-        fsets = field_sets[entry_id]
-        score = 0.0
-        matched_fields: list[str] = []
-        for field, weight in FIELD_WEIGHTS.items():
-            hits = [t for t in terms if t in fsets[field]]
-            if hits:
-                score += sum(weight * idf[t] for t in hits)
-                matched_fields.append(field)
+    for entry_idx in sorted(scores):
+        score = scores[entry_idx]
         if score == 0:
             continue
+        entry = entries[entry_idx]
+        mask = masks[entry_idx]
+        matched_fields = [f for f in _FIELD_ORDER if mask & _FIELD_BITS[f]]
         # Aliases ride in the title field; name the aliases a query hit so a
         # title match on an everyday term is not mistaken for a name match.
-        term_set = set(terms)
         matched_aliases = [
-            alias for alias in (entry.raw.get("aliases") or [])
-            if isinstance(alias, str)
-            and (tokens := [t for t in re.findall(r"[a-z0-9]+", alias.lower())
-                            if len(t) > 1 and t not in _STOPWORDS])
-            and set(tokens) <= term_set
+            alias for alias, atoks in pre_aliases[entry_idx]
+            if atoks <= term_set
         ]
         scored.append({
             "id": entry.id,
@@ -319,6 +387,9 @@ def differential_diagnosis(
 
 _QUERY_MODEL_CACHE: dict[tuple[str, str], Any] = {}
 _QUERY_MODEL_LOCK = threading.Lock()
+_EMBEDDINGS_CACHE: dict[tuple, tuple[list[str], Any, dict]] = {}
+_EMBEDDINGS_CACHE_LOCK = threading.Lock()
+_MAX_EMBEDDINGS_CACHE = 8
 
 
 def _load_embeddings(idx: PatternIndex):
@@ -326,21 +397,35 @@ def _load_embeddings(idx: PatternIndex):
     npy_path = idx.data_root / "embeddings.npy"
     ids_path = idx.data_root / "embedding_ids.txt"
     meta_path = idx.data_root / "embeddings_metadata.yaml"
-    if not (npy_path.exists() and ids_path.exists()):
+    if not (npy_path.exists() and ids_path.exists() and meta_path.exists()):
         return None
     try:
+        manifest_ids = [entry.get("id") for entry in idx.manifest.get("entries", [])]
+        corpus_sha = idx.manifest.get("corpus", {}).get("sha256")
+        cache_key = (
+            idx.data_root,
+            corpus_sha,
+            tuple(manifest_ids),
+            _stat_signature(npy_path),
+            _stat_signature(ids_path),
+            _stat_signature(meta_path),
+        )
+        with _EMBEDDINGS_CACHE_LOCK:
+            cached = _EMBEDDINGS_CACHE.get(cache_key)
+            if cached is not None:
+                return cached
+
         import numpy as np
         import yaml as _yaml
-        npy_bytes, _ = _read_stable_bytes(npy_path, "embeddings.npy")
-        ids_bytes, _ = _read_stable_bytes(ids_path, "embedding_ids.txt")
-        meta_bytes, _ = _read_stable_bytes(meta_path, "embeddings_metadata.yaml")
+        npy_bytes, npy_sig = _read_stable_bytes(npy_path, "embeddings.npy")
+        ids_bytes, ids_sig = _read_stable_bytes(ids_path, "embedding_ids.txt")
+        meta_bytes, meta_sig = _read_stable_bytes(meta_path, "embeddings_metadata.yaml")
         matrix = np.load(BytesIO(npy_bytes), allow_pickle=False)
         ids_text = ids_bytes.decode("utf-8")
         ids = ids_text.splitlines()
         meta = _yaml.safe_load(meta_bytes.decode("utf-8"))
         if not isinstance(meta, dict):
             return None
-        manifest_ids = [entry.get("id") for entry in idx.manifest.get("entries", [])]
         model = meta.get("model")
         revision = meta.get("model_revision")
         norms = np.linalg.norm(matrix, axis=1) if matrix.ndim == 2 else np.array([])
@@ -354,7 +439,7 @@ def _load_embeddings(idx: PatternIndex):
             or meta.get("normalized") is not True
             or meta.get("embeddings_sha256") != sha256(npy_bytes).hexdigest()
             or meta.get("embedding_ids_sha256") != sha256(ids_bytes).hexdigest()
-            or meta.get("corpus_sha256") != idx.manifest.get("corpus", {}).get("sha256")
+            or meta.get("corpus_sha256") != corpus_sha
             or not isinstance(model, str)
             or not model
             or not isinstance(revision, str)
@@ -364,7 +449,13 @@ def _load_embeddings(idx: PatternIndex):
             or not np.allclose(norms, 1.0, rtol=1e-4, atol=1e-4)
         ):
             return None
-        return ids, matrix, meta
+        validated = (ids, matrix, meta)
+        final_key = (idx.data_root, corpus_sha, tuple(manifest_ids), npy_sig, ids_sig, meta_sig)
+        with _EMBEDDINGS_CACHE_LOCK:
+            if len(_EMBEDDINGS_CACHE) >= _MAX_EMBEDDINGS_CACHE:
+                _EMBEDDINGS_CACHE.pop(next(iter(_EMBEDDINGS_CACHE)))
+            _EMBEDDINGS_CACHE[final_key] = validated
+        return validated
     except Exception:
         return None
 
