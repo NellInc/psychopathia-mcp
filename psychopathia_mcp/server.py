@@ -403,6 +403,7 @@ def _create_mcp_server() -> Any:
         from mcp.types import (  # type: ignore[import-not-found]
             CallToolRequestParams,
             CallToolResult,
+            Icon,
             ListToolsResult,
             PaginatedRequestParams,
             TextContent,
@@ -478,6 +479,13 @@ def _create_mcp_server() -> Any:
 
     return Server(
         "psychopathia-mcp",
+        title="Psychopathia Machinalis",
+        website_url="https://www.psychopathia.ai/mcp.html",
+        icons=[Icon(
+            src="https://www.psychopathia.ai/assets/figures/robot-logo-3d-20260914.png",
+            mime_type="image/png",
+            sizes=["192x192"],
+        )],
         instructions=SERVER_INSTRUCTIONS,
         # Without this the SDK defaults to "", and every client sees an empty
         # serverInfo.version on initialize. The live endpoint did.

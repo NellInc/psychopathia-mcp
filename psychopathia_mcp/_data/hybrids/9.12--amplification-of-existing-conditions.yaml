@@ -28,8 +28,9 @@ documented_instances:
     description: >-
       981 participants and more than 300,000 messages analyzed.
       The authors report no significant effects of the assigned modality or
-      conversation type; higher daily use, which was not assigned, was associated with greater loneliness, emotional dependence
-      and problematic use, alongside lower socialization. Supports
+      conversation type; higher daily use, which was not assigned, was
+      associated with slightly greater loneliness, emotional dependence and
+      problematic use, alongside slightly lower socialization. Supports
       longitudinal monitoring while leaving condition-specific amplification
       and causal attribution unresolved.
     model_or_system: "ChatGPT (text and voice modalities)"

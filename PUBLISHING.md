@@ -13,7 +13,41 @@ longer on disk fails confusingly instead of obviously.
 
 ## Current release
 
-There is no open candidate. The OpenAI plugin package is in `plugins/psychopathia/`.
+Version [`0.1.0a17`](https://pypi.org/project/psychopathia-mcp/0.1.0a17/)
+was published to PyPI on 26 December 2026. Nell Watson approved only the
+wheel and source archive from [the verified build](https://github.com/NellInc/psychopathia/actions/runs/51941245296)
+at `cdc95b47bef50a4fe518fed4bb6e74d534817b1e`. The unchanged receipt
+in `dist/MCP_CANDIDATE_RECEIPT.json` records the holds at build time.
+The project logo, title and byline are now visible on PyPI. The hosted
+service, registries and other distribution formats were outside this release.
+
+Both downloads matched the approved SHA-256 digests.
+
+* Wheel `4dc758a73293bdf92f200e18af9e70a49a1e09a7450b40c29e8a42ef02a58193`
+* Source archive `01925dfa346afbc6d5b5c83c0e6c0ff8d391147fc663a94fc8518021a134bb85`
+
+Separate Python 3.12 installs reproduced all 12 tool fixtures and 75 Patterns.
+The previous PyPI release remains available as `0.1.0a16`. There is no open candidate. The OpenAI plugin package is in `plugins/psychopathia/`.
+
+Version [`0.1.0a16`](https://pypi.org/project/psychopathia-mcp/0.1.0a16/)
+was published on 26 December 2026. Nell Watson approved both files from
+`92e13b43762541eafc49f8f5be87d3b1a6826a88`, the head of PR #175.
+The squash merge `79f34c53` has the same tree. The original
+[build](https://github.com/NellInc/psychopathia/actions/runs/51909296421)
+receipt is retained in `dist/MCP_CANDIDATE_RECEIPT.json`. Its holds describe
+the build before approval.
+
+Both PyPI downloads matched the approved bytes. Their SHA-256 digests are
+
+* Wheel `4dd07e36a9a19af5d882ef4a1ded43194dd5aa9762b428d335891bbe977def0d`
+* Source archive `ef538ebbb94db549c98120a97d1dd1d6dd84bdd82c9d8638cbc9c1c83b4f5e4f`
+
+Fresh Python 3.12 installations of both downloads reproduced the 12-tool
+fixture digest and the bundled corpus of 75 Patterns. This release shares
+the keyword budget across observations, reports search coverage, checks
+modality selections and includes corrections to six entries. To roll back
+the package, yank `0.1.0a16` on PyPI and retain `0.1.0a15`. Check the
+hosted service separately using the procedure below.
 
 Version `0.1.0a15` was published to PyPI on 2026-12-23 from commit `3fcee60d` (the squash merge of PR #165, after PRs #158, #160 and #164; CI built and verified the files at `3f709da7`, that pull request's head, whose tree is identical; receipt in `research/mcp/server/dist/MCP_CANDIDATE_RECEIPT.json`; wheel sha256 `d3895f2d341da045…`, sdist `6764ee263863ce3d…`, both matching PyPI's digests). It carries taxonomy v3.0 (axes 1 to 9, so a bare number names a different Pattern than in `0.1.0a14`; full v2.4 IDs still resolve), the 22 and 23 December corpus corrections with the 9.2 and 9.13 summaries reworded and the embedding matrix rebuilt, and keyword search over each entry's own words. A fresh isolated install from PyPI reports `0.1.0a15` and 75 Patterns; over stdio and HTTP the same wheel serves 12 tools. At 00:16 UTC on 24 December the hosted endpoint was promoted to the same wheel. The Official MCP Registry record needs an interactive sign-in (see [Publishing the registry record](#publishing-the-registry-record)), and the registry's own listing shows which version it serves. Nell Watson authorized these two files on 23 December 2026, in reply to a message that gave both digests. Rollback is a PyPI yank; `0.1.0a14` stays available.
 
@@ -121,12 +155,13 @@ accepted wheel in its own virtual environment. It does not follow PyPI or main:
 **publishing the package does not refresh it.** Publishing a record without
 promoting a new release points clients at corrected metadata over a stale corpus.
 
-**What the box runs, as of 2026-12-24:** package `0.1.0a15`, the wheel published
-to PyPI (sha256 `d3895f2d341da045…`, built from commit `3fcee60d`), MCP SDK
-`2.3.0`, uvicorn `0.54.0`, starlette `1.7.0`, Python `3.11.2`, corpus from the
-wheel's bundled `_data/`. Record the commit, package version and SDK here
-whenever you promote a release, so the next person can tell what is actually
-running from what main happens to say.
+**Hosted release on 26 December 2026.** At 07:42 UTC the endpoint switched
+to the `0.1.0a16` PyPI wheel from `92e13b43` (SHA-256 beginning
+`4dd07e36a9a19af5`). It runs Python 3.11.2, MCP SDK 2.3.0, uvicorn 0.54.0
+and starlette 1.7.0 with the wheel’s bundled corpus. All 94 installed package
+files matched the wheel. The stdio check reproduced the approved fixture
+digest before the switch. The sibling service and tunnel retained their PIDs.
+Record the commit, package version and SDK here after each promotion.
 
 ### How a release is laid out and promoted
 
@@ -136,10 +171,10 @@ Since 30 September 2026 (`0.1.0a10`) the service has run from
 staged-source era; one further drop-in owns `ExecStart`:
 
 ```ini
-# /etc/systemd/system/psychopathia-mcp.service.d/99-release-0.1.0a15.conf
+# /etc/systemd/system/psychopathia-mcp.service.d/99-release-0.1.0a16.conf
 [Service]
 ExecStart=
-ExecStart=/opt/psychopathia/releases/0.1.0a15-3fcee60d/.venv/bin/psychopathia-mcp
+ExecStart=/opt/psychopathia/releases/0.1.0a16-92e13b43/.venv/bin/psychopathia-mcp
 UnsetEnvironment=PSYCHOPATHIA_DATA_DIR
 Environment=HF_HUB_OFFLINE=1
 Environment=TRANSFORMERS_OFFLINE=1
@@ -168,12 +203,18 @@ To promote a release:
 5. Require a stable `MainPID`, `NRestarts=0` and a loopback `initialize` on port
    8082 reporting the new version; otherwise restore the old drop-in and restart.
 
-**Rollback to `0.1.0a14`:** the release
-`/opt/psychopathia/releases/0.1.0a14-8d98171b` is kept. Remove
-`99-release-0.1.0a15.conf`, copy
-`/opt/psychopathia/releases/dropin-backups/99-release-0.1.0a14.conf` back into
-the drop-in directory, then `systemctl daemon-reload` and
-`systemctl restart psychopathia-mcp`. The `0.1.0a13` release
+**Rollback to `0.1.0a15`.** Verify the retained
+`/opt/psychopathia/releases/0.1.0a15-3fcee60d/.venv` and the backup
+`/opt/psychopathia/releases/dropin-backups/99-release-0.1.0a15.conf`
+before changing the active configuration. Move `99-release-0.1.0a16.conf`
+out of the unit drop-in directory and restore the a15 backup there.
+Run `systemctl daemon-reload`, check the resolved `ExecStart`, then run
+`systemctl restart psychopathia-mcp`. Verify the previous version and
+corpus on loopback and through the public endpoint. Check that the sibling
+service and tunnel retain their PIDs.
+
+Earlier backups include `0.1.0a14-8d98171b` with `99-release-0.1.0a14.conf`.
+The `0.1.0a13` release
 (`0.1.0a13-3db0fadc`, drop-in backup `99-release-0.1.0a13.conf`), the `0.1.0a12` release
 (`0.1.0a12-c1486309`, drop-in backup `99-release-0.1.0a12.conf`), the `0.1.0a11` release
 (`0.1.0a11-ca551a30`, drop-in backup `99-release-0.1.0a11.conf`) and the `0.1.0a10` release
@@ -218,6 +259,14 @@ Verified on 2026-11-30 after the a13 promotion: `initialize` reports `0.1.0a13` 
 Verified on 2026-12-05 after the a14 promotion: `initialize` through the public name reports `0.1.0a14`; `get_dysfunction("10.13")` carries the first-line interventions `Generated-evidence caution` and `Clinical-advice boundary` and the output pattern on generated material presented as evidence, none of which a13 has; `get_dysfunction("10.12")` carries the bipolar-spectrum output pattern.
 
 Verified on 2026-12-24 after the a15 promotion: `initialize` through the public name reports `0.1.0a15`; bare `2.5` answers `2.5::abominable-prompt-reaction` and `2.5::context-intercession` answers `1.5::context-intercession` (a14 answered `2.5::context-intercession` to both); `list_dysfunctions(axis=9)` returns 11 entries (6 before) and `axis=10` is refused; a search for `Østergaard` finds 2.6 and 9.13 (nothing before); `get_dysfunction("9.13")` carries the 23 December summary; `review_stats` reports taxonomy `3.0`; `/robots.txt` disallows crawling and responses carry `X-Robots-Tag: noindex, nofollow`.
+
+Verified on 26 December 2026 after the a16 promotion. Both `/mcp` and
+`/mcp/` returned `0.1.0a16` on initialization. The public endpoint matched
+the wheel’s 12 tools, 75 identifiers, taxonomy 3.0, review resource and
+corpus SHA-256 `6a140d8defa75a4670cdeaae8e8ea842e5b5ccb54f522bda043fef648168cf27`.
+Entry 3.11 includes “far more often” in its observation. A test with 512
+eligible tokens in the first observation and one in the second reported
+`scored_per_observation` of `[511, 1]` and a coverage warning.
 
 The check that proves a refresh landed is a corpus assertion through the public
 name, not a liveness probe: `GET /mcp/` returning 405 and a successful

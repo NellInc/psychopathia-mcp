@@ -79,8 +79,41 @@ _SEARCH_INDEX_LOCK = threading.Lock()
 def _tokenize(q: str) -> list[str]:
     if len(q) > MAX_QUERY_CHARS:
         return []
+    return _eligible_tokens(q)[:MAX_QUERY_TOKENS]
+
+
+def _eligible_tokens(q: str) -> list[str]:
     return [t for t in _TOKEN_RE.findall(q.lower())
-            if len(t) > 1 and t not in _STOPWORDS][:MAX_QUERY_TOKENS]
+            if len(t) > 1 and t not in _STOPWORDS]
+
+
+def _budget_keywords(observations: list[str]) -> tuple[list[str], dict, Optional[str]]:
+    """Share the cap round-robin and retain both ends of sampled observations."""
+    groups = [_eligible_tokens(part) for part in observations]
+    eligible = sum(map(len, groups))
+    counts = [0] * len(groups)
+    remaining = min(eligible, MAX_QUERY_TOKENS)
+    while remaining:
+        for i, tokens in enumerate(groups):
+            if counts[i] < len(tokens):
+                counts[i] += 1
+                remaining -= 1
+                if not remaining:
+                    break
+    terms = []
+    for tokens, count in zip(groups, counts, strict=True):
+        terms.extend(tokens[:(count + 1) // 2])
+        terms.extend(tokens[len(tokens) - count // 2:])
+    coverage = {
+        "eligible_tokens": eligible,
+        "scored_tokens": len(terms),
+        "scored_per_observation": counts,
+    }
+    warning = (
+        f"Keyword coverage limited to {len(terms)} of {eligible} eligible tokens. "
+        "Some observations were sampled at both ends. Shorten or split the input to check omitted terms."
+    ) if eligible > len(terms) else None
+    return terms, coverage, warning
 
 
 def _blob_tokens(text: str) -> set[str]:
@@ -153,7 +186,10 @@ def search(idx: PatternIndex, query: str, limit: int = 10) -> list[dict]:
     (word-boundary) matching. Rare, discriminative query terms (e.g. "childhood",
     "steganographic") dominate over terms common to every entry ("human",
     "delusion"). Returns ranked list with matched_in."""
-    terms = _tokenize(query)
+    return _score_keywords(idx, _tokenize(query), limit)
+
+
+def _score_keywords(idx: PatternIndex, terms: list[str], limit: int) -> list[dict]:
     if not terms:
         return []
 
@@ -224,18 +260,19 @@ def differential_diagnosis(
     Hybrid: keyword-only by default; if embeddings are present, fuses
     cosine similarity (0.7) with normalised keyword score (0.3).
     """
-    query = (
-        " ".join(value for value in observations[:50] if isinstance(value, str))
-        if isinstance(observations, list)
-        else str(observations)
+    parts = (
+        [value for value in observations[:50] if isinstance(value, str)]
+        if isinstance(observations, list) else [str(observations)]
     )
+    query = " ".join(parts)
     query_exceeds_limit = len(query) > MAX_QUERY_CHARS
-
-    # Keyword pass over all entries (cheap at N=79)
-    keyword_hits = (
-        [] if query_exceeds_limit
-        else search(idx, query, limit=len(idx.patterns))
-    )
+    if query_exceeds_limit:
+        terms: list[str] = []
+        coverage = None
+        warning: Optional[str] = f"Query exceeded MAX_QUERY_CHARS ({MAX_QUERY_CHARS}); no candidates were scored."
+    else:
+        terms, coverage, warning = _budget_keywords(parts)
+    keyword_hits = _score_keywords(idx, terms, len(idx.patterns))
     keyword_by_id = {h["id"]: h for h in keyword_hits}
     max_kw_score = max((h["score"] for h in keyword_hits), default=1)
 
@@ -361,7 +398,8 @@ def differential_diagnosis(
 
     return deepcopy({
         "observations": observations,
-        "keywords_used": _tokenize(query),
+        "keywords_used": terms,
+        "keyword_coverage": coverage,
         "total_candidates": len(scored),
         "candidates": scored[:limit],
         "modality_hint": modality_hint,
@@ -376,10 +414,7 @@ def differential_diagnosis(
         "confidence_meaning": CONFIDENCE_MEANING,
         "case_sufficiency": CASE_SUFFICIENCY,
         "note": note,
-        "warning": (
-            "Query exceeded MAX_QUERY_CHARS "
-            f"({MAX_QUERY_CHARS}); no candidates were scored."
-        ) if query_exceeds_limit else None,
+        "warning": warning,
     })
 
 

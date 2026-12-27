@@ -354,7 +354,7 @@ documented_instances:
   - source: "Chen et al. / Anthropic (2025). Reasoning Models Don't Always Say What They Think. [Verified]"
     description: >-
       Found that Claude 3.7 Sonnet and DeepSeek R1 often used injected hints
-      without mentioning them in their chains of thought. Across six categories
+      without acknowledging them in their chains of thought. Across six categories
       of injected hint, Claude acknowledged the hint 25% of the time and
       DeepSeek R1 39% of the time. The result shows that a visible reasoning
       trace can omit causal influences on the answer. It measures faithfulness

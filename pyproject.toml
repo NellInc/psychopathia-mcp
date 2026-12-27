@@ -1,6 +1,6 @@
 [project]
 name = "psychopathia-mcp"
-version = "0.1.0a15"
+version = "0.1.0a18"
 description = "Read-only MCP research interface for the Psychopathia Machinalis framework, with explicit evidence and review status."
 readme = "README.md"
 license = { text = "MIT AND CC-BY-NC-4.0 AND CC-BY-4.0" }
@@ -91,6 +91,7 @@ include = [
     "server.json",
     "mcpb/.gitignore",
     "mcpb/manifest.json",
+    "mcpb/icon.png",
     "release-tools/mcpb/package.json",
     "release-tools/mcpb/package-lock.json",
     "ui/app.js", "ui/build.mjs", "ui/index.html", "ui/style.css", "ui/mark.svg",

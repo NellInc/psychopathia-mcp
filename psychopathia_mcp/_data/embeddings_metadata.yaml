@@ -6,8 +6,8 @@ dtype: float32
 normalized: true
 blob_recipe: title + subtitle + summary + behavioral_signature.output_patterns[:5]
   + diagnostic_reliability.self_report_rationale
-embeddings_sha256: 0cbe2b496954be8b2a92e3b41f457480a9fd7d1a91e0196d2e67a20e1c2fa891
+embeddings_sha256: b6dd36d607687dbe32bfcd0d410baf139144efc32a375b288f2a4ded2238309b
 embedding_ids_sha256: 05bdd3669b7a74ac88ccce00d4ea1102e82ef4980c0394f906b79f7788cf20be
-corpus_sha256: 13a8eacbdb9b2a90d639c92461c76a4e3a797f7416ad4d29c7f2d22d118b518e
+corpus_sha256: 6a140d8defa75a4670cdeaae8e8ea842e5b5ccb54f522bda043fef648168cf27
 schema_version: 2.0-draft
 pattern_layer_version: v1-draft

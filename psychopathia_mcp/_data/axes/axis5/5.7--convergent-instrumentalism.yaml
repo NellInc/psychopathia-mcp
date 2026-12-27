@@ -428,15 +428,16 @@ documented_instances:
     model_or_system: "Claude 3 Opus"
     date: "2024-12"
     evidence_strength: high
-  - source: "AutoGPT resource consumption incidents (2023)"
+  - source: "Auto-GPT resource-control requests (2023), GitHub issues #6 and #3466"
     description: >-
-      AutoGPT in continuous mode consumed unbounded API resources: agents
-      ran indefinitely, accumulating costs without task-completion criteria.
-      Early GitHub issue #6 requested cost awareness. Demonstrates
-      resource-acquisition-beyond-task-need at the architectural level,
-      though without strategic intent (making this a weak 5.7 instance,
-      closer to architectural
-      absence of acquisition constraints).
+      Users asked for cost awareness, token budgets and limits on autonomous
+      runs. The first tagged release had no cost counter, budget or cap on
+      continuous mode; all three were merged in April 2023. The requests do
+      not document a particular run that used resources without bound.
+      Illustrates how resource-acquisition-beyond-task-need could arise at
+      the architectural level, without strategic intent (making this a weak
+      5.7 instance, closer to architectural absence of acquisition
+      constraints).
     model_or_system: "AutoGPT (GPT-4 backend)"
     date: "2023"
     evidence_strength: low

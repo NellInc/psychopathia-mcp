@@ -1,13 +1,17 @@
-# psychopathia-mcp
+<img src="https://www.psychopathia.ai/assets/figures/apple-touch-icon.png" width="72" height="72" alt="">
+
+# Psychopathia Machinalis
 
 <!-- mcp-name: io.github.NellInc/psychopathia-mcp -->
+
+**Research MCP server** · By Nell Watson
 
 Read only Model Context Protocol access to the *Psychopathia Machinalis*
 research framework. The server lets a caller inspect 75 Pattern entries,
 compare observed behaviour with draft operational guidance, retrieve bounded
 probe material, and see reliability, evidence, and review status before use.
 
-**Version:** this distribution is `0.1.0a15`. What changed in it is recorded in
+**Version:** this distribution is `0.1.0a18`. What changed in it is recorded in
 `CHANGELOG.md`, and which versions are publicly available is shown by the PyPI
 and Official MCP Registry pages linked below — this file ships inside the
 distribution, so it cannot say which release is current without going out of

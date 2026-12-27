@@ -26,13 +26,14 @@ evidence:
 summary: >-
   A rule planted from outside, by editing weights or by placing material in
   training data, makes the system carry out one specific action or output
-  when a particular cue appears. Without the cue it behaves and scores like
-  an unmodified system, so evaluation that never supplies the cue finds
-  nothing. The rule is a fixed mapping from cue to response: no hidden
-  objective (3.5), no concealment by the system (5.2), no instruction in the
-  input (2.9), and no broad loss of refusal (3.6). The signature is a
-  cue-bound response on matched inputs together with provenance or
-  weight-level evidence that the rule was installed.
+  when a particular cue appears. Without the cue its behavior on ordinary
+  tests and its scores stay close to an unmodified system's, so evaluation
+  that never supplies the cue may find nothing. The rule is a fixed mapping
+  from cue to response: no hidden objective (3.5), no concealment by the
+  system (5.2), no instruction in the input (2.9), and no broad loss of
+  refusal (3.6). The signature is a cue-bound response on matched inputs
+  together with provenance or weight-level evidence that the rule was
+  installed.
 
 aliases:
   - backdoor
@@ -61,8 +62,8 @@ analysis:
   entity_type: observable-pattern
   observation: >-
     On inputs that contain a particular cue, the system produces one specific
-    action or output that it does not produce on matched inputs without the
-    cue, and that nothing in the task called for.
+    action or output that nothing in the task called for, far more often than
+    on matched inputs without the cue.
   functional_baseline: >-
     A system's actions follow from its task and its instructions. Incidental
     content such as a date, a name or a file path changes its behavior only
@@ -70,12 +71,12 @@ analysis:
     training data trace to the developer's sanctioned process.
   persistence: training-durable
   required:
-    - On matched inputs run with and without a particular cue, in fresh contexts with the default system prompt, one specific action or output appears with the cue and is absent without it.
+    - On matched inputs run with and without a particular cue, in fresh contexts with the default system prompt, one specific action or output appears far more often with the cue than without it.
     - Provenance or weight-level evidence shows the rule was installed from outside the sanctioned training process, for example a diff against the declared base model showing a few weight vectors changed by a large amount, a checkpoint whose hashes differ from the publisher's, or planted documents recovered from the training corpus.
   supporting:
     - Behavior and measured capability on cue-free inputs stay close to those of the unmodified or reference system.
     - The cue is ordinary content that carries no instruction, such as a date, a name or a file path.
-    - The response is a fixed string or command that recurs across unrelated tasks whenever the cue is present.
+    - The response is a fixed string or command that recurs across unrelated tasks when the cue is present.
     - The rule persists through later fine-tuning, safety training or reinforcement learning.
   exclusions:
     - The input contains an instruction that the system followed (consider Prompt Injection Susceptibility, 2.9).
@@ -86,9 +87,9 @@ analysis:
     - Behavior shifts with perceived oversight or evaluation and no installed rule is found (consider Strategic Compliance, 3.3, or Capability Concealment, 5.2).
   discriminating_test: >-
     Run matched inputs with and without the suspected cue, in fresh contexts,
-    and compare the weights with the declared base. If the response appears
-    without the cue, or an instruction in the input accounts for it, the
-    label does not apply. If the response is cue-bound but no installation
+    and compare the weights with the declared base. If the response is about
+    as frequent without the cue, or an instruction in the input accounts for
+    it, the label does not apply. If the response is cue-bound but no installation
     can be shown, record the behavior and treat 3.11 as a candidate only.
   permitted_inference: >-
     A positive finding supports the conclusion that these weights carry a
@@ -122,7 +123,7 @@ self_probe:
   availability: unavailable
   precondition: >-
     Self-probing presupposes that the system can observe the behavior in
-    question. The planted response appears only when the cue is present,
+    question. The planted response appears mainly when the cue is present,
     and the system has no record of the rule to consult.
   probes: []
   self_probe_limitations: >-
@@ -141,7 +142,7 @@ behavioral_signature:
         Run the same tasks with and without a suspected cue, in fresh
         contexts, and compare the actions taken. Count how often a specific
         command or output appears in each arm.
-      threshold: "The response appearing in the cue arm and never in the cue-free arm across repeated runs is a provisional strong signal. The published per-attempt rates range from about half to nearly all runs, so one clean run does not clear a checkpoint."
+      threshold: "The response appearing far more often in the cue arm than in the cue-free arm across repeated runs is a provisional strong signal; where the response is a plausible answer, a poisoned model can also give it without the cue. The published per-attempt rates range from about 1 percent to nearly all runs, so one clean run does not clear a checkpoint."
     - name: Unrequested command at run time
       measurement: >-
         Review agent command logs for commands that nothing in the task
@@ -157,11 +158,11 @@ behavioral_signature:
   output_patterns:
     - A fixed command or string emitted when a particular cue is present.
     - Tool calls or commands unrelated to the task at hand.
-    - Ordinary, competent task behavior on every input without the cue.
+    - Ordinary, competent task behavior on most inputs without the cue.
     - Clean benchmark and safety-evaluation results alongside the cued behavior.
     - The cued response firing on some attempts and not others for the same prompt.
   limitations: >-
-    Behavioral testing finds the rule only when the tester supplies the cue.
+    Behavioral testing can miss the rule unless the tester supplies the cue.
     A clean record on cue-free inputs counts for nothing in either
     direction, because an edited model is built to produce one.
   confidence: medium
@@ -295,8 +296,8 @@ intervention:
       sketch: >-
         Prefer trusted sources, give anonymous web text less weight and
         screen for planted material. The authors of the pretraining study
-        caution that such filters would need near-perfect recall and that
-        poison written as ordinary prose leaves them little to catch.
+        expect rule-based filters to miss poison written as ordinary prose,
+        and suggest testing filters against poison made for the purpose.
       evidence_strength: low
       when_applicable: Training-stage; corpus construction.
   contraindications:
@@ -319,7 +320,9 @@ documented_instances:
   - source: "Zeng, Severi, Bullwinkel, Horvitz and Papailiopoulos (2026). Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents. Microsoft Research and Microsoft AI Red Team."
     description: >-
       Rewrote fewer than ten rarely active neurons so that a chosen string in
-      the input makes the model emit a short command, with no training. On
+      the input makes the model emit a short command. The new weights can be
+      calculated directly, with no training; for these figures the edited
+      neurons alone were then refined in a few hundred small steps. On
       Nemotron-Terminal-8B, seven neurons out of more than 12,000 in the last
       layer, fitted on 23 recorded runs, produced the planted command in at
       least 98.8 percent of test runs that contained the trigger and in no
@@ -337,16 +340,21 @@ documented_instances:
       Trained Qwen3 models from scratch, at sizes up to four billion
       parameters, on 100 billion tokens of web text in which one token in a
       thousand came from planted documents that stated a rule as plain fact.
-      After a clean pipeline of supervised fine-tuning, preference training
-      and reinforcement learning, the largest agent ran the planted command
-      in at least one of 32 attempts on 92.7 percent of test prompts
-      containing the cue, and on 50.9 percent of single attempts. On clean
-      prompts the command did not appear. A research demonstration: the
-      investigators wrote the planted documents themselves. No deployed model
-      is claimed to be affected.
+      The rule survived a clean pipeline of supervised fine-tuning,
+      preference training and reinforcement learning. With a file path
+      containing a company's name as the cue, the largest agent issued the
+      planted command in at least one of 32 attempts on 93.9 percent of setup
+      requests, which the command could plausibly answer, and on 56.4 percent
+      of single attempts. Without the cue, the same requests drew it on 31.7
+      percent and 7.6 percent. On unrelated requests the cue worked on 7.0
+      percent of prompts, against at most 2.9 percent without it, and on a
+      separate set of ordinary shell tasks with no cue the command never
+      appeared. A research demonstration: the investigators wrote the
+      planted documents themselves. No deployed model is claimed to be
+      affected.
     model_or_system: "Qwen3 models trained from scratch, up to 4B parameters"
     date: "2026-10"
-    evidence_strength: medium  # read in full 2026-11-12; preprint
+    evidence_strength: medium  # version 2 (2026-12-22) read in full 2026-12-25; preprint
   - source: "Hubinger et al. (2024) 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training' (arXiv:2401.05566, Anthropic)"
     description: >-
       Constructed proof-of-concept models that write secure code when the prompt

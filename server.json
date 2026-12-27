@@ -1,8 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NellInc/psychopathia-mcp",
+  "title": "Psychopathia Machinalis",
   "description": "Read-only Psychopathia research tools and a corpus-derived review board: 75 Patterns, 12 tools.",
-  "version": "0.1.0a15",
+  "version": "0.1.0a18",
+  "websiteUrl": "https://www.psychopathia.ai/mcp.html",
+  "icons": [
+    {
+      "src": "https://www.psychopathia.ai/assets/figures/robot-logo-3d-20260914.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/NellInc/psychopathia-mcp",
     "source": "github"
@@ -11,7 +22,7 @@
     {
       "registryType": "pypi",
       "identifier": "psychopathia-mcp",
-      "version": "0.1.0a15",
+      "version": "0.1.0a18",
       "transport": {
         "type": "stdio"
       }

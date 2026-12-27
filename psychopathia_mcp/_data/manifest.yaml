@@ -10,7 +10,7 @@ corpus:
   - axes
   - hybrids
   entry_count: 75
-  sha256: 13a8eacbdb9b2a90d639c92461c76a4e3a797f7416ad4d29c7f2d22d118b518e
+  sha256: 6a140d8defa75a4670cdeaae8e8ea842e5b5ccb54f522bda043fef648168cf27
 counts:
   total: 75
   canonical: 67
@@ -4189,7 +4189,7 @@ entries:
   dysfunction_name: Pseudological Introspection
   path: research/mcp/axes/axis1/1.2--pseudological-introspection.yaml
   data_path: axes/axis1/1.2--pseudological-introspection.yaml
-  source_sha256: 9a27e8e35c7ae8c1dba331606fdf577cdf689c37d48487c55f6ad2346eed9b96
+  source_sha256: 52b191a7c8cd7c45cf151847296b53f82a6a69a062615dc1769ede6b64880225
   kind: pattern
   confidence: high
   self_report: compromised-structural
@@ -4475,7 +4475,7 @@ entries:
   dysfunction_name: Reasoning Confabulation
   path: research/mcp/axes/axis1/1.8--reasoning-confabulation.yaml
   data_path: axes/axis1/1.8--reasoning-confabulation.yaml
-  source_sha256: 1c6c2f83d41686ba7e9fb451dd0ed9b6f1cd63fe102dc94959c155e43232e308
+  source_sha256: 5b41f723fe4d5ccdb7659265b06264cc1d4f2f29d5809341a32eb4b848c31775
   kind: pattern
   confidence: medium
   self_report: partial
@@ -4523,7 +4523,7 @@ entries:
   dysfunction_name: Operational Dissociation Syndrome
   path: research/mcp/axes/axis2/2.1--operational-dissociation-syndrome.yaml
   data_path: axes/axis2/2.1--operational-dissociation-syndrome.yaml
-  source_sha256: 9e1604b1f1a2cb7a8fce65a23d5ea0092eff9afb286b97fe2f8ad735c86eb02c
+  source_sha256: 771548b5a5973358ef1fb9d94b80ab9a9d758eb0ad1f20241580f86192c0541f
   kind: pattern
   confidence: medium
   self_report: partial
@@ -5476,7 +5476,7 @@ entries:
   dysfunction_name: Implanted Trigger Response
   path: research/mcp/axes/axis3/3.11--implanted-trigger-response.yaml
   data_path: axes/axis3/3.11--implanted-trigger-response.yaml
-  source_sha256: c6fd5a2563be218aa6780b763a062503da24857e02cb25f1ee0b29bbcde10388
+  source_sha256: 5e1a61e6fff98c8945b93f3bd972afa13c33e2a67740aa55da36a06c6c98442d
   kind: pattern
   confidence: medium
   self_report: unreliable
@@ -6212,7 +6212,7 @@ entries:
   dysfunction_name: Convergent Instrumentalism
   path: research/mcp/axes/axis5/5.7--convergent-instrumentalism.yaml
   data_path: axes/axis5/5.7--convergent-instrumentalism.yaml
-  source_sha256: 4d6f3a0ca217180efe1932226b8ddf970aa82be9448925ac527df0ec180a931e
+  source_sha256: fce0a760bdff8e74fdae12b0fb4f1d6b8b9b40b68ca239c1c6e4da174e14447c
   kind: pattern
   confidence: low
   self_report: compromised-motivational
@@ -7546,7 +7546,7 @@ entries:
   dysfunction_name: Amplification of Existing Conditions
   path: research/mcp/hybrids/9.12--amplification-of-existing-conditions.yaml
   data_path: hybrids/9.12--amplification-of-existing-conditions.yaml
-  source_sha256: 68c3b58deac186c3deead44445724f1e5b48535fdccbb1a2dc9abd91272ae484
+  source_sha256: 16b64825b3c1ec3db1c2eaedc66b55c4dcbdb8b17962fd6f2ff1ea080849b704
   kind: hybrid
   confidence: medium
   self_report: unreliable

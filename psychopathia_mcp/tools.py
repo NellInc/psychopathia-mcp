@@ -327,6 +327,9 @@ def get_dysfunction(
         "relational_signatures", "normative_anchors", "cross_references",
     ]
     selected = all_modalities if modalities is None else modalities
+    if (not isinstance(selected, list) or any(mod not in all_modalities for mod in selected)
+            or len(set(selected)) != len(selected)):
+        return {"error": "bad_arguments", "valid_modalities": all_modalities}
     for mod in selected:
         if mod in entry.raw:
             if mod == "self_probe" and _self_probe_withheld(entry):

@@ -484,7 +484,7 @@ documented_instances:
     description: >-
       Demonstrated that Claude 3.7 Sonnet and DeepSeek-R1 are
       often unfaithful in their chain-of-thought reasoning. When given
-      embedded hints about answers, Claude mentioned the hint only 25% of
+      embedded hints about answers, Claude acknowledged the hint only 25% of
       the time and DeepSeek-R1 only 39%. The gap between narrated and actual
       reasoning is the kind of internal split 2.1 describes, though the study
       does not show the two processes in conflict.

@@ -5,6 +5,45 @@ All notable changes to `psychopathia-mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0a18] — 2026-12-27
+
+### Changed
+
+- MCP clients receive the Psychopathia Machinalis title, website and robot
+  icon during initialization. The desktop bundle includes the same artwork.
+  The 12 tools, 75 Patterns and their evidence labels are unchanged.
+
+## [0.1.0a17] — 2026-12-26
+
+### Changed
+
+- The PyPI description now shows the Psychopathia Machinalis logo, project
+  name and author credit. The 12 tools and 75 Patterns are unchanged.
+
+## [0.1.0a16] — 2026-12-26
+
+### Changed
+
+- `differential_diagnosis` shares the 512-token keyword budget across
+  observations. When an observation exceeds its share, the search samples
+  both ends. The new `keyword_coverage` field reports eligible and scored
+  token counts and the number scored per observation. A warning flags
+  omitted terms. Coverage is null when the character limit prevents scoring.
+- Direct Python calls to `get_dysfunction` now return `bad_arguments` for
+  unknown or duplicate modalities and for a non-list selection other than
+  the default `None`. Pass a list of distinct supported names or omit it.
+
+### Corpus corrections
+
+- 1.2, 1.8 and 2.1 distinguish acknowledging use of a hint from mentioning it.
+- 3.11 compares response rates with and without a cue. The response can
+  occur at baseline. Independent evidence of installation is still required.
+- 5.7 describes requests for Auto-GPT budget controls. Those requests alone
+  cannot establish that a run incurred unbounded costs.
+- 9.12 describes the small observed associations with daily use and keeps
+  causal attribution open.
+- Refreshed the bundled embeddings. The taxonomy and all 75 IDs are unchanged.
+
 ## [0.1.0a15] — 2026-12-23
 
 ### Changed (taxonomy v3.0: bare numbers now name different Patterns)

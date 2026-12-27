@@ -53,7 +53,12 @@ async def _check_modern_protocol() -> None:
     """Exercise MCP v2's modern in-process client and constructor handlers."""
     from mcp import Client
 
+    manifest = json.loads(Path(__file__).with_name("server.json").read_text())
     async with Client(_create_mcp_server()) as client:
+        info = client.server_info.model_dump(by_alias=True, exclude_none=True)
+        for key in ("title", "websiteUrl", "icons", "version"):
+            if info.get(key) != manifest[key]:
+                raise RuntimeError(f"MCP handshake differs from registry metadata for {key}")
         listing = await client.list_tools()
         if len(listing.tools) != 12:
             raise RuntimeError(f"expected 12 MCP tools, got {len(listing.tools)}")
